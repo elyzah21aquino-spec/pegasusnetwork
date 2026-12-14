@@ -1,0 +1,9 @@
+GITHUB SETUP
+1. Upload everything in this folder to the ROOT of your repo (index.html must be at the top level). Include the hidden .github folder.
+2. Repo > Settings > Secrets and variables > Actions. Add these secrets:
+   LITEBANS_DB_HOST, LITEBANS_DB_NAME, LITEBANS_DB_USER, LITEBANS_DB_PASS
+   FTP_HOST, FTP_USER, FTP_PASS
+   Optional: LITEBANS_DB_PORT (default 3306), FTP_DIR (e.g. /public_html/)
+3. Push to main (or Actions > Deploy website > Run workflow).
+4. Test: https://YOURDOMAIN/api/punishments.php?type=bans&username=SomePlayer
+NOTE: Needs a host that runs PHP. GitHub Pages cannot run PHP.
