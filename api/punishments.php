@@ -75,6 +75,11 @@ if (!preg_match('/^[A-Za-z0-9_]{1,16}$/', $username)) {
 if ($cfg['host'] === '' || $cfg['database'] === '' || $cfg['username'] === '') {
     respond(503, ['ok' => false, 'message' => 'The punishment database is not configured yet.']);
 }
+// Allow "host:port" in the host value.
+if (strpos((string)$cfg['host'], ':') !== false && substr_count((string)$cfg['host'], ':') === 1) {
+    [$h, $pt] = explode(':', (string)$cfg['host'], 2);
+    if (ctype_digit($pt)) { $cfg['host'] = $h; $cfg['port'] = (int)$pt; }
+}
 $prefix = preg_replace('/[^A-Za-z0-9_]/', '', (string)$cfg['table_prefix']);
 $maxRows = max(1, min(100, (int)$cfg['max_rows']));
 
