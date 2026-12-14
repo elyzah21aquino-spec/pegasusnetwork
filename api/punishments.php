@@ -69,7 +69,7 @@ $type = (string)($_GET['type'] ?? 'bans');
 $username = trim((string)($_GET['username'] ?? ''));
 $tables = ['bans' => 'bans', 'mutes' => 'mutes', 'warnings' => 'warnings', 'kicks' => 'kicks'];
 if (!isset($tables[$type])) respond(400, ['ok' => false, 'message' => 'Invalid punishment type.']);
-if (!preg_match('/^[A-Za-z0-9_]{1,16}$/', $username)) {
+if ($username !== '' && !preg_match('/^[A-Za-z0-9_]{1,16}$/', $username)) {
     respond(400, ['ok' => false, 'message' => 'Enter a valid Minecraft username (1-16 letters, numbers, or underscores).']);
 }
 if ($cfg['host'] === '' || $cfg['database'] === '' || $cfg['username'] === '') {
@@ -97,22 +97,34 @@ try {
         ]
     );
 
-    // Resolve the name to every UUID that has used it (latest first); names are stored in litebans_history.
-    $stmt = $pdo->prepare("SELECT uuid, name FROM {$prefix}history WHERE name = ? ORDER BY date DESC LIMIT 5");
-    $stmt->execute([$username]);
-    $players = $stmt->fetchAll();
-
-    if (!$players) respond(200, ['ok' => true, 'count' => 0, 'punishments' => []]);
-
-    $uuids = array_values(array_unique(array_column($players, 'uuid')));
-    $displayName = $players[0]['name'];
-    $in = implode(',', array_fill(0, count($uuids), '?'));
     $table = $prefix . $tables[$type];
+    $displayName = $username;
 
-    $sql = "SELECT * FROM {$table} WHERE uuid IN ($in) ORDER BY time DESC LIMIT " . $maxRows;
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute($uuids);
-    $rows = $stmt->fetchAll();
+    // Tab counters (total records per punishment type).
+    $counts = [];
+    foreach ($tables as $key => $name) {
+        $counts[$key] = (int)$pdo->query("SELECT COUNT(*) FROM {$prefix}{$name}")->fetchColumn();
+    }
+
+    if ($username === '') {
+        // No name given: show the latest punishments of all players.
+        $sql = "SELECT t.*, (SELECT h.name FROM {$prefix}history h WHERE h.uuid = t.uuid ORDER BY h.date DESC LIMIT 1) AS player_name
+                FROM {$table} t ORDER BY t.time DESC LIMIT " . $maxRows;
+        $rows = $pdo->query($sql)->fetchAll();
+    } else {
+        // Resolve the name to every UUID that has used it (latest first); names are stored in litebans_history.
+        $stmt = $pdo->prepare("SELECT uuid, name FROM {$prefix}history WHERE name = ? ORDER BY date DESC LIMIT 5");
+        $stmt->execute([$username]);
+        $players = $stmt->fetchAll();
+        if (!$players) respond(200, ['ok' => true, 'count' => 0, 'counts' => $counts, 'punishments' => []]);
+
+        $uuids = array_values(array_unique(array_column($players, 'uuid')));
+        $displayName = $players[0]['name'];
+        $in = implode(',', array_fill(0, count($uuids), '?'));
+        $stmt = $pdo->prepare("SELECT * FROM {$table} WHERE uuid IN ($in) ORDER BY time DESC LIMIT " . $maxRows);
+        $stmt->execute($uuids);
+        $rows = $stmt->fetchAll();
+    }
 } catch (Throwable $e) {
     error_log('[punishments.php] ' . $e->getMessage());
     respond(503, ['ok' => false, 'message' => 'The punishment database is temporarily unavailable.']);
@@ -156,16 +168,32 @@ foreach ($rows as $r) {
     $staff = $clean($r['banned_by_name'] ?? '');
     if ($staff === '' || strcasecmp($staff, (string)$cfg['console_name']) === 0) $staff = $cfg['console_name'];
 
+    // Expires column text, similar to the official LiteBans web page.
+    $word = ['bans' => 'Ban', 'mutes' => 'Mute', 'warnings' => 'Warning'][$type] ?? '';
+    $undo = ['bans' => 'Unbanned', 'mutes' => 'Unmuted', 'warnings' => 'Removed'][$type] ?? 'Removed';
+    $expiresLabel = null;
+    if ($type === 'kicks') {
+        $expiresLabel = '—';
+    } else {
+        if ($permanent) $expiresLabel = 'Permanent ' . $word;
+        if ($manuallyRemoved) {
+            $by = $clean($removedBy !== '' ? $removedBy : $cfg['console_name']);
+            $expiresLabel = ($expiresLabel !== null ? $expiresLabel . ' (' : '(') . $undo . ' by ' . $by . ')';
+            if ($permanent === false) $expiresLabel = $undo . ' by ' . $by;
+        }
+    }
+
     $out[] = [
-        'player_name'      => $displayName,
+        'player_name'      => $clean($r['player_name'] ?? $displayName) ?: $displayName,
         'reason'           => $clean($r['reason'] ?? '') ?: 'No reason provided',
         'staff_name'       => $staff,
         'issued_at'        => $iso($r['time'] ?? 0),
         'expires_at'       => $hasExpiry ? $iso($until) : null,
-        'expires_at_label' => $type === 'kicks' ? '—' : ($permanent ? 'Never' : null),
+        'expires_at_label' => $expiresLabel,
+        'server'           => $clean($r['server_scope'] ?? '*') ?: '*',
         'status'           => $status,
         'status_label'     => $label,
     ];
 }
 
-respond(200, ['ok' => true, 'count' => count($out), 'punishments' => $out]);
+respond(200, ['ok' => true, 'count' => count($out), 'counts' => $counts, 'punishments' => $out]);

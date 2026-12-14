@@ -1211,6 +1211,12 @@
     .pun-table tbody tr:hover { background:#faf7fd; }
     .pun-table tbody tr:last-child td { border-bottom:0; }
     .pun-player { display:flex; align-items:center; gap:10px; color:#30263e; font-weight:800; white-space:nowrap; }
+    .pun-count { display:inline-block; min-width:20px; margin-left:7px; padding:1px 7px; border-radius:99px; background:rgba(255,255,255,.22); font-size:10px; font-weight:800; line-height:16px; }
+    .pun-who { display:flex; align-items:center; gap:9px; font-weight:700; color:#3f3649; }
+    .pun-avatar img { width:100%; height:100%; border-radius:7px; image-rendering:pixelated; display:block; }
+    .pun-avatar.console { background:#1f1a26; color:#fff; border-color:#1f1a26; font-size:10px; }
+    .pun-exp.removed, .pun-exp.expired { color:#8a8294; }
+    .pun-exp.permanent, .pun-exp.active { color:#b3261e; font-weight:700; }
     .pun-avatar { display:grid; place-items:center; width:30px; height:30px; border-radius:8px; color:#7431d1; background:linear-gradient(145deg,#f1e7fb,#e2d1f8); border:1px solid #d9c6f0; font-size:11px; font-weight:900; }
     .pun-reason { max-width:290px; min-width:130px; line-height:1.4; overflow-wrap:anywhere; }
     .pun-type-pill { display:inline-flex; padding:5px 8px; border:1px solid #eadff5; border-radius:5px; color:#7936c9; background:#f8f3fd; font-weight:800; font-size:10px; }
@@ -1408,40 +1414,54 @@
         row.appendChild(cell);
         return cell;
       }
+      function avatarEl(name, isConsole) {
+        const av = document.createElement('span'); av.className = 'pun-avatar' + (isConsole ? ' console' : '');
+        const initial = (name[0] || '?').toUpperCase();
+        if (isConsole) { av.textContent = '>_'; return av; }
+        if (/^[A-Za-z0-9_]{1,16}$/.test(name)) {
+          const img = document.createElement('img');
+          img.alt = ''; img.loading = 'lazy'; img.width = 30; img.height = 30;
+          img.referrerPolicy = 'no-referrer';
+          img.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(name) + '/32';
+          img.addEventListener('error', () => { av.textContent = initial; });
+          av.appendChild(img);
+        } else { av.textContent = initial; }
+        return av;
+      }
+      function whoCell(name, isConsole) {
+        const cell = document.createElement('td');
+        const wrap = document.createElement('div'); wrap.className = 'pun-who';
+        const label = document.createElement('span'); label.textContent = name;
+        wrap.append(avatarEl(name, isConsole), label); cell.appendChild(wrap);
+        return cell;
+      }
       function renderRows(data, username) {
         results.innerHTML = '';
         if (!Array.isArray(data) || data.length === 0) {
-          stateView('', 'No records found', 'No ' + activeKind + ' were found for ' + username + '.', 'Try another punishment tab or check the spelling.');
+          stateView('', 'No records found', username ? ('No ' + activeKind + ' were found for ' + username + '.') : ('No ' + activeKind + ' have been recorded yet.'), 'Try another punishment tab or check the spelling.');
           return;
         }
         const wrap = document.createElement('div'); wrap.className = 'pun-table-wrap';
         const table = document.createElement('table'); table.className = 'pun-table';
         const thead = document.createElement('thead');
         const headerRow = document.createElement('tr');
-        ['Player', 'Reason', 'Staff', 'Issued', 'Expires', 'Status'].forEach(label => {
+        ['Player', 'Moderator', 'Reason', 'Date', 'Expires', 'Server'].forEach(label => {
           const th = document.createElement('th'); th.scope = 'col'; th.textContent = label; headerRow.appendChild(th);
         });
         thead.appendChild(headerRow); table.appendChild(thead);
         const tbody = document.createElement('tbody');
         data.forEach(record => {
           const tr = document.createElement('tr');
-          const playerCell = document.createElement('td');
-          const playerWrap = document.createElement('div'); playerWrap.className = 'pun-player';
-          const avatar = document.createElement('span'); avatar.className = 'pun-avatar';
-          const playerName = cleanText(record.player_name || username);
-          avatar.textContent = (playerName[0] || '?').toUpperCase();
-          const name = document.createElement('span'); name.textContent = playerName;
-          playerWrap.append(avatar, name); playerCell.appendChild(playerWrap); tr.appendChild(playerCell);
+          const playerName = cleanText(record.player_name || username) || 'Unknown';
+          tr.appendChild(whoCell(playerName, false));
+          const staff = cleanText(record.staff_name || 'Console');
+          tr.appendChild(whoCell(staff, staff.toLowerCase() === 'console'));
           makeCell(tr, record.reason, 'pun-reason');
-          makeCell(tr, record.staff_name || 'Console');
           makeCell(tr, niceDate(record.issued_at));
-          makeCell(tr, record.expires_at_label || (record.expires_at ? niceDate(record.expires_at) : '—'));
-          const statusCell = document.createElement('td');
-          const status = document.createElement('span');
           const statusKey = cleanText(record.status || 'recorded').toLowerCase().replace(/[^a-z]/g, '');
-          status.className = 'pun-status ' + (['active','permanent','expired','removed','recorded','warned'].includes(statusKey) ? statusKey : 'recorded');
-          status.textContent = cleanText(record.status_label || record.status || 'Recorded');
-          statusCell.appendChild(status); tr.appendChild(statusCell);
+          const exp = makeCell(tr, record.expires_at_label || (record.expires_at ? niceDate(record.expires_at) : '—'), 'pun-exp ' + statusKey);
+          const srv = cleanText(record.server || '*');
+          makeCell(tr, srv === '*' ? 'All' : srv);
           tbody.appendChild(tr);
         });
         table.appendChild(tbody); wrap.appendChild(table); results.appendChild(wrap);
@@ -1449,9 +1469,19 @@
           const note = document.createElement('div'); note.className = 'pun-pagination-note'; note.textContent = 'Showing the 50 most recent matching records.'; results.appendChild(note);
         }
       }
+      function updateCounts(counts) {
+        if (!counts) return;
+        tabs.forEach(tab => {
+          const n = counts[tab.dataset.kind];
+          if (typeof n !== 'number') return;
+          let badge = tab.querySelector('.pun-count');
+          if (!badge) { badge = document.createElement('span'); badge.className = 'pun-count'; tab.appendChild(badge); }
+          badge.textContent = String(n);
+        });
+      }
       async function searchPlayer() {
         const username = input.value.trim();
-        if (!/^[A-Za-z0-9_]{1,16}$/.test(username)) {
+        if (username && !/^[A-Za-z0-9_]{1,16}$/.test(username)) {
           input.focus();
           stateView('error', 'Check the username', 'Enter a valid Minecraft username (1–16 letters, numbers, or underscores).');
           meta.textContent = 'Invalid username';
@@ -1460,7 +1490,7 @@
         lastUsername = username;
         if (activeRequest) activeRequest.abort();
         activeRequest = new AbortController();
-        stateView('loading', 'Checking punishment service', 'Preparing a lookup for ' + username + '…');
+        stateView('loading', 'Checking punishment service', username ? ('Preparing a lookup for ' + username + '…') : 'Loading the latest records…');
         meta.textContent = 'Checking service…';
         try {
           let payload;
@@ -1469,20 +1499,20 @@
           } else if (API_URL) {
             const url = new URL(API_URL, window.location.href);
             url.searchParams.set('type', activeKind);
-            url.searchParams.set('username', username);
+            if (username) url.searchParams.set('username', username);
             const response = await fetch(url.toString(), {
               method: 'GET', credentials: 'same-origin', cache: 'no-store', signal: activeRequest.signal,
               headers: { 'Accept': 'application/json' }
             });
-            try { payload = await response.json(); } catch (_) { throw new Error('The punishment API returned an invalid response.'); }
+            try { payload = await response.json(); } catch (_) { throw new Error('The punishment API did not return data (HTTP ' + response.status + '). The website host is probably not running PHP, or api/punishments.php was not uploaded. Open api/punishments.php?type=bans in your browser to check.'); }
             if (!response.ok || !payload.ok) throw new Error(payload.message || 'Unable to load punishment records.');
           } else {
             throw new Error('The punishment lookup service is not connected. No database search was performed. Configure window.PEGASUS_PUNISHMENTS.lookup() or the official api/punishments.php endpoint.');
           }
           if (activeRequest.signal.aborted) return;
           if (!payload || payload.ok === false || !Array.isArray(payload.punishments)) throw new Error(payload?.message || 'The punishment service returned an unexpected response.');
-          renderRows(payload.punishments, username);
-          meta.textContent = (payload.count ?? payload.punishments.length) + ((payload.count ?? payload.punishments.length) === 1 ? ' record' : ' records') + ' · ' + username;
+          renderRows(payload.punishments, username); updateCounts(payload.counts);
+          meta.textContent = (payload.count ?? payload.punishments.length) + ((payload.count ?? payload.punishments.length) === 1 ? ' record' : ' records') + ' · ' + (username || 'latest');
         } catch (error) {
           if (error.name === 'AbortError') return;
           stateView('error', 'Punishment lookup unavailable', error.message || 'Please try again later.');
@@ -1493,10 +1523,11 @@
         activeKind = tab.dataset.kind;
         tabs.forEach(item => item.setAttribute('aria-selected', String(item === tab)));
         title.textContent = titles[activeKind];
-        if (lastUsername) searchPlayer();
-        else meta.textContent = 'Waiting for a configured punishment service';
+        searchPlayer();
       }));
       form.addEventListener('submit', event => { event.preventDefault(); searchPlayer(); });
+
+      searchPlayer(); // show the latest records on page load
 
       // Site-wide search in the navigation forwards the query into the punishment lookup.
       const toggle = document.getElementById('searchToggle');
