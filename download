@@ -1,5 +1,7 @@
-# Block direct access to config files (Apache / LiteSpeed).
-<FilesMatch "^config(\.example)?\.php$">
-  Require all denied
-</FilesMatch>
-Options -Indexes
+api/config.php
+.env
+node_modules
+.vercel
+.env
+.env.local
+data/
