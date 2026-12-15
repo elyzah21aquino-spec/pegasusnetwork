@@ -39,7 +39,7 @@
   }
   function safeReturnTarget() {
     const target = new URLSearchParams(location.search).get('redirect') || 'index.html';
-    if (!/^(index(?:\.html)?|forums(?:\.html)?|staff(?:\.html)?|support(?:\.html)?|punishment(?:\.html)?|gamemodes(?:\.html)?|rules(?:\.html)?|store(?:\.html)?|discord-rules(?:\.html)?|player-report(?:\.html)?|punishment-appeal(?:\.html)?|ticket(?:\.html)?|leaderboards(?:\.html)?|player(?:\.html)?)(\?[A-Za-z0-9_=&%-]*)?(#[A-Za-z0-9_-]+)?$/.test(target)) return 'index.html';
+    if (!/^(index\.html|forums\.html|staff\.html|support\.html|punishment\.html|gamemodes\.html|rules\.html|store\.html|discord-rules\.html|player-report\.html|punishment-appeal\.html|ticket\.html|leaderboards\.html|player\.html)(\?[A-Za-z0-9_=&%-]*)?(#[A-Za-z0-9_-]+)?$/.test(target)) return 'index.html';
     return target;
   }
   function publishUser(user) {
@@ -102,8 +102,8 @@
         if (!threads.length && !replies.length) tell(forumStatus, 'No forum activity found for this account.');
         else {
           tell(forumStatus, 'Your latest discussions and replies.');
-          threads.forEach(thread => forumList.append(makeActivityLink(thread.title, `forums?thread=${encodeURIComponent(thread.id)}`, `Discussion · ${thread.category?.name || 'Forum'} · ${new Date(thread.created_at).toLocaleDateString()}`)));
-          replies.forEach(reply => forumList.append(makeActivityLink(`Reply: ${String(reply.body || '').slice(0, 70)}${String(reply.body || '').length > 70 ? '…' : ''}`, `forums?thread=${encodeURIComponent(reply.thread_id)}`, `Reply · ${reply.thread?.title || 'Discussion'} · ${new Date(reply.created_at).toLocaleDateString()}`)));
+          threads.forEach(thread => forumList.append(makeActivityLink(thread.title, `forums.html?thread=${encodeURIComponent(thread.id)}`, `Discussion · ${thread.category?.name || 'Forum'} · ${new Date(thread.created_at).toLocaleDateString()}`)));
+          replies.forEach(reply => forumList.append(makeActivityLink(`Reply: ${String(reply.body || '').slice(0, 70)}${String(reply.body || '').length > 70 ? '…' : ''}`, `forums.html?thread=${encodeURIComponent(reply.thread_id)}`, `Reply · ${reply.thread?.title || 'Discussion'} · ${new Date(reply.created_at).toLocaleDateString()}`)));
         }
       } catch (_) { tell(forumStatus, 'Forum activity is not available until the forum migration and connection are configured.'); }
     } else tell(forumStatus, 'Forum service is not connected.');
@@ -278,7 +278,7 @@
         if (!/^[A-Za-z0-9_]{3,16}$/.test(username)) throw new Error('Minecraft username must contain 3–16 letters, numbers, or underscores.');
         result = await db.auth.signUp({ email, password, options: { data: { username, minecraft_username: username } } });
       } else if (mode === 'reset') {
-        result = await db.auth.resetPasswordForEmail(email, { redirectTo: new URL('login?reset=1', location.href).toString() });
+        result = await db.auth.resetPasswordForEmail(email, { redirectTo: new URL('login.html?reset=1', location.href).toString() });
       } else if (mode === 'change-password') {
         if (!passwordInput.value || passwordInput.value.length < 8) throw new Error('Choose a password with at least 8 characters.');
         result = await db.auth.updateUser({ password: passwordInput.value });

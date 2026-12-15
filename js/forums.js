@@ -66,7 +66,7 @@
     const name = String(username || '');
     if (!/^[A-Za-z0-9_]{1,16}$/.test(name)) return node('strong', '', name || 'Community member');
     const link = node('a', 'forum-profile-link', name);
-    link.href = `player?username=${encodeURIComponent(name)}`;
+    link.href = `player.html?username=${encodeURIComponent(name)}`;
     return link;
   };
   const status = (message, kind = 'info') => {
@@ -171,8 +171,8 @@
     if (els.back) els.back.hidden = !detail;
   };
   const login = () => {
-    const next = encodeURIComponent(`forums${window.location.search || ''}`);
-    window.location.href = `login?redirect=${next}`;
+    const next = encodeURIComponent(`forums.html${window.location.search || ''}`);
+    window.location.href = `login.html?redirect=${next}`;
   };
 
   function renderCategories() {
@@ -242,7 +242,7 @@
     if (thread.is_locked) tags.append(node('span', 'pg-badge', 'Locked'));
     if (thread.category?.name) tags.append(node('span', 'pg-badge', thread.category.name));
     const title = node('a', 'forum-thread-title', thread.title);
-    title.href = `forums?thread=${encodeURIComponent(thread.id)}`;
+    title.href = `forums.html?thread=${encodeURIComponent(thread.id)}`;
     title.addEventListener('click', event => {
       event.preventDefault(); openThread(thread.id, true);
     });
@@ -400,7 +400,7 @@
       if (signedInUser && (signedInUser.id === thread.author_id || permissions.moderator)) {
         actions.append(actionButton('Delete discussion', async () => {
           if (!window.confirm('Delete this discussion and its replies?')) return;
-          try { await api.deleteThread(thread.id, 'Removed through the forum interface'); window.history.pushState({}, '', 'forums'); setListMode(false); currentThread = null; await refreshThreads(true); }
+          try { await api.deleteThread(thread.id, 'Removed through the forum interface'); window.history.pushState({}, '', 'forums.html'); setListMode(false); currentThread = null; await refreshThreads(true); }
           catch (error) { toast(error.message || 'Could not delete the discussion.'); }
         }, 'ghost'));
       }
@@ -443,11 +443,11 @@
         root.append(form);
       } else {
         const signIn = node('div', 'pg-callout', 'Sign in to join the discussion.');
-        const link = node('a', 'pg-btn', 'Log in'); link.href = `login?redirect=${encodeURIComponent(`forums?thread=${thread.id}`)}`;
+        const link = node('a', 'pg-btn', 'Log in'); link.href = `login.html?redirect=${encodeURIComponent(`forums.html?thread=${thread.id}`)}`;
         signIn.append(document.createTextNode(' '), link); root.append(signIn);
       }
       els.detail.replaceChildren(root);
-      if (pushHistory) window.history.pushState({}, '', `forums?thread=${encodeURIComponent(threadId)}`);
+      if (pushHistory) window.history.pushState({}, '', `forums.html?thread=${encodeURIComponent(threadId)}`);
     } catch (error) {
       els.detail.replaceChildren(node('div', 'pg-empty', error.message || 'This discussion could not be loaded.'));
     }
@@ -488,7 +488,7 @@
   els.closeDialog.addEventListener('click', () => els.dialog.close());
   els.loadMore.addEventListener('click', () => refreshThreads(false));
   els.back.addEventListener('click', () => {
-    currentThread = null; window.history.pushState({}, '', 'forums'); setListMode(false); refreshThreads(true);
+    currentThread = null; window.history.pushState({}, '', 'forums.html'); setListMode(false); refreshThreads(true);
   });
   els.form.addEventListener('submit', async event => {
     event.preventDefault();

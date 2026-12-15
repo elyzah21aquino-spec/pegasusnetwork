@@ -41,7 +41,7 @@
       form.reset();
       if (id) {
         const link = document.getElementById('pgTicketFollowup');
-        if (link) { link.href = `ticket?id=${encodeURIComponent(id)}`; link.hidden = false; }
+        if (link) { link.href = `ticket.html?id=${encodeURIComponent(id)}`; link.hidden = false; }
       }
     } catch (error) { tell(error?.message || 'Your request could not be submitted. Please try again.', true); }
     finally { submit.disabled = false; }
