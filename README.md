@@ -13,7 +13,7 @@ This is an additive rebuild of the supplied PegasusPvP website source. It preser
 | `staff.html` | Staff and recruitment | Carries forward the staff/recruitment work from the previous package |
 | `rules.html` | Rules and privacy | New baseline guidance page; explicitly identifies the rules as a draft until the network publishes its approved policy |
 | `support.html` | Private support requests | Request submission, private ticket history, and permission-gated staff review queue; awaiting migration 004 and existing client configuration |
-| `store.html` | Store | New branded availability page; no product catalogue, prices, or checkout provider were present in the supplied source, so no fake purchases are shown |
+| `store.html` | Store | Premium storefront with verified catalogue loading, category/search filters, featured items, persistent cart, quantity controls, subtotal calculation, and a secure checkout hand-off. Empty until official products and a trusted checkout API are configured. |
 | `login.html` | Account access | New login/register/reset page that calls the existing Supabase Auth client if it is exposed by the existing site bootstrap |
 
 `pegasuspvp-notifications-center.html` is included as a compatibility copy of `index.html` for deployments that use the originally supplied filename. Deploy either it or `index.html` as the homepage, not both as separate page versions.
@@ -34,8 +34,11 @@ pegasuspvp-notifications-center.html
 css/
   site-overhaul.css
   staff-overhaul.css
+  store.css
 js/
   account.js
+  store-config.js
+  store.js
   forum-supabase-adapter.js
   forums.js
   pegasus-auth-bridge.js
@@ -50,7 +53,7 @@ supabase/
   002_forums_system.sql
   003_staff_announcements.sql
   004_support_tickets.sql
-.env.example
+env.example
 TEST_REPORT.md
 DEPLOYMENT.md
 original-source/
@@ -62,6 +65,7 @@ original-source/
 BRIEF.md
 CHANGES.md
 TEST_REPORT.md
+STORE-INTEGRATION.md
 ```
 
 ## What was not supplied
@@ -89,7 +93,7 @@ The original uploads are preserved under `original-source/`. No service key, pri
    window.PEGASUS_SUPABASE_CLIENT = existingSupabaseClient;
    ```
 
-   Do not call `createClient()` again. Load the existing client bootstrap before `js/forum-supabase-adapter.js`, `js/staff-supabase-adapter.js`, `js/support-supabase-adapter.js`, `js/account.js`, and `js/pegasus-auth-bridge.js`. The `.env.example` file is a deployment-variable checklist only; static HTML does not read `.env` files directly.
+   Do not call `createClient()` again. Load the existing client bootstrap before `js/forum-supabase-adapter.js`, `js/staff-supabase-adapter.js`, `js/support-supabase-adapter.js`, `js/account.js`, and `js/pegasus-auth-bridge.js`. The `env.example` file is a deployment-variable checklist only; static HTML does not read `.env` files directly.
 4. **Apply migrations only after schema review.** Apply `supabase/001_staff_system.sql` first, provision the known staff accounts using the existing Auth UUIDs, then apply `supabase/002_forums_system.sql`, `supabase/003_staff_announcements.sql`, and `supabase/004_support_tickets.sql`. Migrations 002, 003, and 004 depend on the staff tables and permission helpers from migration 001. Migration 004 creates the private support-ticket schema and reviewer functions; it does not change existing notifications or account tables.
 5. **Provision the owner.** The staff migration seeds only `Makemenicer` (Owner) and `Raizukennn` (Developer). Link their pre-existing Auth user UUIDs; these UUIDs are not in the package and must not be guessed. Example for the owner:
 
@@ -139,7 +143,7 @@ The known staff profiles remain only `Makemenicer` and `Raizukennn`. The Co-Owne
 
 ### Store and rules
 
-No commerce provider, product catalogue, or pricing data was supplied, so `store.html` avoids fake purchase flows. The rules page is marked as baseline draft guidance, not an assertion of the network's approved official rulebook. Replace it with the final approved policy text before launch.
+The store includes the storefront, catalogue adapter, category/search filters, persistent browser cart, quantity limits, subtotal calculation, Minecraft username checkout form, and secure hosted-payment redirect validation. The supplied project still contains no official product catalogue, verified prices, terms, provider credentials, order API, or Minecraft delivery integration. Therefore the product list starts empty and checkout remains disabled until those services are configured. See `STORE-INTEGRATION.md` for the exact public catalogue format and server-side checkout contract. The rules page is marked as baseline draft guidance, not an assertion of the network's approved official rulebook. Replace it with the final approved policy text before launch.
 
 ## Security notes
 

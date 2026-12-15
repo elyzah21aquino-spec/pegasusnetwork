@@ -16,7 +16,7 @@ This source bundle is prepared for deployment, but must be connected to the exis
 - Expose the already-created client as `window.PEGASUS_SUPABASE_CLIENT`.
 - Do not create a second client for these pages.
 - The browser may use the project's public anon/publishable key with RLS enabled. Never expose a service-role or secret key.
-- `.env.example` is a checklist for hosting/server-side configuration. Static HTML does not read `.env` files by itself.
+- `env.example` is a checklist for hosting/server-side configuration. Static HTML does not read `.env` files by itself.
 
 ## 3. Review and apply database migrations
 
@@ -41,7 +41,7 @@ Deploy all root HTML pages plus `css/`, `js/`, and `supabase/` with the same rel
 
 - Preserve and load the real `window.PEGASUS_SOCIAL` adapter for friends, messages, and existing social alerts.
 - Configure a real LiteBans-compatible punishment endpoint or `window.PEGASUS_PUNISHMENTS.lookup()` adapter.
-- Add the approved store catalogue and payment provider before enabling checkout.
+- Configure the public store catalogue and server-side checkout API as documented in `STORE-INTEGRATION.md`. Add only the approved payment hostnames to `js/store-config.js`; keep provider secrets on the server. The browser store is intentionally empty and checkout-disabled until the verified products, price validation, payment webhook, and delivery service are in place.
 - Replace the draft rules guidance with the network-approved rules and privacy policy.
 - Confirm whether the production Auth provider supports email/password. If it is OAuth/Discord-only, retain that provider flow instead of enabling a second login model.
 

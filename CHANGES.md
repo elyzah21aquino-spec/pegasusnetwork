@@ -74,3 +74,12 @@
 - Clean URLs: `gamemodes.html` is now `gamemode.html` and links drop `.html` (`/gamemode`, `/forums`, `/login`...). `gamemodes.html` remains as a redirect so old links keep working. GitHub Pages serves `/name` for `name.html` automatically.
 - `css/pegasus-design-system.css`: new glass nav, glow panels, animated hero/buttons (respects reduced-motion).
 - Not touched: `punishment.html`, `punishment-appeal.html`, `js/punishments-static.js`, `scripts/export-punishments.js`, `.github/workflows/static.yml`.
+
+## Storefront completion pass
+
+- Rebuilt `store.html` as a responsive premium store with a verified-catalogue state, featured products, category filters, search, product feature/terms display, and accessible cart/checkout dialogs.
+- Added `js/store-config.js` and `js/store.js` for public catalogue loading, product validation, persistent cart storage, quantity limits, subtotal calculations, Minecraft username validation, and hosted checkout hand-off.
+- Added `css/store.css` for the responsive storefront and modal experience.
+- Added `STORE-INTEGRATION.md` documenting the catalogue payload, checkout request/response, trusted payment-host allowlist, webhook verification, idempotent delivery, and GitHub Pages constraints.
+- Kept the catalogue empty and checkout disabled because the supplied bundle has no verified products/prices/provider/order API. No fake products, payment confirmation, order records, or delivery commands were added.
+- Did not change the existing Supabase client/migrations, database schema/data, `.github/workflows/static.yml`, or any protected `/services` paths.
