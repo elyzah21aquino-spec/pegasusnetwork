@@ -1,12 +1,17 @@
 /* Shared presentation helpers only; no backend or API contracts are changed. */
 (() => {
   'use strict';
-  const current = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const strip = value => value.replace(/\.html$/i, '').replace(/^\.\/?$/, 'index').replace(/^gamemodes$/i, 'gamemode').toLowerCase() || 'index';
+  if (/\.html$/i.test(location.pathname) && /^https?:$/.test(location.protocol)) {
+    const clean = location.pathname.replace(/index\.html$/i, '').replace(/\.html$/i, '').replace(/gamemodes$/, 'gamemode') || '/';
+    try { history.replaceState(null, '', clean + location.search + location.hash); } catch (_) {}
+  }
+  const current = strip(location.pathname.split('/').pop() || 'index');
   document.querySelectorAll('.nav-bar a[href]').forEach(link => {
     const raw = link.getAttribute('href') || '';
     if (!raw || raw.startsWith('#') || /^https?:/i.test(raw)) return;
-    const target = raw.split('#')[0].split('?')[0].toLowerCase() || 'index.html';
-    const active = target === current || (current === '' && target === 'index.html');
+    const target = strip(raw.split('#')[0].split('?')[0]);
+    const active = target === current;
     link.classList.toggle('active', active);
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');

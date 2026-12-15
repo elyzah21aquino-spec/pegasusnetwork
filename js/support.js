@@ -46,7 +46,7 @@
       if (ticket.staff_response) copy.append(element('p', 'pg-support-response', `Staff response: ${ticket.staff_response}`));
       const actions = element('div', 'pg-ticket-meta');
       const open = element('a', '', 'Open request details');
-      open.href = `ticket.html?id=${encodeURIComponent(ticket.id)}`;
+      open.href = `ticket?id=${encodeURIComponent(ticket.id)}`;
       actions.append(open);
       copy.append(actions);
       card.append(copy);
