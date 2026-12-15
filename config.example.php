@@ -9,7 +9,7 @@ return [
     'host'         => 'YOUR_DATABASE_HOST',      // from the panel's Databases page (not localhost unless same machine)
     'port'         => 3306,
     'database'     => 'YOUR_DATABASE_NAME',
-    'username'     => 'YOUR_DATABASE_USER',      // ideally a read-only user (SELECT only)
+    'username'     => 'YOUR_DATABASE_USER',      // use a dedicated read-only user (SELECT only), NOT the panel admin account
     'password'     => 'YOUR_DATABASE_PASSWORD',
     'table_prefix' => 'litebans_',               // must match sql.table_prefix in LiteBans config.yml
     'console_name' => 'Console',                 // must match console_sender_name in LiteBans config.yml
@@ -20,5 +20,7 @@ return [
         // 'https://www.pegasuspvp.net',
     ],
     // Max lookups per IP per minute.
-    'rate_limit_per_minute' => 30,
+    'rate_limit_per_minute' => 60,
+    // Seconds the dashboard totals are cached (reduces database load).
+    'stats_cache_seconds' => 15,
 ];

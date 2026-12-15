@@ -31,7 +31,7 @@ jobs:
             "console_name" => "Console",
             "max_rows" => 50,
             "allowed_origins" => [],
-            "rate_limit_per_minute" => 30,
+            "rate_limit_per_minute" => 60,
           ];
           file_put_contents("api/config.php", "<?php\nreturn " . var_export($cfg, true) . ";\n");
           '

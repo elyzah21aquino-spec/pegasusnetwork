@@ -1291,6 +1291,7 @@
 <p>Look up a Minecraft player to view their punishment history across the PegasusPvP network.</p>
 </header>
 <section aria-label="Punishment search">
+<div id="punStats" class="pun-stats" aria-live="polite" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 16px"></div>
 <div aria-label="Punishment type" class="pun-toolbar" role="tablist">
 <button aria-selected="true" class="pun-tab" data-kind="bans" role="tab" type="button">Bans</button>
 <button aria-selected="false" class="pun-tab" data-kind="kicks" role="tab" type="button">Kicks</button>
@@ -1298,7 +1299,7 @@
 <button aria-selected="false" class="pun-tab" data-kind="warnings" role="tab" type="button">Warnings</button>
 <form class="pun-search" id="punSearchForm" role="search">
 <svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-<input aria-label="Minecraft username" autocapitalize="none" autocomplete="off" id="punPlayerName" maxlength="16" name="username" pattern="[A-Za-z0-9_]{1,16}" placeholder="Enter a Minecraft Username..." spellcheck="false" type="text"/>
+<input aria-label="Minecraft username, UUID or punishment ID" autocapitalize="none" autocomplete="off" id="punPlayerName" maxlength="36" name="username" placeholder="Username, UUID or #ID..." spellcheck="false" type="text"/>
 <button type="submit">Search</button>
 </form>
 </div>
@@ -1445,13 +1446,14 @@
         const table = document.createElement('table'); table.className = 'pun-table';
         const thead = document.createElement('thead');
         const headerRow = document.createElement('tr');
-        ['Player', 'Moderator', 'Reason', 'Date', 'Expires', 'Server'].forEach(label => {
+        ['ID', 'Player', 'Moderator', 'Reason', 'Date', 'Expires', 'Server'].forEach(label => {
           const th = document.createElement('th'); th.scope = 'col'; th.textContent = label; headerRow.appendChild(th);
         });
         thead.appendChild(headerRow); table.appendChild(thead);
         const tbody = document.createElement('tbody');
         data.forEach(record => {
           const tr = document.createElement('tr');
+          makeCell(tr, record.id ? ('#' + record.id) : '—');
           const playerName = cleanText(record.player_name || username) || 'Unknown';
           tr.appendChild(whoCell(playerName, false));
           const staff = cleanText(record.staff_name || 'Console');
@@ -1462,6 +1464,7 @@
           const exp = makeCell(tr, record.expires_at_label || (record.expires_at ? niceDate(record.expires_at) : '—'), 'pun-exp ' + statusKey);
           const srv = cleanText(record.server || '*');
           makeCell(tr, srv === '*' ? 'All' : srv);
+          if (record.ip_punishment) { const b = tr.children[1]; if (b) b.title = 'IP punishment'; }
           tbody.appendChild(tr);
         });
         table.appendChild(tbody); wrap.appendChild(table); results.appendChild(wrap);
@@ -1481,9 +1484,9 @@
       }
       async function searchPlayer() {
         const username = input.value.trim();
-        if (username && !/^[A-Za-z0-9_]{1,16}$/.test(username)) {
+        if (username && !/^(#?\d{1,10}|[A-Za-z0-9_]{1,16}|[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12})$/.test(username)) {
           input.focus();
-          stateView('error', 'Check the username', 'Enter a valid Minecraft username (1–16 letters, numbers, or underscores).');
+          stateView('error', 'Check the username', 'Enter a Minecraft username, a UUID, or a punishment ID like #1234.');
           meta.textContent = 'Invalid username';
           return;
         }
@@ -1526,6 +1529,30 @@
         searchPlayer();
       }));
       form.addEventListener('submit', event => { event.preventDefault(); searchPlayer(); });
+
+
+      // ---- Dashboard stats + live refresh (polls the read-only API; LiteBans stays the single source of truth) ----
+      const statsBox = document.getElementById('punStats');
+      async function loadStats() {
+        if (!statsBox || !API_URL) return;
+        try {
+          const url = new URL(API_URL, window.location.href); url.searchParams.set('action', 'stats');
+          const res = await fetch(url.toString(), { cache: 'no-store', credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+          const d = await res.json();
+          if (!res.ok || !d.ok) throw new Error(d.message || 'Stats unavailable');
+          const items = [['Total punishments', d.totals.all], ['Active bans', d.active.bans], ['Active mutes', d.active.mutes],
+                         ['Warnings', d.totals.warnings], ['Kicks', d.totals.kicks], ['Expired / removed', d.expired.total]];
+          statsBox.textContent = '';
+          items.forEach(([label, value]) => {
+            const card = document.createElement('div'); card.style.cssText = 'padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.04)';
+            const n = document.createElement('div'); n.style.cssText = 'font-size:1.5rem;font-weight:700'; n.textContent = Number(value).toLocaleString();
+            const l = document.createElement('div'); l.style.cssText = 'font-size:.78rem;opacity:.75'; l.textContent = label;
+            card.append(n, l); statsBox.appendChild(card);
+          });
+        } catch (e) { statsBox.textContent = ''; }
+      }
+      loadStats();
+      setInterval(() => { if (!document.hidden) { loadStats(); if (document.activeElement !== input) searchPlayer(); } }, 30000);
 
       searchPlayer(); // show the latest records on page load
 
