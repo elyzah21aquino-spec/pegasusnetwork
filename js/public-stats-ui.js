@@ -98,7 +98,7 @@
           }
           if (validUsername(entry?.username)) {
             const link = node('a', '', entry.username);
-            link.href = `player.html?username=${encodeURIComponent(entry.username)}`;
+            link.href = `player?username=${encodeURIComponent(entry.username)}`;
             playerWrap.append(link);
           } else {
             playerWrap.append(node('span', 'pg-muted', 'Unknown player'));
