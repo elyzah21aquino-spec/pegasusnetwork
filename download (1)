@@ -1,3 +1,0 @@
-# Never commit real database credentials
-api/config.php
-.env
