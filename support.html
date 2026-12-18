@@ -1138,7 +1138,7 @@
 
   </style>
 <style id="pegasus-staff-navigation-grid">
-.nav-bar { grid-template-columns: repeat(9, minmax(0, 1fr)) !important; }
+.nav-bar { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; }
 @media (max-width: 900px) { .nav-bar { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
 @media (max-width: 560px) { .nav-bar { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 </style><link href="css/site-overhaul.css" rel="stylesheet"/>
@@ -1190,7 +1190,7 @@
 <label class="pg-field">Details<textarea maxlength="6000" name="details" placeholder="Include steps to reproduce and relevant context. Do not include passwords." required="" rows="5"></textarea></label>
 <div><button class="pg-btn" id="supportSubmit" type="submit">Submit support request</button><p aria-live="polite" class="pg-muted" id="supportMessage"></p></div>
 </form>
-<section class="pg-panel" hidden style="margin-top:18px"><div class="pg-panel-head"><h2>My support requests</h2><span class="pg-badge">Private</span></div><div class="pg-panel-body"><p aria-live="polite" class="pg-muted" id="supportMyTicketsStatus">Sign in to view your requests.</p><div class="pg-account-notification-list" id="supportMyTicketsList"></div></div></section>
+<section class="pg-panel" style="margin-top:18px"><div class="pg-panel-head"><h2>My support requests</h2><span class="pg-badge">Private</span></div><div class="pg-panel-body"><p aria-live="polite" class="pg-muted" id="supportMyTicketsStatus">Sign in to view your requests.</p><div class="pg-account-notification-list" id="supportMyTicketsList"></div></div></section>
 <section class="pg-panel" hidden="" id="supportReviewPanel" style="margin-top:18px"><div class="pg-panel-head"><h2>Support review queue</h2><span class="pg-badge crimson">Staff access</span></div><div class="pg-panel-body"><div class="pg-form-row"><label class="pg-field">Filter by status<select id="supportQueueFilter"><option value="">All active and closed</option><option>Open</option><option>Under Review</option><option>Awaiting Player</option><option>Resolved</option><option>Closed</option></select></label><button class="pg-btn secondary" id="supportQueueRefresh" type="button">Refresh queue</button></div><p aria-live="polite" class="pg-muted" id="supportQueueStatus"></p><div id="supportQueueList"></div></div></section>
 </div></section>
 </div></main><footer class="site-footer">

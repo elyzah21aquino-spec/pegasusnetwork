@@ -1128,6 +1128,6 @@
   
 
 
-.nav-bar { grid-template-columns: repeat(9, minmax(0, 1fr)) !important; }
+.nav-bar { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; }
 @media (max-width: 900px) { .nav-bar { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
 @media (max-width: 560px) { .nav-bar { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }

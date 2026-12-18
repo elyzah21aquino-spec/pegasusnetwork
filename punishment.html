@@ -1247,7 +1247,7 @@
     }
   </style>
 <style id="pegasus-staff-navigation-grid">
-.nav-bar { grid-template-columns: repeat(9, minmax(0, 1fr)) !important; }
+.nav-bar { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; }
 @media (max-width: 900px) { .nav-bar { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
 @media (max-width: 560px) { .nav-bar { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 </style><link href="css/site-overhaul.css" rel="stylesheet"/>
@@ -1274,6 +1274,7 @@
 <a href="gamemodes.html">⚔  Games</a>
 <a aria-label="Punishment" class="active" href="punishment.html"><span aria-hidden="true" class="nav-icon-shield">⛨</span> Punishment</a>
 <a href="forums.html">▤  Forums</a><a href="leaderboards.html">♜  Leaderboards</a>
+<a href="rules.html">⚖  Rules &amp; Policies</a>
 <a href="support.html">✉  Support</a>
 <a href="store.html">♜  Store</a>
 <a href="staff.html">♟ Staff</a><button aria-expanded="false" class="search-toggle" id="searchToggle" type="button">⌕  Search</button>
@@ -1317,7 +1318,7 @@
 </div>
 </div>
 </section>
-
+<p class="punishment-footer-note">Punishment records are read directly from the LiteBans MySQL database. This page is read-only and does not issue, remove, or modify punishments.</p>
 </div>
 </main>
 <footer class="site-footer">
@@ -1545,11 +1546,11 @@
             const l = document.createElement('div'); l.style.cssText = 'font-size:.78rem;opacity:.75'; l.textContent = label;
             card.append(n, l); statsBox.appendChild(card);
           });
-          if (d.generated_at) { const note = document.createElement('div'); note.style.cssText = 'grid-column:1/-1;font-size:.75rem;opacity:.6'; note.textContent = 'Data updated ' + new Date(d.generated_at).toLocaleString() + ' (refreshes about every 10 minutes)'; statsBox.appendChild(note); }
+          if (d.generated_at) { const note = document.createElement('div'); note.style.cssText = 'grid-column:1/-1;font-size:.75rem;opacity:.6'; note.textContent = 'Data updated ' + new Date(d.generated_at).toLocaleString() + ' (automatic refresh every 5 seconds)'; statsBox.appendChild(note); }
         } catch (e) { statsBox.textContent = ''; }
       }
       loadStats();
-      setInterval(() => { if (!document.hidden) { loadStats(); if (document.activeElement !== input) searchPlayer(); } }, 30000);
+      setInterval(() => { if (!document.hidden) { loadStats(); if (document.activeElement !== input) searchPlayer(); } }, 5000);
 
       searchPlayer(); // show the latest records on page load
 

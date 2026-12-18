@@ -83,3 +83,14 @@
 - Added `STORE-INTEGRATION.md` documenting the catalogue payload, checkout request/response, trusted payment-host allowlist, webhook verification, idempotent delivery, and GitHub Pages constraints.
 - Kept the catalogue empty and checkout disabled because the supplied bundle has no verified products/prices/provider/order API. No fake products, payment confirmation, order records, or delivery commands were added.
 - Did not change the existing Supabase client/migrations, database schema/data, `.github/workflows/static.yml`, or any protected `/services` paths.
+
+
+## MMORPG redesign implementation pass (2026-12-19)
+
+- Replaced the primary navigation's Forums entry with a single Rules entry while retaining the existing forum route and database implementation for compatibility.
+- Renamed the homepage Network Journal heading to NEWS FEED and updated its introduction.
+- Replaced the homepage's community platform shortcut grid with the official Discord invitation only; no other social platform links are added.
+- Updated the game directory to feature KitPvP as the only current gamemode and added clearly labelled Coming Soon presentation cards for future modes.
+- Populated the central store configuration with the Gold packages, bundles, subscriptions, custom tag, and pet products and prices specified in the supplied redesign brief. Product original prices, discounts, and stock counters are not fabricated; the existing checkout remains unavailable until a verified provider and backend are configured. Mystery Box remains inactive until secure server-side reward selection exists.
+- Changed the existing read-only punishment page polling interval from 30 seconds to 5 seconds. Live operation still depends on the configured LiteBans-compatible endpoint.
+- Adjusted navigation grid columns to match the revised eight-item primary navigation.
