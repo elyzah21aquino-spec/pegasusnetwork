@@ -1,5 +1,0 @@
-GITHUB SETUP (GitHub only) - see PUNISHMENT-SETUP.md
-1. Upload everything to the ROOT of your repo, including the hidden .github folder.
-2. Settings -> Pages -> Source: GitHub Actions.
-3. Settings -> Secrets and variables -> Actions: LITEBANS_DB_HOST, LITEBANS_DB_PORT, LITEBANS_DB_NAME, LITEBANS_DB_USER, LITEBANS_DB_PASS
-4. Actions -> Deploy website -> Run workflow.

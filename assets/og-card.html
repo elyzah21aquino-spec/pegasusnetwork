@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PegasusPvP — Open Graph card (dev helper)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#050e22}canvas{display:block;max-width:100%}</style>
+</head>
+<body>
+<canvas id="c" width="1200" height="630"></canvas>
+<script>
+(function () {
+  var cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  var W = 1200, H = 630;
+  function rr(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function glow(x, y, rx, ry, color) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(1, ry / rx);
+    var g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+    g.addColorStop(0, color); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  var seed = 1337;
+  function rnd() { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+
+  function mountains(peaks, baseY, step, base, shade, snow, snowShade, snowAt) {
+    var ys = new Array(W + 2), x, i;
+    for (x = 0; x <= W; x++) {
+      var best = 0;
+      for (i = 0; i < peaks.length; i++) {
+        var p = peaks[i], d = Math.abs(x - p.x * W);
+        if (d < p.hw * W) { var t = 1 - d / (p.hw * W); var v = p.h * H * Math.pow(t, p.pow || 1.3); if (v > best) best = v; }
+      }
+      ys[x] = baseY - Math.round(best / step) * step;
+    }
+    for (x = 0; x < W; x += 2) {
+      var y = ys[x], xn = ys[Math.min(W, x + 8)], xp = ys[Math.max(0, x - 8)];
+      var right = xn > y + 2 || (Math.abs(xn - y) <= 2 && xp < y);
+      ctx.fillStyle = right ? shade : base; ctx.fillRect(x, y, 2, H - y);
+      ctx.fillStyle = right ? shade : base; ctx.fillRect(x, y, 2, 3);
+      var elev = baseY - y;
+      if (elev > snowAt * H) {
+        var sn = Math.round(((elev - snowAt * H) * 0.72) / step) * step + step;
+        ctx.fillStyle = right ? snowShade : snow; ctx.fillRect(x, y, 2, sn);
+        if ((x + (right ? 6 : 0)) % 14 < 2) { ctx.fillStyle = right ? shade : base; ctx.fillRect(x, y + sn - step, 2, step); }
+      }
+    }
+  }
+  function drawPine(cx, baseY, size, dark, snow, trunk) {
+    size = Math.max(10, Math.round(size));
+    var tiers = Math.max(3, Math.round(size / 26)), tierH = Math.max(4, Math.round(size / tiers));
+    var y = Math.round(baseY - size);
+    for (var i = 0; i < tiers; i++) {
+      var maxHalf = Math.max(2, Math.round(((i + 1) / tiers) * (size * 0.42)));
+      for (var r = 0; r < tierH; r++) {
+        var half = Math.max(2, Math.round(((r + 1) / tierH) * maxHalf));
+        ctx.fillStyle = dark; ctx.fillRect(cx - half, y + r, half * 2, 1.5);
+        if (r < 2) { var sh = r === 0 ? half : Math.max(2, half - 1); ctx.fillStyle = snow; ctx.fillRect(cx - sh, y + r, sh * 2, 1.5); }
+      }
+      y += tierH;
+    }
+    ctx.fillStyle = trunk || dark;
+    var tw = Math.max(2, Math.round(size * 0.06));
+    ctx.fillRect(cx - tw, baseY, tw * 2, Math.max(3, Math.round(size * 0.12)));
+  }
+  function drawCabin(cx, gy, u) {
+    var wallW = 22 * u, wallH = 11 * u, wx = cx - Math.round(wallW / 2), wy = gy - wallH;
+    [[cx - 6 * u, wy + 4.5 * u], [cx + 7 * u, wy + 4.5 * u]].forEach(function (pt) {
+      var grd = ctx.createRadialGradient(pt[0], pt[1], 0, pt[0], pt[1], 15 * u);
+      grd.addColorStop(0, 'rgba(255,205,110,.55)'); grd.addColorStop(0.4, 'rgba(255,180,80,.2)'); grd.addColorStop(1, 'rgba(255,170,70,0)');
+      ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(pt[0], pt[1], 15 * u, 0, Math.PI * 2); ctx.fill();
+    });
+    var chX = cx + 6 * u, chTop = wy - 15 * u;
+    ctx.fillStyle = '#7c4b3a'; ctx.fillRect(chX, chTop, 3 * u, 10 * u);
+    ctx.fillStyle = '#5c3529'; ctx.fillRect(chX - Math.round(u * 0.5), chTop, 4 * u, u);
+    ctx.fillStyle = '#f2f9ff'; ctx.fillRect(chX - Math.round(u * 0.5), chTop - u, 4 * u, u);
+    ctx.fillStyle = 'rgba(205,222,245,.34)'; ctx.fillRect(chX + u, chTop - 4 * u, 2 * u, 2 * u);
+    ctx.fillStyle = 'rgba(205,222,245,.24)'; ctx.fillRect(chX + 2 * u, chTop - 7 * u, 3 * u, 2 * u);
+    ctx.fillStyle = '#6e4a33'; ctx.fillRect(wx, wy, wallW, wallH);
+    ctx.fillStyle = '#573827';
+    for (var ly = wy + 3 * u; ly < gy; ly += 3 * u) ctx.fillRect(wx, ly, wallW, Math.max(1, Math.round(u * 0.6)));
+    ctx.fillStyle = 'rgba(25,14,9,.28)'; ctx.fillRect(wx + wallW - 3 * u, wy, 3 * u, wallH);
+    ctx.fillStyle = '#4a2e20'; ctx.fillRect(wx, wy, u, wallH); ctx.fillRect(wx + wallW - u, wy, u, wallH);
+    var dW = 4 * u, dH = 8 * u, dx = cx - Math.round(dW / 2);
+    ctx.fillStyle = '#2c1a10'; ctx.fillRect(dx - Math.round(u * 0.5), gy - dH - Math.round(u * 0.5), dW + u, dH + Math.round(u * 0.5));
+    ctx.fillStyle = '#3d2417'; ctx.fillRect(dx, gy - dH, dW, dH);
+    ctx.fillStyle = '#f6c453'; ctx.fillRect(dx + dW - Math.round(1.4 * u), gy - Math.round(dH * 0.5), Math.max(2, Math.round(u * 0.8)), Math.max(2, Math.round(u * 0.8)));
+    [[cx - 9 * u, wy + 2 * u], [cx + 4 * u, wy + 2 * u]].forEach(function (p) {
+      var x0 = p[0], y0 = p[1], ww = 5 * u, wh = 5 * u, mw = Math.max(2, Math.round(u * 0.7));
+      ctx.fillStyle = '#2c1a10'; ctx.fillRect(x0 - Math.round(u * 0.5), y0 - Math.round(u * 0.5), ww + u, wh + u);
+      ctx.fillStyle = '#ffd76a'; ctx.fillRect(x0, y0, ww, wh);
+      ctx.fillStyle = '#ffe9a8'; ctx.fillRect(x0, y0, ww, Math.round(wh / 2));
+      ctx.fillStyle = '#2c1a10';
+      ctx.fillRect(x0 + Math.round(ww / 2) - Math.round(mw / 2), y0, mw, wh);
+      ctx.fillRect(x0, y0 + Math.round(wh / 2) - Math.round(mw / 2), ww, mw);
+    });
+    var rHalf = 14 * u, rH = 8 * u, rTop = wy - rH;
+    for (var i = 0; i < rH; i++) {
+      var half = Math.max(u, Math.round(((i + 1) / rH) * rHalf));
+      ctx.fillStyle = '#f2f9ff'; ctx.fillRect(cx - half, rTop + i, half * 2, 1.5);
+      ctx.fillStyle = '#c7def4'; ctx.fillRect(cx + Math.round(half * 0.5), rTop + i, half - Math.round(half * 0.5), 1.5);
+    }
+    ctx.fillStyle = '#16305a'; ctx.fillRect(cx - rHalf, wy - Math.max(1, Math.round(u * 0.6)), rHalf * 2, Math.max(1, Math.round(u * 0.6)));
+    var r2 = 7;
+    function r7() { r2 = (r2 * 16807) % 2147483647; return (r2 & 0xffff) / 0xffff; }
+    for (var k = 0; k < 9; k++) { var ix = cx - rHalf + Math.round(r7() * rHalf * 2); ctx.fillStyle = '#e6f3ff'; ctx.fillRect(ix, wy, Math.max(2, Math.round(u * 0.5)), u + Math.round(r7() * u)); }
+    ctx.fillStyle = '#f3faff'; ctx.fillRect(cx - 12 * u, gy - u, 24 * u, u);
+    ctx.fillStyle = '#ddeefc'; ctx.fillRect(cx - 15 * u, gy, 30 * u, u + Math.round(u * 0.5));
+    ctx.fillStyle = 'rgba(255,199,100,.18)'; ctx.fillRect(cx - 10 * u, gy + u, 20 * u, Math.round(u * 1.6));
+  }
+
+  function paint() {
+    // sky
+    var sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#040b1d'); sky.addColorStop(0.45, '#0a1c3e'); sky.addColorStop(0.8, '#12305c'); sky.addColorStop(1, '#1a3a6b');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+    // auroras
+    glow(260, 110, 430, 150, 'rgba(70,225,255,.28)');
+    glow(660, 80, 470, 140, 'rgba(110,120,255,.24)');
+    glow(1020, 150, 380, 140, 'rgba(70,240,190,.20)');
+    glow(120, 300, 360, 200, 'rgba(60,150,255,.12)');
+    // stars
+    for (var i = 0; i < 170; i++) {
+      var x = rnd() * W, y = rnd() * 310, r = rnd();
+      if (r > 0.9) { ctx.fillStyle = 'rgba(205,240,255,.95)'; ctx.fillRect(x, y, 3, 3); }
+      else { ctx.fillStyle = 'rgba(255,255,255,' + (0.2 + rnd() * 0.55).toFixed(2) + ')'; ctx.fillRect(x, y, 1.5, 1.5); }
+    }
+    // mountains
+    mountains([
+      { x: 0.05, h: 0.24, hw: 0.18 }, { x: 0.2, h: 0.28, hw: 0.16 }, { x: 0.36, h: 0.19, hw: 0.2 },
+      { x: 0.52, h: 0.26, hw: 0.18 }, { x: 0.68, h: 0.19, hw: 0.18 }, { x: 0.84, h: 0.25, hw: 0.18 }, { x: 0.98, h: 0.17, hw: 0.12 }
+    ], 505, 6, '#21417a', '#152c56', '#e9f5ff', '#a9cdf2', 0.13);
+    mountains([
+      { x: 0.12, h: 0.2, hw: 0.2 }, { x: 0.32, h: 0.13, hw: 0.18 }, { x: 0.56, h: 0.17, hw: 0.2 },
+      { x: 0.82, h: 0.21, hw: 0.2 }, { x: 0.99, h: 0.12, hw: 0.12 }
+    ], 552, 6, '#122a52', '#0c1f40', '#cfe6fb', '#8fb8e3', 0.09);
+    // snow bank
+    function hillY(x) { return Math.round(556 + Math.sin(x / 210) * 10 + Math.sin(x / 57 + 1.7) * 4); }
+    for (var sx = 0; sx < W; sx += 2) {
+      var y0 = hillY(sx);
+      ctx.fillStyle = '#f3faff'; ctx.fillRect(sx, y0, 2, 3);
+      ctx.fillStyle = '#ddeefc'; ctx.fillRect(sx, y0 + 3, 2, 7);
+      ctx.fillStyle = '#c3ddf5'; ctx.fillRect(sx, y0 + 10, 2, H - y0 - 10);
+      ctx.fillStyle = '#a4c8ea'; ctx.fillRect(sx, 604, 2, H);
+    }
+    // cabin + pines
+    drawCabin(800, hillY(800) + 3, 3);
+    drawPine(52, hillY(52) + 8, 300, '#0c1f42', '#e9f5ff', '#2a1c14');
+    drawPine(150, hillY(150) + 6, 190, '#0e2348', '#dcefff', '#2a1c14');
+    drawPine(1152, hillY(1152) + 8, 320, '#0b1c3d', '#e9f5ff', '#2a1c14');
+    drawPine(1052, hillY(1052) + 6, 170, '#0e2348', '#dcefff', '#2a1c14');
+    drawPine(560, hillY(560) + 6, 86, '#12305c', '#e2f2ff', '#2a1c14');
+    drawPine(980, hillY(980) + 6, 96, '#0f2950', '#e2f2ff', '#2a1c14');
+    // drifting snow dots
+    for (i = 0; i < 70; i++) {
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.3 + rnd() * 0.55).toFixed(2) + ')';
+      ctx.beginPath(); ctx.arc(rnd() * W, rnd() * H, 1 + rnd() * 2.4, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // ---- text ----
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    // eyebrow
+    ctx.font = '15px "Press Start 2P", monospace';
+    ctx.fillStyle = '#9beeff';
+    ctx.shadowColor = 'rgba(99,230,255,.9)'; ctx.shadowBlur = 12;
+    ctx.fillText('A NEW ERA OF CLASSIC PVP', W / 2, 84);
+    ctx.shadowBlur = 0;
+    // title
+    ctx.font = '82px "Press Start 2P", monospace';
+    var t1 = 'PEGASUS', t2 = 'PVP';
+    var w1 = ctx.measureText(t1).width, w2 = ctx.measureText(t2).width;
+    var tx = (W - (w1 + w2)) / 2;
+    ctx.textAlign = 'left';
+    ctx.shadowColor = 'rgba(99,230,255,.85)'; ctx.shadowBlur = 36;
+    ctx.fillStyle = '#ffffff'; ctx.fillText(t1, tx, 190);
+    ctx.fillStyle = '#63e6ff'; ctx.fillText(t2, tx + w1, 190);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#ffffff'; ctx.fillText(t1, tx, 190);
+    ctx.fillStyle = '#63e6ff'; ctx.fillText(t2, tx + w1, 190);
+    // IP pill
+    ctx.textAlign = 'center';
+    ctx.font = '24px "Press Start 2P", monospace';
+    var ip = 'play.pegasuspvp.net';
+    var ipw = ctx.measureText(ip).width;
+    var pw = Math.min(980, ipw + 76), ph = 62, px = (W - pw) / 2, py = 282;
+    rr(px, py, pw, ph, 16);
+    ctx.fillStyle = 'rgba(4,12,28,.88)'; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(99,230,255,.7)'; ctx.stroke();
+    ctx.fillStyle = '#eaf6ff'; ctx.fillText(ip, W / 2, py + ph / 2 + 2);
+    // sale pill
+    ctx.font = '13px "Press Start 2P", monospace';
+    var sale = 'MERRY CHRISTMAS  ·  30% OFF STORE & SHOP';
+    var sw = ctx.measureText(sale).width;
+    if (sw > 900) { ctx.font = '11px "Press Start 2P", monospace'; sw = ctx.measureText(sale).width; }
+    var bw = Math.min(1000, sw + 68), bh = 44, bx = (W - bw) / 2, by = 372;
+    rr(bx, by, bw, bh, 22);
+    var bg = ctx.createLinearGradient(bx, by, bx, by + bh);
+    bg.addColorStop(0, '#e0364a'); bg.addColorStop(1, '#a81d33');
+    ctx.fillStyle = bg; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.38)'; ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.fillText(sale, W / 2, by + bh / 2 + 1);
+    // footer strip on the snow
+    ctx.font = '11px "Press Start 2P", monospace';
+    ctx.fillStyle = '#0d274f';
+    ctx.fillText('STORE  ·  SHOP  ·  PEGASUS GUARD FOR WINDOWS', W / 2, 592);
+  }
+
+  window.__ogReady = false;
+  function go() { try { paint(); } catch (e) { window.__ogError = String(e); } window.__ogReady = true; }
+  var loaded = (document.fonts && document.fonts.load) ? document.fonts.load('82px "Press Start 2P"').catch(function () {}) : Promise.resolve();
+  Promise.race([loaded, new Promise(function (r) { setTimeout(r, 3500); })]).then(function () { setTimeout(go, 200); });
+})();
+</script>
+</body>
+</html>
