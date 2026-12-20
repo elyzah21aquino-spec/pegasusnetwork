@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff Applications — PegasusPvP</title>
+<meta name="description" content="Apply to join the PegasusPvP staff team as Helper, Moderator, Administrator or Media, and follow the status of your applications.">
+<meta name="theme-color" content="#0a0b10">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://pegasusnetwork.net/staff-applications.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PegasusPvP">
+<meta property="og:title" content="Staff Applications — PegasusPvP">
+<meta property="og:description" content="Apply to join the PegasusPvP staff team as Helper, Moderator, Administrator or Media, and follow the status of your applications.">
+<meta property="og:url" content="https://pegasusnetwork.net/staff-applications.html">
+<meta property="og:image" content="https://pegasusnetwork.net/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/legacy.css">
+<link rel="stylesheet" href="css/theme.css">
+<style id="staff-page-glass-theme">
+    :root {
+      --staff-glass: rgba(23, 25, 34, .68);
+      --staff-line: rgba(224, 232, 247, .15);
+      --staff-muted: #aeb6c6;
+      --staff-gold: #f1c66c;
+    }
+    body { background: radial-gradient(ellipse at 50% 8%, rgba(116,39,73,.22), transparent 38rem), radial-gradient(ellipse at 85% 60%, rgba(65,76,130,.13), transparent 36rem), #08090d; }
+    .masthead { margin-bottom: 0; }
+    .nav-bar { grid-template-columns: .8fr .8fr 1.18fr .9fr 1.25fr .9fr .92fr 1fr; }
+    .portal-frame.staff-portal {
+      max-width: 1040px;
+      border: 1px solid rgba(211,220,238,.23);
+      border-radius: 19px;
+      padding: 10px;
+      background: linear-gradient(145deg, rgba(208,218,234,.34), rgba(45,55,73,.55) 9%, rgba(14,17,25,.94) 28%, rgba(25,28,39,.92) 75%, rgba(174,189,211,.26));
+      box-shadow: 0 22px 65px rgba(0,0,0,.55), 0 0 38px rgba(180,61,88,.09), inset 0 1px 0 rgba(255,255,255,.2);
+      -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    }
+    .staff-portal .portal-inner {
+      min-height: 0; padding: clamp(18px,3vw,34px);
+      border: 1px solid rgba(255,255,255,.09); border-radius: 13px;
+      background: radial-gradient(ellipse at 8% 0%, rgba(184,61,83,.12), transparent 35%), linear-gradient(145deg, rgba(20,22,31,.96), rgba(9,11,17,.97));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08), inset 0 0 50px rgba(255,255,255,.015);
+    }
+    .staff-page { max-width: 920px; margin: 0 auto; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+    .staff-hero { position:relative; display:flex; justify-content:space-between; align-items:flex-end; gap:22px; margin-bottom:23px; padding:5px 1px 17px; }
+    .staff-hero::after { content:""; position:absolute; bottom:0; left:0; width:100%; height:1px; background:linear-gradient(90deg,rgba(241,198,108,.48),rgba(255,255,255,.13),transparent); }
+    .staff-eyebrow-new { display:flex; align-items:center; gap:9px; color:#e8c98b; font:800 9px/1.2 Inter,"Segoe UI",Arial,sans-serif; letter-spacing:.24em; text-transform:uppercase; }
+    .staff-eyebrow-new::before { content:""; width:27px; height:1px; background:linear-gradient(90deg,transparent,#e9c77f); }
+    .staff-hero h1 { margin:10px 0 7px; color:#fff; font:850 clamp(29px,5vw,43px)/1 Inter,"Segoe UI",Arial,sans-serif; letter-spacing:-.055em; text-shadow:0 4px 25px rgba(0,0,0,.5); }
+    .staff-hero p { max-width:590px; margin:0; color:#aab2c0; font:12px/1.7 Inter,"Segoe UI",Arial,sans-serif; }
+    .roster-pill { flex:0 0 auto; display:flex; align-items:center; gap:8px; padding:10px 13px; border:1px solid rgba(228,190,117,.26); border-radius:999px; color:#edd49f; background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(220,170,82,.07)); box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 20px rgba(0,0,0,.2); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); font:800 8px Inter,"Segoe UI",Arial,sans-serif; letter-spacing:.12em; }
+    .roster-pill i { width:7px; height:7px; border-radius:50%; background:#e7c276; box-shadow:0 0 12px rgba(231,194,118,.9); }
+    .staff-apply-banner { position:relative; display:flex; align-items:center; justify-content:space-between; gap:18px; min-height:66px; margin:0 0 16px; padding:15px 20px; overflow:hidden; border:1px solid rgba(255,231,178,.64); border-radius:15px; color:#281b0b; background:linear-gradient(110deg,rgba(255,231,178,.97),rgba(221,183,115,.94) 52%,rgba(255,239,198,.96)); box-shadow:0 12px 30px rgba(195,144,65,.14),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(110,70,27,.18); text-decoration:none; transition:transform .2s,box-shadow .2s; }
+    .staff-apply-banner::before { content:""; position:absolute; inset:0; background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.34) 47%,transparent 68%); transform:translateX(-100%); transition:transform .6s ease; }
+    .staff-apply-banner:hover { transform:translateY(-2px); box-shadow:0 16px 34px rgba(195,144,65,.22),inset 0 1px 0 rgba(255,255,255,.94); }
+    .staff-apply-banner:hover::before { transform:translateX(100%); }
+    .staff-apply-copy { position:relative; z-index:1; font:750 12px/1.5 Inter,"Segoe UI",Arial,sans-serif; }
+    .staff-apply-copy small { display:block; margin-top:2px; color:rgba(44,30,13,.7); font:500 10px/1.5 Inter,"Segoe UI",Arial,sans-serif; }
+    .staff-apply-arrow { position:relative; z-index:1; display:grid; place-items:center; width:34px; height:34px; flex:0 0 34px; border:1px solid rgba(68,46,17,.18); border-radius:10px; background:rgba(255,255,255,.3); font-size:18px; }
+    .staff-role-list { display:grid; gap:13px; }
+    .staff-role-panel { --role-accent:#e8c477; position:relative; padding:16px 17px 17px; overflow:hidden; border:1px solid rgba(221,229,242,.15); border-radius:16px; background:linear-gradient(120deg,rgba(255,255,255,.075),rgba(255,255,255,.025) 48%,rgba(255,255,255,.04)),linear-gradient(135deg,rgba(27,30,41,.88),rgba(13,15,22,.88)); box-shadow:inset 0 1px 0 rgba(255,255,255,.105),inset 0 -1px 0 rgba(0,0,0,.25),0 10px 25px rgba(0,0,0,.23); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); transition:border-color .2s,transform .2s,box-shadow .2s; }
+    .staff-role-panel::before { content:""; position:absolute; top:0; left:15px; right:15px; height:1px; background:linear-gradient(90deg,transparent,var(--role-accent),transparent); opacity:.65; }
+    .staff-role-panel::after { content:""; position:absolute; top:-80px; right:-65px; width:190px; height:150px; border-radius:50%; background:var(--role-accent); opacity:.055; filter:blur(45px); pointer-events:none; }
+    .staff-role-panel:hover { transform:translateY(-2px); border-color:color-mix(in srgb,var(--role-accent) 42%, transparent); box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 15px 32px rgba(0,0,0,.32); }
+    .staff-role-title { position:relative; z-index:1; margin:0 0 12px; color:var(--role-accent); font:800 12px/1.2 Inter,"Segoe UI",Arial,sans-serif; letter-spacing:.015em; text-shadow:0 0 18px color-mix(in srgb,var(--role-accent) 24%, transparent); }
+    .staff-member-row { position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:9px; }
+    .staff-member-card { display:flex; align-items:center; gap:10px; width:min(245px,100%); min-height:58px; padding:8px 11px; border:1px solid rgba(255,255,255,.07); border-radius:11px; background:linear-gradient(125deg,rgba(255,255,255,.085),rgba(255,255,255,.025)); box-shadow:inset 0 1px 0 rgba(255,255,255,.065),0 5px 15px rgba(0,0,0,.14); }
+    .staff-member-avatar { display:grid; place-items:center; width:39px; height:39px; flex:0 0 39px; border:1px solid color-mix(in srgb,var(--role-accent) 62%,rgba(255,255,255,.16)); border-radius:10px; color:var(--role-accent); background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.22),transparent 42%),linear-gradient(145deg,color-mix(in srgb,var(--role-accent) 25%,#222633),rgba(10,12,18,.94)); box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 13px rgba(0,0,0,.23); font:800 17px Inter,"Segoe UI",Arial,sans-serif; }
+    .staff-member-meta { min-width:0; display:grid; gap:3px; }
+    .staff-member-meta strong { color:#f4f3f6; font:750 11px Inter,"Segoe UI",Arial,sans-serif; }
+    .staff-member-meta span { color:#9da6b5; font:10px Inter,"Segoe UI",Arial,sans-serif; }
+    .staff-profile-pending { color:#7d8797!important; font-size:9px!important; }
+    .staff-open-position { position:relative; z-index:1; display:flex; align-items:center; gap:11px; width:min(245px,100%); min-height:57px; padding:8px 11px; border:1px dashed color-mix(in srgb,var(--role-accent) 34%,rgba(255,255,255,.2)); border-radius:11px; background:linear-gradient(120deg,rgba(255,255,255,.045),rgba(255,255,255,.012)); text-decoration:none; transition:background .2s,border-color .2s,transform .2s; }
+    .staff-open-position:hover { transform:translateY(-2px); border-color:var(--role-accent); background:color-mix(in srgb,var(--role-accent) 10%,rgba(255,255,255,.035)); }
+    .staff-open-icon { display:grid; place-items:center; width:34px; height:34px; flex:0 0 34px; border:1px solid color-mix(in srgb,var(--role-accent) 45%,rgba(255,255,255,.15)); border-radius:9px; color:var(--role-accent); background:rgba(255,255,255,.045); font-size:19px; }
+    .staff-open-copy { display:grid; gap:3px; }
+    .staff-open-copy strong { color:#f2f3f6; font:800 11px Inter,"Segoe UI",Arial,sans-serif; }
+    .staff-open-copy span { color:#9ca5b3; font:9px Inter,"Segoe UI",Arial,sans-serif; }
+    .staff-open-copy small { color:var(--role-accent); font:800 7px Inter,"Segoe UI",Arial,sans-serif; letter-spacing:.12em; }
+    .staff-responsibilities { margin-top:28px; padding-top:20px; border-top:1px solid rgba(226,232,243,.11); }
+    .staff-responsibilities-kicker { color:#d8ba7f; font:800 8px Inter,"Segoe UI",Arial,sans-serif; letter-spacing:.2em; }
+    .staff-responsibilities h2 { margin:7px 0 14px; color:#f4f4f7; font:800 22px Inter,"Segoe UI",Arial,sans-serif; letter-spacing:-.03em; }
+    .staff-duty-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .staff-duty-card { padding:13px; border:1px solid rgba(224,231,244,.11); border-radius:12px; background:linear-gradient(140deg,rgba(255,255,255,.055),rgba(255,255,255,.015)); box-shadow:inset 0 1px 0 rgba(255,255,255,.06); }
+    .staff-duty-card strong { display:block; margin-bottom:5px; color:#e9d2a3; font:750 10px Inter,"Segoe UI",Arial,sans-serif; }
+    .staff-duty-card p { margin:0; color:#929cac; font:10px/1.55 Inter,"Segoe UI",Arial,sans-serif; }
+    .staff-page-note { margin:17px 0 0; color:#778191; font:9px/1.6 Inter,"Segoe UI",Arial,sans-serif; }
+    .site-footer { max-width:1040px; }
+    @media(max-width:760px) { .staff-hero { align-items:flex-start; flex-direction:column; } .staff-duty-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:620px) { .staff-portal .portal-inner { padding:15px 12px; } .staff-apply-banner { padding:13px; } .staff-role-panel { padding:14px 12px; } .staff-member-card,.staff-open-position { width:100%; } .staff-duty-grid { grid-template-columns:1fr; } }
+    @media(prefers-reduced-motion:reduce) { .staff-role-panel,.staff-open-position,.staff-apply-banner,.staff-apply-banner::before { transition:none!important; } }
+  </style>
+<style id="staff-layout-overhaul">
+    :root { --staff-gold:#efcb83; --staff-ice:#dfe8fb; --staff-glass:rgba(20,23,33,.70); }
+    .staff-portal { max-width:1120px !important; margin:26px auto 34px !important; padding:10px !important; border-radius:24px !important; }
+    .staff-portal .portal-inner { padding:clamp(18px,3.2vw,38px) !important; border-radius:17px !important; background:radial-gradient(ellipse at 12% 0%,rgba(215,166,87,.12),transparent 30%),radial-gradient(ellipse at 94% 12%,rgba(104,99,198,.14),transparent 31%),linear-gradient(145deg,rgba(20,23,33,.97),rgba(8,10,16,.985)) !important; }
+    .staff-page { max-width:1040px !important; }
+    .staff-hero { display:grid !important; grid-template-columns:minmax(0,1.22fr) minmax(270px,.78fr); align-items:center !important; gap:clamp(18px,3vw,34px) !important; min-height:300px; margin:0 0 23px !important; padding:clamp(22px,3.6vw,38px) !important; overflow:hidden; border:1px solid rgba(224,231,247,.16); border-radius:22px; background:linear-gradient(116deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 45%,rgba(255,255,255,.045)),radial-gradient(ellipse at 80% 50%,rgba(210,165,91,.14),transparent 43%),linear-gradient(135deg,rgba(25,28,40,.96),rgba(10,12,20,.96)); box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(0,0,0,.35),0 22px 55px rgba(0,0,0,.34); -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px); }
+    .staff-hero::after { display:none !important; }
+    .staff-hero-copy { position:relative; z-index:2; }
+    .staff-eyebrow-new { gap:9px; color:#e8c98b !important; font-size:9px !important; letter-spacing:.23em !important; }
+    .staff-eyebrow-new::before { display:none !important; }
+    .staff-eyebrow-new i { display:block; width:7px; height:7px; border-radius:50%; background:#edc77b; box-shadow:0 0 14px rgba(237,199,123,.9); }
+    .staff-hero h1 { margin:16px 0 12px !important; max-width:650px; color:#fff !important; font:900 clamp(36px,5.4vw,60px)/.99 Inter,"Segoe UI",Arial,sans-serif !important; letter-spacing:-.065em !important; }
+    .staff-hero h1 span { color:#edca87; text-shadow:0 0 30px rgba(237,202,135,.14); }
+    .staff-hero p { max-width:560px !important; color:#aeb7c7 !important; font:13px/1.75 Inter,"Segoe UI",Arial,sans-serif !important; }
+    .staff-hero-badges { display:flex; flex-wrap:wrap; gap:9px; margin-top:21px; }
+    .roster-pill,.staff-status-pill { padding:9px 12px !important; border-radius:999px !important; font-size:8px !important; }
+    .roster-pill { border-color:rgba(231,194,118,.32) !important; background:rgba(231,194,118,.08) !important; }
+    .staff-status-pill { display:inline-flex; align-items:center; gap:8px; color:#a9e5c5; border:1px solid rgba(104,220,160,.23); background:rgba(61,173,116,.09); font:800 8px Inter,"Segoe UI",Arial,sans-serif; letter-spacing:.12em; }
+    .staff-status-pill i,.staff-open-count i { width:6px; height:6px; display:inline-block; border-radius:50%; background:#6cdda0; box-shadow:0 0 12px rgba(108,221,160,.8); }
+    .staff-hero-visual { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:228px; isolation:isolate; }
+    .staff-hero-visual::before { content:""; position:absolute; width:210px; height:210px; border-radius:50%; background:radial-gradient(circle,rgba(227,185,111,.19),rgba(116,99,190,.09) 46%,transparent 72%); filter:blur(5px); z-index:-1; }
+    .staff-crest-orbit { position:absolute; width:190px; height:190px; border:1px solid rgba(239,203,131,.2); border-radius:50%; transform:rotate(-22deg) scaleY(.42); }
+    .staff-orbit-two { width:230px; height:230px; border-color:rgba(173,190,223,.14); transform:rotate(38deg) scaleY(.43); }
+    .staff-crest { position:relative; display:flex; flex-direction:column; justify-content:center; align-items:center; width:126px; height:142px; padding:12px; border:1px solid rgba(242,215,164,.42); border-radius:26px 26px 35px 35px; color:#f4d99e; background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.035) 42%,rgba(9,11,18,.7)),linear-gradient(145deg,rgba(109,87,54,.3),rgba(22,24,35,.88)); box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -10px 24px rgba(0,0,0,.25),0 0 44px rgba(230,185,105,.13),0 18px 38px rgba(0,0,0,.28); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); transform:perspective(600px) rotateY(-9deg) rotateX(4deg); }
+    .staff-crest::before { content:""; position:absolute; inset:7px; border:1px solid rgba(255,255,255,.1); border-radius:21px 21px 29px 29px; pointer-events:none; }
+    .staff-crest span { font-size:62px; line-height:1; text-shadow:0 0 24px rgba(245,211,145,.55); }
+    .staff-crest small { margin-top:8px; color:#e8d5ad; font:800 7px/1.45 Inter,"Segoe UI",Arial,sans-serif; letter-spacing:.24em; text-align:center; }
+    .staff-hero-stats { display:grid; grid-template-columns:repeat(3,1fr); width:100%; max-width:360px; gap:7px; margin-top:20px; }
+    .staff-hero-stats div { display:grid; gap:4px; padding:9px 6px; text-align:center; border:1px solid rgba(255,255,255,.1); border-radius:10px; background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018)); box-shadow:inset 0 1px 0 rgba(255,255,255,.08); }
+    .staff-hero-stats strong { color:#f3d99f; font:900 17px/1 Inter,"Segoe UI",Arial,sans-serif; }
+    .staff-hero-stats span { color:#8792a4; font:800 6px Inter,"Segoe UI",Arial,sans-serif; letter-spacing:.12em; }
+    .staff-apply-banner { min-height:84px !important; margin:0 0 31px !important; padding:16px 18px !important; gap:14px !important; border:1px solid rgba(237,204,137,.3) !important; border-radius:17px !important; color:#f4ead7 !important; background:linear-gradient(110deg,rgba(216,174,104,.16),rgba(255,255,255,.055) 48%,rgba(133,103,65,.12)),rgba(23,25,34,.8) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 13px 28px rgba(0,0,0,.2) !important; -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
+    .staff-apply-banner::before { background:linear-gradient(115deg,transparent 12%,rgba(255,255,255,.11) 46%,transparent 70%) !important; }
+    .staff-apply-banner:hover { border-color:rgba(237,204,137,.55) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 36px rgba(0,0,0,.32),0 0 24px rgba(224,178,103,.08) !important; }
+    .staff-apply-icon { position:relative; z-index:1; display:grid; place-items:center; width:43px; height:43px; flex:0 0 43px; border:1px solid rgba(237,204,137,.33); border-radius:13px; color:#f1d59b; background:rgba(237,204,137,.1); box-shadow:inset 0 1px 0 rgba(255,255,255,.15); font-size:21px; }
+    .staff-apply-copy { flex:1; color:#fff !important; font:750 13px/1.5 Inter,"Segoe UI",Arial,sans-serif !important; }
+    .staff-apply-copy strong { color:#fff; }
+    .staff-apply-copy small { color:#aab3c3 !important; font:500 10px/1.55 Inter,"Segoe UI",Arial,sans-serif !important; }
+    .staff-apply-action { position:relative; z-index:1; display:flex; align-items:center; gap:15px; padding:12px 14px; border:1px solid rgba(238,205,142,.36); border-radius:10px; color:#f4d99f; background:rgba(237,204,137,.1); font:850 8px Inter,"Segoe UI",Arial,sans-serif; letter-spacing:.12em; white-space:nowrap; }
+    .staff-apply-action b { font-size:17px; }
+    .staff-roster-group { margin-top:8px; }
+    .staff-group-heading { display:flex; align-items:end; justify-content:space-between; gap:18px; margin:0 0 14px; padding:0 2px; }
+    .staff-group-kicker { color:#dfbd7f; font:850 8px Inter,"Segoe UI",Arial,sans-serif; letter-spacing:.2em; }
+    .staff-group-heading h2 { margin:7px 0 5px; color:#fff; font:850 clamp(22px,3vw,28px)/1.1 Inter,"Segoe UI",Arial,sans-serif; letter-spacing:-.04em; }
+    .staff-group-heading p { margin:0; color:#8f9aab; font:11px/1.6 Inter,"Segoe UI",Arial,sans-serif; }
+    .staff-group-count { flex:0 0 auto; padding:8px 10px; border:1px solid rgba(224,232,247,.12); border-radius:999px; color:#b7c0d0; background:rgba(255,255,255,.035); font:800 7px Inter,"Segoe UI",Arial,sans-serif; letter-spacing:.12em; }
+    .staff-open-count { display:flex; align-items:center; gap:7px; color:#9ce1b8; border-color:rgba(108,221,160,.18); background:rgba(61,173,116,.07); }
+    .staff-role-list { display:grid !important; gap:13px !important; }
+    .staff-role-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .staff-role-panel { min-width:0; min-height:220px; display:flex; flex-direction:column; align-items:stretch; padding:18px !important; border-color:rgba(222,231,248,.13) !important; border-radius:17px !important; background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 56%,rgba(255,255,255,.045)),linear-gradient(140deg,rgba(25,29,41,.92),rgba(11,13,21,.9)) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.25),0 13px 30px rgba(0,0,0,.22) !important; -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px); }
+    .staff-role-panel::before { left:18px !important; right:18px !important; opacity:.85 !important; }
+    .staff-role-panel::after { opacity:.09 !important; filter:blur(55px) !important; }
+    .staff-role-panel:hover { transform:translateY(-4px) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 21px 40px rgba(0,0,0,.32),0 0 26px color-mix(in srgb,var(--role-accent) 8%,transparent) !important; }
+    .staff-role-topline { position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+    .staff-role-index { color:var(--role-accent); font:900 9px Inter,"Segoe UI",Arial,sans-serif; letter-spacing:.16em; }
+    .staff-role-label { padding:5px 7px; border:1px solid color-mix(in srgb,var(--role-accent) 25%,transparent); border-radius:999px; color:var(--role-accent); background:color-mix(in srgb,var(--role-accent) 8%,transparent); font:850 6px Inter,"Segoe UI",Arial,sans-serif; letter-spacing:.12em; }
+    .staff-role-title { margin:0 0 13px !important; font:850 16px/1.15 Inter,"Segoe UI",Arial,sans-serif !important; letter-spacing:-.025em !important; }
+    .staff-member-row { display:flex !important; flex:1; }
+    .staff-member-card { position:relative; width:100% !important; min-height:76px !important; padding:11px 12px !important; gap:11px !important; border-color:rgba(255,255,255,.095) !important; border-radius:13px !important; background:linear-gradient(120deg,rgba(255,255,255,.09),rgba(255,255,255,.025)) !important; }
+    .staff-member-avatar { width:45px !important; height:45px !important; flex-basis:45px !important; border-radius:12px !important; font-size:20px !important; }
+    .staff-member-meta strong { font-size:12px !important; }
+    .staff-member-meta span { font-size:10px !important; }
+    .staff-profile-pending { font-size:8px !important; }
+    .staff-member-shield { margin-left:auto; align-self:flex-start; color:var(--role-accent); opacity:.7; font-size:13px; }
+    .staff-role-description { position:relative; z-index:1; margin:13px 0 0; color:#8d98a9; font:10px/1.6 Inter,"Segoe UI",Arial,sans-serif; }
+    .staff-open-role { min-height:242px; }
+    .staff-open-role .staff-role-description { min-height:48px; margin:0 0 12px; }
+    .staff-open-position { width:100% !important; min-height:70px !important; margin-top:auto; padding:10px 11px !important; gap:10px !important; border-style:solid !important; border-color:color-mix(in srgb,var(--role-accent) 25%,rgba(255,255,255,.11)) !important; border-radius:13px !important; background:linear-gradient(120deg,color-mix(in srgb,var(--role-accent) 8%,rgba(255,255,255,.045)),rgba(255,255,255,.018)) !important; }
+    .staff-open-position:hover { border-color:color-mix(in srgb,var(--role-accent) 60%,transparent) !important; background:color-mix(in srgb,var(--role-accent) 12%,rgba(255,255,255,.04)) !important; }
+    .staff-open-icon { width:38px !important; height:38px !important; flex-basis:38px !important; border-radius:11px !important; font-size:21px !important; }
+    .staff-open-copy strong { font-size:10px !important; }
+    .staff-open-copy span { font-size:9px !important; }
+    .staff-open-copy small { font-size:7px !important; }
+    .staff-open-arrow { margin-left:auto; color:var(--role-accent); font-size:17px; transition:transform .2s; }
+    .staff-open-position:hover .staff-open-arrow { transform:translateX(3px); }
+    .staff-recruitment-group { margin-top:34px; }
+    .staff-responsibilities { margin-top:37px !important; padding-top:28px !important; border-top:1px solid rgba(226,232,243,.12) !important; }
+    .staff-responsibility-heading { margin-bottom:15px; }
+    .staff-duty-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:12px !important; }
+    .staff-duty-card { position:relative; min-height:112px; padding:17px !important; overflow:hidden; border-color:rgba(224,231,244,.11) !important; border-radius:14px !important; background:linear-gradient(140deg,rgba(255,255,255,.075),rgba(255,255,255,.018)) !important; }
+    .staff-duty-card::after { content:""; position:absolute; width:90px; height:90px; right:-40px; top:-45px; border-radius:50%; background:rgba(224,190,126,.07); filter:blur(22px); }
+    .staff-duty-card strong { position:relative; z-index:1; margin-bottom:8px !important; font-size:11px !important; }
+    .staff-duty-card p { position:relative; z-index:1; font-size:10px !important; line-height:1.65 !important; }
+    .staff-page-note { display:flex; align-items:flex-start; gap:9px; margin-top:20px !important; padding:12px 14px; border:1px solid rgba(224,231,244,.09); border-radius:12px; color:#8b96a7 !important; background:rgba(255,255,255,.025); font:9px/1.65 Inter,"Segoe UI",Arial,sans-serif !important; }
+    .staff-page-note span { color:#e2c180; }
+    @media(max-width:850px) { .staff-hero { grid-template-columns:minmax(0,1fr) 240px; } .staff-role-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .staff-duty-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } }
+    @media(max-width:620px) { .staff-portal { margin:14px auto 24px !important; padding:6px !important; } .staff-portal .portal-inner { padding:13px 11px !important; } .staff-hero { grid-template-columns:1fr; min-height:0; padding:22px 17px !important; } .staff-hero h1 { font-size:39px !important; } .staff-hero-visual { min-height:185px; } .staff-crest { width:106px; height:116px; } .staff-crest span { font-size:48px; } .staff-crest-orbit { width:155px; height:155px; } .staff-orbit-two { width:190px; height:190px; } .staff-hero-stats { margin-top:14px; } .staff-apply-banner { flex-wrap:wrap; padding:13px !important; } .staff-apply-copy { min-width:calc(100% - 62px); } .staff-apply-action { width:100%; justify-content:space-between; margin-left:56px; } .staff-group-heading { align-items:flex-start; flex-direction:column; gap:10px; } .staff-role-grid,.staff-duty-grid { grid-template-columns:1fr !important; } .staff-role-panel,.staff-open-role { min-height:0; } .staff-open-role .staff-role-description { min-height:0; } .staff-group-count { align-self:flex-start; } }
+    @media(prefers-reduced-motion:reduce) { .staff-role-panel,.staff-open-position,.staff-apply-banner,.staff-apply-banner::before,.staff-open-arrow { transition:none !important; } }
+  </style>
+<style id="staff-skin-layout-fix">
+    /* Stable member-card layout: reserve a fixed render column so skins never cover names. */
+    .staff-member-card-with-skin {
+      display: grid !important;
+      grid-template-columns: 50px minmax(0, 1fr) 104px !important;
+      align-items: center !important;
+      gap: 11px !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      min-height: 158px !important;
+      padding: 12px 10px 10px 13px !important;
+      position: relative !important;
+      isolation: isolate;
+      overflow: hidden !important;
+      border: 1px solid rgba(222,232,248,.16) !important;
+      border-radius: 15px !important;
+      background:
+        radial-gradient(ellipse at 88% 60%, color-mix(in srgb,var(--role-accent) 16%,transparent),transparent 48%),
+        linear-gradient(115deg,rgba(255,255,255,.105),rgba(255,255,255,.035) 55%,rgba(255,255,255,.075)) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 8px 22px rgba(0,0,0,.22) !important;
+    }
+    .staff-member-card-with-skin::before {
+      content: "" !important;
+      position: absolute !important;
+      z-index: 0 !important;
+      inset: auto -25px -75px auto !important;
+      width: 190px !important;
+      height: 190px !important;
+      border-radius: 50% !important;
+      background: radial-gradient(circle,color-mix(in srgb,var(--role-accent) 20%,transparent),transparent 69%) !important;
+      filter: blur(8px) !important;
+      pointer-events: none !important;
+    }
+    .staff-member-card-with-skin .staff-member-avatar {
+      grid-column: 1 !important;
+      position: relative !important;
+      z-index: 3 !important;
+      width: 48px !important;
+      height: 48px !important;
+      flex: none !important;
+      overflow: hidden !important;
+      display: grid !important;
+      place-items: center !important;
+      padding: 2px !important;
+      border-radius: 12px !important;
+      border: 1px solid color-mix(in srgb,var(--role-accent) 65%,rgba(255,255,255,.2)) !important;
+      background: rgba(9,12,19,.92) !important;
+      box-shadow: 0 0 18px color-mix(in srgb,var(--role-accent) 19%,transparent) !important;
+    }
+    .staff-member-avatar img {
+      position: absolute;
+      inset: 2px;
+      display: block;
+      width: calc(100% - 4px);
+      height: calc(100% - 4px);
+      object-fit: cover;
+      image-rendering: pixelated;
+      border-radius: 9px;
+      z-index: 2;
+    }
+    .staff-avatar-fallback {
+      color: var(--role-accent);
+      font: 900 19px/1 Inter,"Segoe UI",Arial,sans-serif;
+      text-shadow: 0 0 14px color-mix(in srgb,var(--role-accent) 45%,transparent);
+    }
+    .staff-member-card-with-skin .staff-member-meta {
+      grid-column: 2 !important;
+      position: relative !important;
+      z-index: 3 !important;
+      display: grid !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      gap: 5px !important;
+      padding: 0 !important;
+      overflow: hidden;
+    }
+    .staff-member-card-with-skin .staff-member-meta strong {
+      display: block;
+      max-width: 100%;
+      color: #fff !important;
+      font: 800 13px/1.25 Inter,"Segoe UI",Arial,sans-serif !important;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .staff-member-card-with-skin .staff-member-meta span {
+      color: #b8c1d0 !important;
+      font: 600 10px/1.4 Inter,"Segoe UI",Arial,sans-serif !important;
+    }
+    .staff-skin-caption {
+      display: block;
+      margin-top: 3px;
+      color: var(--role-accent) !important;
+      font: 850 7px/1.4 Inter,"Segoe UI",Arial,sans-serif !important;
+      letter-spacing: .13em;
+      overflow-wrap: anywhere;
+    }
+    .staff-member-card-with-skin .staff-member-shield {
+      position: absolute !important;
+      z-index: 4 !important;
+      top: 9px !important;
+      right: 10px !important;
+      margin: 0 !important;
+      color: var(--role-accent) !important;
+      text-shadow: 0 0 12px color-mix(in srgb,var(--role-accent) 50%,transparent);
+    }
+    .staff-member-skin-wrap {
+      position: absolute !important;
+      z-index: 2 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      display: flex !important;
+      align-items: flex-end !important;
+      justify-content: center !important;
+      width: 104px !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+      pointer-events: none !important;
+      background: linear-gradient(90deg,transparent,rgba(255,255,255,.018));
+    }
+    .staff-member-skin {
+      position: relative !important;
+      z-index: 2 !important;
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+      object-position: center bottom !important;
+      filter: drop-shadow(0 0 10px color-mix(in srgb,var(--role-accent) 27%,transparent)) drop-shadow(0 5px 9px rgba(0,0,0,.48));
+      transform-origin: center bottom;
+      transition: transform .25s ease,filter .25s ease;
+    }
+    .staff-member-card-with-skin:hover .staff-member-skin {
+      transform: translateY(-3px) scale(1.035);
+      filter: drop-shadow(0 0 15px color-mix(in srgb,var(--role-accent) 40%,transparent)) drop-shadow(0 7px 11px rgba(0,0,0,.5));
+    }
+    .staff-skin-fallback {
+      display: none;
+      position: absolute;
+      inset: auto 0 10px;
+      z-index: 1;
+      color: color-mix(in srgb,var(--role-accent) 70%,white);
+      text-align: center;
+      font: 900 46px/1 Inter,"Segoe UI",Arial,sans-serif;
+      opacity: .5;
+      text-shadow: 0 0 24px color-mix(in srgb,var(--role-accent) 35%,transparent);
+    }
+    .staff-member-skin-wrap.skin-image-error .staff-skin-fallback { display: block; }
+    .staff-member-skin-wrap.skin-image-error { background: radial-gradient(ellipse at 50% 85%,color-mix(in srgb,var(--role-accent) 16%,transparent),transparent 70%); }
+    @media(max-width: 620px) {
+      .staff-member-card-with-skin {
+        grid-template-columns: 43px minmax(0,1fr) 78px !important;
+        gap: 8px !important;
+        min-height: 136px !important;
+        padding: 10px 7px 9px 10px !important;
+      }
+      .staff-member-card-with-skin .staff-member-avatar { width: 41px !important; height: 41px !important; }
+      .staff-member-skin-wrap { width: 78px !important; }
+      .staff-member-card-with-skin .staff-member-meta strong { font-size: 12px !important; }
+      .staff-skin-caption { font-size: 6px !important; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .staff-member-card-with-skin,.staff-member-skin { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="px-body" data-page="staff-applications">
+<a class="px-skip" href="#main">Skip to content</a>
+<div class="px-bg" aria-hidden="true">
+  <div class="px-orb px-orb-a"></div>
+  <div class="px-orb px-orb-b"></div>
+  <div class="px-orb px-orb-c"></div>
+  <div class="px-stars"></div>
+  <canvas class="px-snow" id="px-snow"></canvas>
+</div>
+<div class="px-holiday" id="px-holiday">
+  <div class="px-holiday-in">
+    <span class="px-holiday-tag">❄ Christmas on PegasusPvP</span>
+    <span class="px-holiday-text">Winter has come to the network — festive theme, <strong>Pegasus Gold</strong> packs and the Pegasus Client.</span>
+    <a class="px-holiday-link" href="store.html">Visit the Store <span aria-hidden="true">→</span></a>
+    <button class="px-holiday-close" id="px-holiday-close" type="button" aria-label="Dismiss holiday banner">×</button>
+  </div>
+</div>
+<header class="px-header" id="px-header">
+  <div class="px-header-in">
+    <a class="px-brand" href="index.html" aria-label="PegasusPvP home"><svg class="px-crest" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="pxcrest" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7b6"/><stop offset=".5" stop-color="#d9b26a"/><stop offset="1" stop-color="#8a6a2f"/></linearGradient></defs><path d="M32 4 54 11v18c0 14-9 23-22 31C19 52 10 43 10 29V11L32 4Z" fill="rgba(165,22,38,.28)" stroke="url(#pxcrest)" stroke-width="2.2"/><path d="M21 35c6-1 10-5 12-11 2 4 2 8-1 11 4-1 7-3 10-7 0 7-5 13-12 15l2 6-8-3-8 3 3-6c-2 0-4 0-6-1 3-1 5-1 8-1Z" fill="url(#pxcrest)"/><path d="M32 15.5 34 20l4.6.5-3.4 3 1 4.5-4.2-2.4-4.2 2.4 1-4.5-3.4-3 4.6-.5Z" fill="url(#pxcrest)" opacity=".95"/></svg><span class="px-brand-text"><strong>PEGASUS</strong><em>PVP</em></span></a>
+    <nav class="px-nav" id="px-nav" aria-label="Main navigation"><a class="px-nav-link" data-nav="home" href="index.html">Home</a><div class="px-nav-group" data-group="store"><button class="px-nav-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-toggle="store">Store<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="px-menu" role="menu" aria-label="Store"><a class="px-menu-link" data-nav="store" href="store.html"><span class="px-menu-label">Store</span><span class="px-menu-desc">Gold, pets, ranks, keys, cosmetics &amp; bundles</span></a><a class="px-menu-link" data-nav="gold-store" href="gold-store.html"><span class="px-menu-label">Gold Store</span><span class="px-menu-desc">Pegasus Gold packs with bonus Gold</span></a><a class="px-menu-link" data-nav="subscriptions" href="subscriptions.html"><span class="px-menu-label">Subscriptions</span><span class="px-menu-desc">Monthly Gold, keys &amp; perks</span></a><a class="px-menu-link" data-nav="pegasus-client" href="pegasus-client.html"><span class="px-menu-label">Pegasus Client</span><span class="px-menu-desc">Free download &amp; Premium licence</span></a></div></div><div class="px-nav-group" data-group="server"><button class="px-nav-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-toggle="server">Server<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="px-menu" role="menu" aria-label="Server"><a class="px-menu-link" data-nav="leaderboards" href="leaderboards.html"><span class="px-menu-label">Leaderboards</span><span class="px-menu-desc">Rankings from the latest records</span></a><a class="px-menu-link" data-nav="punishments" href="punishments.html"><span class="px-menu-label">Punishments</span><span class="px-menu-desc">Live LiteBans punishment lookup</span></a><a class="px-menu-link" data-nav="gamemode" href="gamemode.html"><span class="px-menu-label">Games</span><span class="px-menu-desc">Game modes &amp; server directory</span></a><a class="px-menu-link" data-nav="rules" href="rules.html"><span class="px-menu-label">Rules</span><span class="px-menu-desc">Community guidelines &amp; policies</span></a><a class="px-menu-link" data-nav="staff" href="staff.html"><span class="px-menu-label">Staff</span><span class="px-menu-desc">The PegasusPvP team</span></a></div></div><div class="px-nav-group is-current" data-group="support"><button class="px-nav-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-toggle="support">Support<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="px-menu" role="menu" aria-label="Support"><a class="px-menu-link" data-nav="support" href="support.html"><span class="px-menu-label">Support Center</span><span class="px-menu-desc">Private tickets &amp; help routes</span></a><a class="px-menu-link" data-nav="punishment-appeal" href="punishment-appeal.html"><span class="px-menu-label">Punishment Appeals</span><span class="px-menu-desc">Request a review of a punishment</span></a><a class="px-menu-link" data-nav="player-report" href="player-report.html"><span class="px-menu-label">Player Reports</span><span class="px-menu-desc">Report a player with evidence</span></a><a class="px-menu-link is-current" data-nav="staff-applications" href="staff-applications.html" aria-current="page"><span class="px-menu-label">Staff Applications</span><span class="px-menu-desc">Apply to join the team</span></a><a class="px-menu-link" data-nav="faq" href="faq.html"><span class="px-menu-label">FAQ</span><span class="px-menu-desc">Answers to common questions</span></a></div></div><div class="px-nav-group" data-group="community"><button class="px-nav-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-toggle="community">Community<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="px-menu" role="menu" aria-label="Community"><a class="px-menu-link" data-nav="community" href="community.html"><span class="px-menu-label">Community &amp; Forums</span><span class="px-menu-desc">Discussions, guides &amp; announcements</span></a><a class="px-menu-link" data-nav="player" href="player.html"><span class="px-menu-label">Player Profiles</span><span class="px-menu-desc">Look up a player profile</span></a><a class="px-menu-link" data-nav="discord" href="https://discord.gg/eZhw6eMF7N" target="_blank" rel="noopener noreferrer"><span class="px-menu-label">Discord <span class="px-ext" aria-hidden="true">↗</span></span><span class="px-menu-desc">Join the community server</span></a></div></div></nav>
+    <div class="px-header-actions">
+      <div class="px-account" id="px-account">
+        <a class="px-btn px-btn-ghost px-btn-sm" href="login.html" data-auth="guest">Log in</a>
+        <a class="px-btn px-btn-crimson px-btn-sm" href="login.html?register=1" data-auth="guest">Register</a>
+        <div class="px-user" data-auth="user" hidden>
+          <button class="px-user-chip" id="px-user-chip" type="button" aria-expanded="false" aria-haspopup="true">
+            <span class="px-user-avatar" id="px-user-avatar" aria-hidden="true">P</span>
+            <span class="px-user-name" id="px-user-name">Player</span>
+            <svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="px-menu px-menu-right" id="px-user-menu" role="menu" aria-label="Account">
+            <a class="px-menu-link" href="login.html" role="menuitem"><span class="px-menu-label">My account</span><span class="px-menu-desc">Profile, notifications &amp; history</span></a>
+            <a class="px-menu-link" href="admin.html" role="menuitem"><span class="px-menu-label">Admin Dashboard</span><span class="px-menu-desc">Staff tools &amp; queues</span></a>
+            <button class="px-menu-link" type="button" role="menuitem" data-px-logout><span class="px-menu-label">Log out</span></button>
+          </div>
+        </div>
+      </div>
+      <button class="px-burger" id="px-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="px-drawer"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="px-scrim" id="px-scrim" hidden></div>
+<aside class="px-drawer" id="px-drawer" aria-label="Mobile navigation" hidden>
+  <div class="px-drawer-head">
+    <span class="px-drawer-title">Menu</span>
+    <button class="px-drawer-close" id="px-drawer-close" type="button" aria-label="Close menu">×</button>
+  </div>
+  <nav class="px-drawer-nav" aria-label="Mobile"><a class="px-drawer-link" data-nav="home" href="index.html">Home</a><details class="px-drawer-group"><summary>Store<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="px-drawer-sub"><a class="px-drawer-sublink" data-nav="store" href="store.html">Store</a><a class="px-drawer-sublink" data-nav="gold-store" href="gold-store.html">Gold Store</a><a class="px-drawer-sublink" data-nav="subscriptions" href="subscriptions.html">Subscriptions</a><a class="px-drawer-sublink" data-nav="pegasus-client" href="pegasus-client.html">Pegasus Client</a></div></details><details class="px-drawer-group"><summary>Server<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="px-drawer-sub"><a class="px-drawer-sublink" data-nav="leaderboards" href="leaderboards.html">Leaderboards</a><a class="px-drawer-sublink" data-nav="punishments" href="punishments.html">Punishments</a><a class="px-drawer-sublink" data-nav="gamemode" href="gamemode.html">Games</a><a class="px-drawer-sublink" data-nav="rules" href="rules.html">Rules</a><a class="px-drawer-sublink" data-nav="staff" href="staff.html">Staff</a></div></details><details class="px-drawer-group" open><summary>Support<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="px-drawer-sub"><a class="px-drawer-sublink" data-nav="support" href="support.html">Support Center</a><a class="px-drawer-sublink" data-nav="punishment-appeal" href="punishment-appeal.html">Punishment Appeals</a><a class="px-drawer-sublink" data-nav="player-report" href="player-report.html">Player Reports</a><a class="px-drawer-sublink is-current" data-nav="staff-applications" href="staff-applications.html" aria-current="page">Staff Applications</a><a class="px-drawer-sublink" data-nav="faq" href="faq.html">FAQ</a></div></details><details class="px-drawer-group"><summary>Community<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="px-drawer-sub"><a class="px-drawer-sublink" data-nav="community" href="community.html">Community &amp; Forums</a><a class="px-drawer-sublink" data-nav="player" href="player.html">Player Profiles</a><a class="px-drawer-sublink" data-nav="discord" href="https://discord.gg/eZhw6eMF7N" target="_blank" rel="noopener noreferrer">Discord <span class="px-ext" aria-hidden="true">↗</span></a></div></details></nav>
+  <div class="px-drawer-auth" id="px-drawer-auth">
+    <a class="px-btn px-btn-ghost" href="login.html" data-auth="guest">Log in</a>
+    <a class="px-btn px-btn-crimson" href="login.html?register=1" data-auth="guest">Register</a>
+    <a class="px-btn px-btn-ghost" href="login.html" data-auth="user" hidden>My account</a>
+    <a class="px-btn px-btn-ghost" href="admin.html" data-auth="user" hidden>Admin Dashboard</a>
+    <button class="px-btn px-btn-crimson" type="button" data-auth="user" data-px-logout hidden>Log out</button>
+  </div>
+</aside>
+<main class="px-main" id="main">
+<div class="portal-frame staff-portal">
+
+<div class="portal-inner">
+<div class="staff-page">
+<header class="staff-hero">
+<div class="staff-hero-copy">
+<span class="staff-eyebrow-new"><i aria-hidden="true"></i> PEGASUS NETWORK / STAFF DIRECTORY</span>
+<h1>Meet the people<br/><span>behind the realm.</span></h1>
+<p>Meet the team building, protecting, and supporting the PegasusPvP community. Find your role, understand the responsibilities, and become part of the network.</p>
+<div class="staff-hero-badges">
+<span class="roster-pill"><i aria-hidden="true"></i> OFFICIAL TEAM ROSTER</span>
+<span class="staff-status-pill"><i aria-hidden="true"></i> RECRUITMENT OPEN</span>
+</div>
+</div>
+<div aria-hidden="true" class="staff-hero-visual">
+<div class="staff-crest-orbit staff-orbit-one"></div>
+<div class="staff-crest-orbit staff-orbit-two"></div>
+<div class="staff-crest"><span>♞</span><small>PEGASUS<br/>NETWORK</small></div>
+<div class="staff-hero-stats">
+<div><strong>07</strong><span>STAFF RANKS</span></div>
+<div><strong>04</strong><span>APPLICATION ROLES</span></div>
+<div><strong>02</strong><span>ANNOUNCED MEMBERS</span></div>
+</div>
+</div>
+</header>
+<a aria-label="View open PegasusPvP staff application positions" class="staff-apply-banner" href="#recruitment">
+<span aria-hidden="true" class="staff-apply-icon">✦</span>
+<span class="staff-apply-copy"><strong>Ready to join the PegasusPvP staff team?</strong><small>Submit an application, follow its progress, and receive the decision in your account notifications.</small></span>
+<span class="staff-apply-action">APPLY FOR STAFF <b aria-hidden="true">→</b></span>
+</a>
+<section aria-labelledby="recruitmentHeading" class="staff-roster-group staff-recruitment-group" id="recruitment">
+<div class="staff-group-heading"><div><span class="staff-group-kicker">05 / JOIN THE TEAM</span><h2 id="recruitmentHeading">Open staff applications</h2><p>Choose a position and tell the team how you would contribute to PegasusPvP.</p></div><span class="staff-group-count staff-open-count"><i aria-hidden="true"></i> APPLICATIONS</span></div>
+<div class="staff-role-list staff-role-grid open-role-grid staff-application-roles">
+<article class="staff-role-panel staff-open-role" style="--role-accent:#d8b66d"><div class="staff-role-topline"><span class="staff-role-index">01</span><span class="staff-role-label">PLAYER SUPPORT</span></div><h3 class="staff-role-title">Helper</h3><p class="staff-role-description">Welcome players, answer questions, and guide community members to the right support.</p><button class="staff-open-position" data-apply-role="Helper" type="button"><span class="staff-open-icon">＋</span><span class="staff-open-copy"><strong>Apply for Helper</strong><span>Start an application</span><small>APPLICATION FORM</small></span><span class="staff-open-arrow">→</span></button></article>
+<article class="staff-role-panel staff-open-role" style="--role-accent:#8b9eea"><div class="staff-role-topline"><span class="staff-role-index">02</span><span class="staff-role-label">MODERATION</span></div><h3 class="staff-role-title">Moderator</h3><p class="staff-role-description">Review reports, investigate rule violations, and help keep gameplay fair.</p><button class="staff-open-position" data-apply-role="Moderator" type="button"><span class="staff-open-icon">＋</span><span class="staff-open-copy"><strong>Apply for Moderator</strong><span>Start an application</span><small>APPLICATION FORM</small></span><span class="staff-open-arrow">→</span></button></article>
+<article class="staff-role-panel staff-open-role" style="--role-accent:#b18cf0"><div class="staff-role-topline"><span class="staff-role-index">03</span><span class="staff-role-label">ADMINISTRATION</span></div><h3 class="staff-role-title">Administrator</h3><p class="staff-role-description">Handle escalated cases and support consistent, accountable staff operations.</p><button class="staff-open-position" data-apply-role="Administrator" type="button"><span class="staff-open-icon">＋</span><span class="staff-open-copy"><strong>Apply for Administrator</strong><span>Start an application</span><small>APPLICATION FORM</small></span><span class="staff-open-arrow">→</span></button></article>
+<article class="staff-role-panel staff-open-role" style="--role-accent:#65c7bd"><div class="staff-role-topline"><span class="staff-role-index">04</span><span class="staff-role-label">CREATIVE</span></div><h3 class="staff-role-title">Media</h3><p class="staff-role-description">Create videos, graphics, and community content that showcase PegasusPvP.</p><button class="staff-open-position" data-apply-role="Media" type="button"><span class="staff-open-icon">＋</span><span class="staff-open-copy"><strong>Apply for Media</strong><span>Start an application</span><small>APPLICATION FORM</small></span><span class="staff-open-arrow">→</span></button></article>
+</div>
+<p class="staff-backend-message" id="staffApplyBackendMessage" role="status">Applications require an account and a connected staff service. Your answers will not be stored in this browser.</p>
+</section>
+<section aria-labelledby="myApplicationsHeading" class="staff-private-panel" id="myStaffApplications">
+<div class="staff-private-heading"><div><span class="staff-group-kicker">ACCOUNT / PRIVATE</span><h2 id="myApplicationsHeading">My applications</h2><p>View the status of applications submitted from your account.</p></div><a class="staff-login-link" href="login.html?redirect=staff-applications.html" id="staffLoginLink">Log in to view</a></div>
+<div class="staff-panel-state" id="myApplicationsState" role="status">Log in to view your application history. Only your own records are available here.</div>
+<div class="staff-applications-list" id="myApplicationsList"></div>
+</section>
+<dialog aria-labelledby="staffApplyTitle" class="staff-application-dialog" id="staffApplyDialog">
+<form id="staffApplicationForm" method="dialog" novalidate="">
+<div class="staff-dialog-header"><div><span class="staff-group-kicker">PEGASUSPVP / RECRUITMENT</span><h2 id="staffApplyTitle">Staff application</h2><p>Complete every section. Your application is private to you and authorized reviewers.</p></div><button aria-label="Close application" class="staff-dialog-close" id="closeStaffApplication" type="button">×</button></div>
+<div aria-live="polite" class="staff-form-message" id="staffApplicationFormMessage" role="status"></div>
+<fieldset><legend>01 — Identity &amp; availability</legend>
+<label>Minecraft Username (IGN)<input autocomplete="off" maxlength="16" minlength="3" name="minecraft_username" pattern="[A-Za-z0-9_]{3,16}" required=""/></label>
+<label>Discord Username<input autocomplete="off" maxlength="80" name="discord_username" required=""/></label>
+<label>Position applying for<select id="staffApplyPosition" name="position" required=""><option value="">Choose a position</option><option>Helper</option><option>Moderator</option><option>Administrator</option><option>Media</option></select></label>
+<label>Age range<input maxlength="30" name="age_range" placeholder="e.g. 16–17" required=""/></label>
+<label>Time zone<input maxlength="80" name="time_zone" placeholder="e.g. UTC+8 / Asia-Manila" required=""/></label>
+<label>Weekly availability<textarea maxlength="700" name="weekly_availability" placeholder="Days, times, and approximate hours each week" required="" rows="3"></textarea></label>
+<label>Working microphone and voice chat?<select name="has_microphone" required=""><option value="">Choose one</option><option value="true">Yes</option><option value="false">No</option></select></label>
+<label>Can you record cheaters or capture gameplay proof?<select name="can_capture_proof" required=""><option value="">Choose one</option><option value="true">Yes</option><option value="false">No</option></select></label>
+</fieldset>
+<fieldset><legend>02 — Background</legend>
+<label>Have you ever been banned or punished on PegasusPvP or another server?<select name="has_punishment_history" required=""><option value="">Choose one</option><option value="true">Yes</option><option value="false">No</option></select></label>
+<label>Explain your punishment history honestly<textarea maxlength="1200" name="punishment_history" placeholder="Enter N/A if you have no history" rows="3"></textarea></label>
+</fieldset>
+<fieldset><legend>03 — Application questions</legend>
+<label>1. Why are you applying for this role, and what would you aim to accomplish in your first month?<textarea maxlength="1800" name="answer_1" required="" rows="4"></textarea></label>
+<label>2. What experience would help you in this role? Describe one specific example, what you personally did, and how it turned out.<textarea maxlength="1800" name="answer_2" required="" rows="4"></textarea></label>
+<label>3. Which days and times can you reliably commit to PegasusPvP?<textarea maxlength="1200" name="answer_3" required="" rows="3"></textarea></label>
+<label>4. A player reports a problem, but you only have one side of the story. What would you check first?<textarea maxlength="1800" name="answer_4" required="" rows="4"></textarea></label>
+<label>5. A close friend asks you to make an exception for them. How would you handle it?<textarea maxlength="1800" name="answer_5" required="" rows="4"></textarea></label>
+<label>6. You make a mistake in your role that affects players or the team. What would you do?<textarea maxlength="1800" name="answer_6" required="" rows="4"></textarea></label>
+</fieldset>
+<label class="staff-confirmation"><input name="confirmation" required="" type="checkbox"/><span>I confirm that my answers are truthful and that I understand staff applications are reviewed by authorized PegasusPvP management.</span></label>
+<div class="staff-dialog-actions"><button class="staff-secondary-button" id="cancelStaffApplication" type="button">Cancel</button><button class="staff-primary-button" id="submitStaffApplication" type="submit">Submit application <span aria-hidden="true">→</span></button></div>
+</form>
+</dialog>
+<section aria-labelledby="staffResponsibilitiesTitle" class="staff-responsibilities">
+<div class="staff-group-heading staff-responsibility-heading"><div><span class="staff-group-kicker">03 / EXPECTATIONS</span><h2 id="staffResponsibilitiesTitle">What each role does</h2><p>A quick look at how every department contributes to the network.</p></div><span class="staff-group-count">TEAM STRUCTURE</span></div>
+<div class="staff-duty-grid">
+<article class="staff-duty-card"><strong>Manager</strong><p>Coordinate staff operations, guide team leads, and help keep network projects moving.</p></article>
+<article class="staff-duty-card"><strong>Administrator</strong><p>Handle escalated issues, oversee moderation, and maintain a fair player experience.</p></article>
+<article class="staff-duty-card"><strong>Moderator</strong><p>Review reports, enforce server rules, and keep matches and discussions respectful.</p></article>
+<article class="staff-duty-card"><strong>Helper</strong><p>Answer player questions, guide new members, and direct support requests.</p></article>
+<article class="staff-duty-card"><strong>Media</strong><p>Create videos, graphics, and community content that showcase PegasusPvP.</p></article>
+<article class="staff-duty-card"><strong>Developer</strong><p>Build, maintain, and improve the server and its connected website systems.</p></article>
+</div>
+</section>
+<p class="staff-page-note"><span aria-hidden="true">✦</span> Staff profiles will be updated as team members are officially announced. Applications require an account and are reviewed by the PegasusPvP leadership team.</p>
+</div>
+</div>
+
+</div>
+</main>
+<footer class="px-footer" id="px-footer">
+  <div class="px-footer-in">
+    <div class="px-footer-brand">
+      <a class="px-brand px-brand-footer" href="index.html" aria-label="PegasusPvP home"><svg class="px-crest" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="pxcrest" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7b6"/><stop offset=".5" stop-color="#d9b26a"/><stop offset="1" stop-color="#8a6a2f"/></linearGradient></defs><path d="M32 4 54 11v18c0 14-9 23-22 31C19 52 10 43 10 29V11L32 4Z" fill="rgba(165,22,38,.28)" stroke="url(#pxcrest)" stroke-width="2.2"/><path d="M21 35c6-1 10-5 12-11 2 4 2 8-1 11 4-1 7-3 10-7 0 7-5 13-12 15l2 6-8-3-8 3 3-6c-2 0-4 0-6-1 3-1 5-1 8-1Z" fill="url(#pxcrest)"/><path d="M32 15.5 34 20l4.6.5-3.4 3 1 4.5-4.2-2.4-4.2 2.4 1-4.5-3.4-3 4.6-.5Z" fill="url(#pxcrest)" opacity=".95"/></svg><span class="px-brand-text"><strong>PEGASUS</strong><em>PVP</em></span></a>
+      <p>A new era of classic PvP. Custom PegasusPvP KitPvP, built for competitive play.</p>
+      <div class="px-footer-ip"><span>Server IP</span><code id="px-footer-ip">play.pegasuspvp.net</code><button class="px-mini-btn" type="button" data-copy-ip>Copy</button></div>
+      <a class="px-footer-discord" href="https://discord.gg/eZhw6eMF7N" target="_blank" rel="noopener noreferrer">Join our Discord <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="px-footer-col">
+      <h2>Store</h2>
+      <a href="store.html">Store</a>
+      <a href="gold-store.html">Gold Store</a>
+      <a href="subscriptions.html">Subscriptions</a>
+      <a href="pegasus-client.html">Pegasus Client</a>
+    </div>
+    <div class="px-footer-col">
+      <h2>Server</h2>
+      <a href="leaderboards.html">Leaderboards</a>
+      <a href="punishments.html">Punishments</a>
+      <a href="gamemode.html">Games</a>
+      <a href="rules.html">Rules</a>
+      <a href="staff.html">Staff</a>
+    </div>
+    <div class="px-footer-col">
+      <h2>Support</h2>
+      <a href="support.html">Support Center</a>
+      <a href="punishment-appeal.html">Punishment Appeals</a>
+      <a href="player-report.html">Player Reports</a>
+      <a href="staff-applications.html">Staff Applications</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="px-footer-col">
+      <h2>Community</h2>
+      <a href="community.html">Community &amp; Forums</a>
+      <a href="player.html">Player Profiles</a>
+      <a href="login.html">Log in / Register</a>
+      <a href="admin.html">Admin Dashboard</a>
+      <a href="https://discord.gg/eZhw6eMF7N" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+    </div>
+  </div>
+  <div class="px-footer-bottom">
+    <span>© <span id="px-year">2026</span> PegasusPvP · Pegasus Network. All rights reserved.</span>
+    <span>Not affiliated with Mojang or Minecraft. · <a href="rules.html#privacy">Privacy</a></span>
+    <button class="px-snow-toggle" id="px-snow-toggle" type="button" aria-pressed="true" title="Toggle snowfall">❄ Snow: on</button>
+  </div>
+</footer>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<section aria-label="Cookie preferences" class="cookie-banner" hidden id="cookieBanner">
+<div class="cookie-content">
+<h2>We value your privacy</h2>
+<p>This site stores your consent choice in this browser. Optional analytics or advertising scripts are not enabled. <a href="rules.html#privacy">Read the privacy and cookie details</a>.</p>
+<div class="cookie-actions">
+<button class="cookie-accept" id="acceptCookies" type="button">Accept all cookies</button>
+<button class="cookie-reject" id="rejectCookies" type="button">Reject optional cookies</button>
+</div>
+</div>
+</section>
+<script defer src="js/theme.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script defer src="js/supabase-config.js"></script>
+<script defer src="js/supabase-client.js"></script>
+<script defer src="js/staff-supabase-adapter.js"></script>
+<script defer src="js/staff-apply.js"></script>
+<script defer src="js/staff.js"></script>
+<script defer src="js/site-core.js"></script>
+<script defer src="js/pegasus-auth-bridge.js"></script>
+<script defer src="js/pegasus-ui.js"></script>
+</body>
+</html>

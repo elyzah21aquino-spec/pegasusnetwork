@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pegasus Client — PEGASUS GUARD for Windows | PegasusPvP</title>
+<meta name="description" content="PEGASUS GUARD for Windows 10/11: download the Free edition or buy the Premium licence for $150. Real performance tuning, monitoring and maintenance.">
+<meta name="theme-color" content="#0a0b10">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://pegasusnetwork.net/pegasus-client.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PegasusPvP">
+<meta property="og:title" content="Pegasus Client — PEGASUS GUARD for Windows | PegasusPvP">
+<meta property="og:description" content="PEGASUS GUARD for Windows 10/11: download the Free edition or buy the Premium licence for $150. Real performance tuning, monitoring and maintenance.">
+<meta property="og:url" content="https://pegasusnetwork.net/pegasus-client.html">
+<meta property="og:image" content="https://pegasusnetwork.net/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/legacy.css">
+<link rel="stylesheet" href="css/theme.css">
+
+</head>
+<body class="px-body" data-page="pegasus-client">
+<a class="px-skip" href="#main">Skip to content</a>
+<div class="px-bg" aria-hidden="true">
+  <div class="px-orb px-orb-a"></div>
+  <div class="px-orb px-orb-b"></div>
+  <div class="px-orb px-orb-c"></div>
+  <div class="px-stars"></div>
+  <canvas class="px-snow" id="px-snow"></canvas>
+</div>
+<div class="px-holiday" id="px-holiday">
+  <div class="px-holiday-in">
+    <span class="px-holiday-tag">❄ Christmas on PegasusPvP</span>
+    <span class="px-holiday-text">Winter has come to the network — festive theme, <strong>Pegasus Gold</strong> packs and the Pegasus Client.</span>
+    <a class="px-holiday-link" href="store.html">Visit the Store <span aria-hidden="true">→</span></a>
+    <button class="px-holiday-close" id="px-holiday-close" type="button" aria-label="Dismiss holiday banner">×</button>
+  </div>
+</div>
+<header class="px-header" id="px-header">
+  <div class="px-header-in">
+    <a class="px-brand" href="index.html" aria-label="PegasusPvP home"><svg class="px-crest" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="pxcrest" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7b6"/><stop offset=".5" stop-color="#d9b26a"/><stop offset="1" stop-color="#8a6a2f"/></linearGradient></defs><path d="M32 4 54 11v18c0 14-9 23-22 31C19 52 10 43 10 29V11L32 4Z" fill="rgba(165,22,38,.28)" stroke="url(#pxcrest)" stroke-width="2.2"/><path d="M21 35c6-1 10-5 12-11 2 4 2 8-1 11 4-1 7-3 10-7 0 7-5 13-12 15l2 6-8-3-8 3 3-6c-2 0-4 0-6-1 3-1 5-1 8-1Z" fill="url(#pxcrest)"/><path d="M32 15.5 34 20l4.6.5-3.4 3 1 4.5-4.2-2.4-4.2 2.4 1-4.5-3.4-3 4.6-.5Z" fill="url(#pxcrest)" opacity=".95"/></svg><span class="px-brand-text"><strong>PEGASUS</strong><em>PVP</em></span></a>
+    <nav class="px-nav" id="px-nav" aria-label="Main navigation"><a class="px-nav-link" data-nav="home" href="index.html">Home</a><div class="px-nav-group is-current" data-group="store"><button class="px-nav-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-toggle="store">Store<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="px-menu" role="menu" aria-label="Store"><a class="px-menu-link" data-nav="store" href="store.html"><span class="px-menu-label">Store</span><span class="px-menu-desc">Gold, pets, ranks, keys, cosmetics &amp; bundles</span></a><a class="px-menu-link" data-nav="gold-store" href="gold-store.html"><span class="px-menu-label">Gold Store</span><span class="px-menu-desc">Pegasus Gold packs with bonus Gold</span></a><a class="px-menu-link" data-nav="subscriptions" href="subscriptions.html"><span class="px-menu-label">Subscriptions</span><span class="px-menu-desc">Monthly Gold, keys &amp; perks</span></a><a class="px-menu-link is-current" data-nav="pegasus-client" href="pegasus-client.html" aria-current="page"><span class="px-menu-label">Pegasus Client</span><span class="px-menu-desc">Free download &amp; Premium licence</span></a></div></div><div class="px-nav-group" data-group="server"><button class="px-nav-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-toggle="server">Server<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="px-menu" role="menu" aria-label="Server"><a class="px-menu-link" data-nav="leaderboards" href="leaderboards.html"><span class="px-menu-label">Leaderboards</span><span class="px-menu-desc">Rankings from the latest records</span></a><a class="px-menu-link" data-nav="punishments" href="punishments.html"><span class="px-menu-label">Punishments</span><span class="px-menu-desc">Live LiteBans punishment lookup</span></a><a class="px-menu-link" data-nav="gamemode" href="gamemode.html"><span class="px-menu-label">Games</span><span class="px-menu-desc">Game modes &amp; server directory</span></a><a class="px-menu-link" data-nav="rules" href="rules.html"><span class="px-menu-label">Rules</span><span class="px-menu-desc">Community guidelines &amp; policies</span></a><a class="px-menu-link" data-nav="staff" href="staff.html"><span class="px-menu-label">Staff</span><span class="px-menu-desc">The PegasusPvP team</span></a></div></div><div class="px-nav-group" data-group="support"><button class="px-nav-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-toggle="support">Support<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="px-menu" role="menu" aria-label="Support"><a class="px-menu-link" data-nav="support" href="support.html"><span class="px-menu-label">Support Center</span><span class="px-menu-desc">Private tickets &amp; help routes</span></a><a class="px-menu-link" data-nav="punishment-appeal" href="punishment-appeal.html"><span class="px-menu-label">Punishment Appeals</span><span class="px-menu-desc">Request a review of a punishment</span></a><a class="px-menu-link" data-nav="player-report" href="player-report.html"><span class="px-menu-label">Player Reports</span><span class="px-menu-desc">Report a player with evidence</span></a><a class="px-menu-link" data-nav="staff-applications" href="staff-applications.html"><span class="px-menu-label">Staff Applications</span><span class="px-menu-desc">Apply to join the team</span></a><a class="px-menu-link" data-nav="faq" href="faq.html"><span class="px-menu-label">FAQ</span><span class="px-menu-desc">Answers to common questions</span></a></div></div><div class="px-nav-group" data-group="community"><button class="px-nav-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-toggle="community">Community<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="px-menu" role="menu" aria-label="Community"><a class="px-menu-link" data-nav="community" href="community.html"><span class="px-menu-label">Community &amp; Forums</span><span class="px-menu-desc">Discussions, guides &amp; announcements</span></a><a class="px-menu-link" data-nav="player" href="player.html"><span class="px-menu-label">Player Profiles</span><span class="px-menu-desc">Look up a player profile</span></a><a class="px-menu-link" data-nav="discord" href="https://discord.gg/eZhw6eMF7N" target="_blank" rel="noopener noreferrer"><span class="px-menu-label">Discord <span class="px-ext" aria-hidden="true">↗</span></span><span class="px-menu-desc">Join the community server</span></a></div></div></nav>
+    <div class="px-header-actions">
+      <div class="px-account" id="px-account">
+        <a class="px-btn px-btn-ghost px-btn-sm" href="login.html" data-auth="guest">Log in</a>
+        <a class="px-btn px-btn-crimson px-btn-sm" href="login.html?register=1" data-auth="guest">Register</a>
+        <div class="px-user" data-auth="user" hidden>
+          <button class="px-user-chip" id="px-user-chip" type="button" aria-expanded="false" aria-haspopup="true">
+            <span class="px-user-avatar" id="px-user-avatar" aria-hidden="true">P</span>
+            <span class="px-user-name" id="px-user-name">Player</span>
+            <svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="px-menu px-menu-right" id="px-user-menu" role="menu" aria-label="Account">
+            <a class="px-menu-link" href="login.html" role="menuitem"><span class="px-menu-label">My account</span><span class="px-menu-desc">Profile, notifications &amp; history</span></a>
+            <a class="px-menu-link" href="admin.html" role="menuitem"><span class="px-menu-label">Admin Dashboard</span><span class="px-menu-desc">Staff tools &amp; queues</span></a>
+            <button class="px-menu-link" type="button" role="menuitem" data-px-logout><span class="px-menu-label">Log out</span></button>
+          </div>
+        </div>
+      </div>
+      <button class="px-burger" id="px-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="px-drawer"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="px-scrim" id="px-scrim" hidden></div>
+<aside class="px-drawer" id="px-drawer" aria-label="Mobile navigation" hidden>
+  <div class="px-drawer-head">
+    <span class="px-drawer-title">Menu</span>
+    <button class="px-drawer-close" id="px-drawer-close" type="button" aria-label="Close menu">×</button>
+  </div>
+  <nav class="px-drawer-nav" aria-label="Mobile"><a class="px-drawer-link" data-nav="home" href="index.html">Home</a><details class="px-drawer-group" open><summary>Store<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="px-drawer-sub"><a class="px-drawer-sublink" data-nav="store" href="store.html">Store</a><a class="px-drawer-sublink" data-nav="gold-store" href="gold-store.html">Gold Store</a><a class="px-drawer-sublink" data-nav="subscriptions" href="subscriptions.html">Subscriptions</a><a class="px-drawer-sublink is-current" data-nav="pegasus-client" href="pegasus-client.html" aria-current="page">Pegasus Client</a></div></details><details class="px-drawer-group"><summary>Server<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="px-drawer-sub"><a class="px-drawer-sublink" data-nav="leaderboards" href="leaderboards.html">Leaderboards</a><a class="px-drawer-sublink" data-nav="punishments" href="punishments.html">Punishments</a><a class="px-drawer-sublink" data-nav="gamemode" href="gamemode.html">Games</a><a class="px-drawer-sublink" data-nav="rules" href="rules.html">Rules</a><a class="px-drawer-sublink" data-nav="staff" href="staff.html">Staff</a></div></details><details class="px-drawer-group"><summary>Support<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="px-drawer-sub"><a class="px-drawer-sublink" data-nav="support" href="support.html">Support Center</a><a class="px-drawer-sublink" data-nav="punishment-appeal" href="punishment-appeal.html">Punishment Appeals</a><a class="px-drawer-sublink" data-nav="player-report" href="player-report.html">Player Reports</a><a class="px-drawer-sublink" data-nav="staff-applications" href="staff-applications.html">Staff Applications</a><a class="px-drawer-sublink" data-nav="faq" href="faq.html">FAQ</a></div></details><details class="px-drawer-group"><summary>Community<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="px-drawer-sub"><a class="px-drawer-sublink" data-nav="community" href="community.html">Community &amp; Forums</a><a class="px-drawer-sublink" data-nav="player" href="player.html">Player Profiles</a><a class="px-drawer-sublink" data-nav="discord" href="https://discord.gg/eZhw6eMF7N" target="_blank" rel="noopener noreferrer">Discord <span class="px-ext" aria-hidden="true">↗</span></a></div></details></nav>
+  <div class="px-drawer-auth" id="px-drawer-auth">
+    <a class="px-btn px-btn-ghost" href="login.html" data-auth="guest">Log in</a>
+    <a class="px-btn px-btn-crimson" href="login.html?register=1" data-auth="guest">Register</a>
+    <a class="px-btn px-btn-ghost" href="login.html" data-auth="user" hidden>My account</a>
+    <a class="px-btn px-btn-ghost" href="admin.html" data-auth="user" hidden>Admin Dashboard</a>
+    <button class="px-btn px-btn-crimson" type="button" data-auth="user" data-px-logout hidden>Log out</button>
+  </div>
+</aside>
+<main class="px-main" id="main">
+<div class="px-wrap">
+  <header class="px-page-head">
+    <span class="px-kicker">Store / Pegasus Client</span>
+    <h1>Pegasus <em>Client</em></h1>
+    <p>Two ways to use <strong>PEGASUS GUARD</strong> — the Pegasus Client desktop app for Windows 10 / 11 (64-bit). Download the Free edition right now, or unlock the full performance toolkit with a one-time Premium licence.</p>
+  </header>
+
+  <div class="px-client-grid">
+    <article class="px-panel px-plan px-plan-free" aria-labelledby="planFreeTitle">
+      <div class="px-plan-top">
+        <span class="px-plan-name" id="planFreeTitle">Free Download</span>
+        <span class="px-pill px-pill-ice">Free forever</span>
+      </div>
+      <div class="px-plan-price"><strong>$0</strong><span>no account, no licence key</span></div>
+      <p class="px-plan-desc">PEGASUS GUARD 1.0.0 for Windows — real monitoring, diagnostics and maintenance for your PC. Every reading is a real measurement from your own machine; when Windows or the hardware does not report a value, the app says “Unavailable on this system” instead of inventing a number.</p>
+      <ul class="px-plan-feats">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Live Dashboard</strong> — CPU, GPU, RAM, temperatures, network, power plan and uptime from real system sensors.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Memory Control &amp; Hardware Monitor</strong> — real per-process memory/CPU/GPU use plus live graphs for CPU, GPU, memory, disks and displays.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Clean Desk</strong> — sorts Desktop files into folders by category. Never deletes anything; every move is previewed and undoable.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Startup &amp; Background Manager</strong> — review Run keys, Startup folders and scheduled tasks with publisher and signature checks; enable or disable reversibly.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>System Diagnostics &amp; Restore</strong> — activation, SMART disks, updates, drivers, critical events; snapshots, one-click rollback and a hash-chained activity log.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Support bundle &amp; Settings</strong> — a redacted support bundle (no licence token, no activation code) and full preference control.</span></li>
+      </ul>
+      <div class="px-plan-actions">
+        <a class="px-btn px-btn-crimson px-btn-lg" id="clientDownloadFree" href="downloads/PegasusGuard-1.0.0-Setup.msi" download="PegasusGuard-1.0.0-Setup.msi">
+          <svg class="px-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          Download Free — Windows (.msi)
+        </a>
+      </div>
+      <p class="px-plan-note">File: <code>PegasusGuard-1.0.0-Setup.msi</code> · ~79 MB · Windows 10 / 11 (64-bit). Installs per-user — no administrator rights needed.</p>
+      <div class="px-plan-meta">
+        <span>Version 1.0.0</span>
+        <span>Installer (.msi)</span>
+        <span>No licence required</span>
+      </div>
+    </article>
+
+    <article class="px-panel px-plan px-plan-premium" aria-labelledby="planPremiumTitle">
+      <div class="px-plan-top">
+        <span class="px-plan-name" id="planPremiumTitle">Premium</span>
+        <span class="px-pill px-pill-gold">One-time licence</span>
+      </div>
+      <div class="px-plan-price"><strong>$150</strong><span>one-time payment · per licence</span></div>
+      <p class="px-plan-desc">Everything in PEGASUS GUARD, unlocked: the Ultimate Performance Engine, FPS Boost with real PresentMon A/B measurement, Pegasus Cleaner, the read-only Security Center with Network Guard, and Battery Center.</p>
+      <div class="px-plan-rule">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19 5.5v5.5c0 4.6-2.9 7.6-7 9.5-4.1-1.9-7-4.9-7-9.5V5.5L12 3Z"/><path d="M12 8.5v4M12 15.5h.01"/></svg>
+        <span><strong>The Premium client cannot be copied, shared or redistributed.</strong> Your Premium licence is issued against your order, bound to the device you activate it on, checked against the licence server (with 7 days of offline grace), and can be revoked if it is shared or leaked. Copying, sharing, reselling or redistributing the Premium software or its activation code is prohibited.</span>
+      </div>
+      <ul class="px-plan-feats">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Everything in Free</strong> — Dashboard, Memory Control, Hardware Monitor, Clean Desk, Startup Manager, Diagnostics, Restore &amp; Support.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Ultimate Performance Engine</strong> — Windows power plans and documented power settings through preview → confirm → snapshot → apply → verify → rollback.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>FPS Boost</strong> — game library and session manager plus real A/B FPS measurement with Intel PresentMon: mean FPS, 1% / 0.1% lows, 95% confidence interval and an honest verdict. Never touches games or anti-cheat.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Pegasus Cleaner</strong> — temporary-file cleaning limited to a strict allow-list, with a fixed protected-path deny list that can never be overridden.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Security Center (“Pegasus Shield”)</strong> — read-only Defender, Firewall, Update, SmartScreen and BitLocker status plus the observational Network Guard. Never disables any protection.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Battery Center</strong> — real battery readings on laptops, hidden automatically on desktops with an explanation.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Device-bound licence</strong> — activate with your Order ID and activation code. Deactivate the device in the app to move the licence to another PC.</span></li>
+      </ul>
+      <div class="px-plan-actions">
+        <button class="px-btn px-btn-gold px-btn-lg" id="clientBuyPremium" type="button">
+          <svg class="px-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          Purchase Premium — $150
+        </button>
+        <a class="px-btn px-btn-ghost px-btn-lg" href="support.html">Questions? Support</a>
+      </div>
+      <p class="px-plan-note">After your payment is verified you receive an Order ID and activation code. Enter them in the app under <strong>License &amp; Account → Activate this device</strong>. The Premium licence unlocks the Windows app only — it is not an in-game item.</p>
+      <div class="px-plan-meta">
+        <span>Windows 10 / 11 (64-bit)</span>
+        <span>Per-user install</span>
+        <span>Licence for 1 device at a time</span>
+      </div>
+    </article>
+  </div>
+
+  <section class="px-client-foot" aria-labelledby="clientHowTitle">
+    <div class="px-section-head">
+      <div>
+        <span class="px-kicker">How it works</span>
+        <h2 id="clientHowTitle">From download to unlocked</h2>
+      </div>
+    </div>
+    <div class="px-client-foot-grid">
+      <div class="px-panel px-step">
+        <span class="px-step-num">1</span>
+        <div><strong>Download &amp; install</strong><p>Run <code>PegasusGuard-1.0.0-Setup.msi</code>. It installs for your user account to <code>%LOCALAPPDATA%\Programs\PegasusGuard</code> — no administrator rights needed.</p></div>
+      </div>
+      <div class="px-panel px-step">
+        <span class="px-step-num">2</span>
+        <div><strong>Start using the Free edition</strong><p>Accept the in-app rules on first start and the Dashboard, Memory Control, Hardware Monitor, Clean Desk, Diagnostics and Restore tools are ready — no account or key required.</p></div>
+      </div>
+      <div class="px-panel px-step">
+        <span class="px-step-num">3</span>
+        <div><strong>Unlock Premium</strong><p>After purchase is verified, enter your Order ID and activation code under License &amp; Account → Activate this device. The app verifies the signed licence and stores it on your PC.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="px-dialog" id="clientBuyDialog" aria-labelledby="clientBuyTitle">
+    <div class="px-dialog-inner">
+      <div class="px-dialog-head">
+        <div>
+          <span class="px-kicker">Premium Licence</span>
+          <h2 id="clientBuyTitle">Purchase Premium — $150</h2>
+          <p>One-time Premium licence for PEGASUS GUARD (Pegasus Client) on Windows. The licence is bound to your device and cannot be copied, shared or redistributed.</p>
+        </div>
+        <button class="px-dialog-close" id="clientBuyClose" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="clientBuyBody"></div>
+    </div>
+  </dialog>
+</div>
+
+</main>
+<footer class="px-footer" id="px-footer">
+  <div class="px-footer-in">
+    <div class="px-footer-brand">
+      <a class="px-brand px-brand-footer" href="index.html" aria-label="PegasusPvP home"><svg class="px-crest" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="pxcrest" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7b6"/><stop offset=".5" stop-color="#d9b26a"/><stop offset="1" stop-color="#8a6a2f"/></linearGradient></defs><path d="M32 4 54 11v18c0 14-9 23-22 31C19 52 10 43 10 29V11L32 4Z" fill="rgba(165,22,38,.28)" stroke="url(#pxcrest)" stroke-width="2.2"/><path d="M21 35c6-1 10-5 12-11 2 4 2 8-1 11 4-1 7-3 10-7 0 7-5 13-12 15l2 6-8-3-8 3 3-6c-2 0-4 0-6-1 3-1 5-1 8-1Z" fill="url(#pxcrest)"/><path d="M32 15.5 34 20l4.6.5-3.4 3 1 4.5-4.2-2.4-4.2 2.4 1-4.5-3.4-3 4.6-.5Z" fill="url(#pxcrest)" opacity=".95"/></svg><span class="px-brand-text"><strong>PEGASUS</strong><em>PVP</em></span></a>
+      <p>A new era of classic PvP. Custom PegasusPvP KitPvP, built for competitive play.</p>
+      <div class="px-footer-ip"><span>Server IP</span><code id="px-footer-ip">play.pegasuspvp.net</code><button class="px-mini-btn" type="button" data-copy-ip>Copy</button></div>
+      <a class="px-footer-discord" href="https://discord.gg/eZhw6eMF7N" target="_blank" rel="noopener noreferrer">Join our Discord <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="px-footer-col">
+      <h2>Store</h2>
+      <a href="store.html">Store</a>
+      <a href="gold-store.html">Gold Store</a>
+      <a href="subscriptions.html">Subscriptions</a>
+      <a href="pegasus-client.html">Pegasus Client</a>
+    </div>
+    <div class="px-footer-col">
+      <h2>Server</h2>
+      <a href="leaderboards.html">Leaderboards</a>
+      <a href="punishments.html">Punishments</a>
+      <a href="gamemode.html">Games</a>
+      <a href="rules.html">Rules</a>
+      <a href="staff.html">Staff</a>
+    </div>
+    <div class="px-footer-col">
+      <h2>Support</h2>
+      <a href="support.html">Support Center</a>
+      <a href="punishment-appeal.html">Punishment Appeals</a>
+      <a href="player-report.html">Player Reports</a>
+      <a href="staff-applications.html">Staff Applications</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="px-footer-col">
+      <h2>Community</h2>
+      <a href="community.html">Community &amp; Forums</a>
+      <a href="player.html">Player Profiles</a>
+      <a href="login.html">Log in / Register</a>
+      <a href="admin.html">Admin Dashboard</a>
+      <a href="https://discord.gg/eZhw6eMF7N" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+    </div>
+  </div>
+  <div class="px-footer-bottom">
+    <span>© <span id="px-year">2026</span> PegasusPvP · Pegasus Network. All rights reserved.</span>
+    <span>Not affiliated with Mojang or Minecraft. · <a href="rules.html#privacy">Privacy</a></span>
+    <button class="px-snow-toggle" id="px-snow-toggle" type="button" aria-pressed="true" title="Toggle snowfall">❄ Snow: on</button>
+  </div>
+</footer>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<section aria-label="Cookie preferences" class="cookie-banner" hidden id="cookieBanner">
+<div class="cookie-content">
+<h2>We value your privacy</h2>
+<p>This site stores your consent choice in this browser. Optional analytics or advertising scripts are not enabled. <a href="rules.html#privacy">Read the privacy and cookie details</a>.</p>
+<div class="cookie-actions">
+<button class="cookie-accept" id="acceptCookies" type="button">Accept all cookies</button>
+<button class="cookie-reject" id="rejectCookies" type="button">Reject optional cookies</button>
+</div>
+</div>
+</section>
+<script defer src="js/theme.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script defer src="js/supabase-config.js"></script>
+<script defer src="js/supabase-client.js"></script>
+<script defer src="js/store-config.js"></script>
+<script defer src="js/pegasus-client.js"></script>
+<script defer src="js/pegasus-auth-bridge.js"></script>
+</body>
+</html>
