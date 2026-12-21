@@ -61,8 +61,9 @@
   - `minecraft/pegasus-pets/` — Paper plugin source (PetType, PetRules, PetSettings, OwnershipStore,
     CooldownStore, CageService, PetService, PetCommand, PegasusPetsPlugin, `config.yml`, `plugin.yml`,
     JUnit `PetRulesTest`). **Source only — not compiled, not tested.**
-- **Workflow**: rsync now also excludes `docs` and `minecraft` from the deployed artifact. LiteBans export
-  step and its secrets are unchanged.
+- **Workflow**: rsync now also excludes `docs`, `minecraft`, `api` and `*.php` from the deployed artifact
+  (the PHP entry points stay in the repository for PHP hosting and are no longer published as raw source on
+  Pages). LiteBans export step and its secrets are unchanged.
 
 ### Changed
 

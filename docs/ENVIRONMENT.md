@@ -15,10 +15,10 @@ Names only. No secret values are recorded anywhere in this repository or its doc
 ## rsync excludes (deployed artifact)
 
 `.git`, `.github`, `node_modules`, `scripts`, `_site`, `supabase`, `original-source`, `docs`, `minecraft`,
-`*.md`, `*.sql`, `package.json`, `package-lock.json`, `*.original.html`, `*.original.txt`.
+`*.md`, `*.sql`, `api`, `*.php`, `package.json`, `package-lock.json`, `*.original.html`, `*.original.txt`.
 
-So `docs/` and `minecraft/` never reach the public site. `js/supabase-config.js` **is** deployed and must stay
-empty of secrets (anon key only when configured).
+So `docs/`, `minecraft/`, `api/` and the PHP entry points never reach the public site. `js/supabase-config.js`
+**is** deployed and must stay empty of secrets (anon key only when configured).
 
 ## GitHub Actions secrets (names only)
 
@@ -37,7 +37,8 @@ Optional environment names the script also reads: `LITEBANS_TABLE_PREFIX`, `LITE
 
 `api/config.example.php` lists the keys the PHP files read: `host`, `database`, `username`, `password`, `port`,
 `table_prefix` (falls back to the `LITEBANS_DB_*` env vars). Only relevant if the PHP API is hosted somewhere
-that runs PHP; GitHub Pages does not execute PHP.
+that runs PHP; GitHub Pages does not execute PHP, and `api/` + `*.php` are excluded from the Pages artifact
+(they stay in the repository).
 
 ## Client configuration files
 
