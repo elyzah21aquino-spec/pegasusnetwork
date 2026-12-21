@@ -39,8 +39,8 @@ executed here · **PENDING** = not started / blocked on owner.
 | DOC-01 | `docs/` set (22 files) + root `README.md` | DONE | This folder |
 | TST-01 | Unit, link check, secret scan, headless-Chrome probe | DONE | `TESTING.md` |
 | TST-02 | Lighthouse / axe automated audit | PENDING (NOT TESTED) | No local Chrome extension/Lighthouse accessible in harness |
-| DC-01 | Commit and push to `main` | PENDING | See `CHANGELOG.md` — recorded after push |
-| DC-02 | Live verification on pegasusnetwork.net | PENDING | Recorded after deployment |
+| DC-01 | Commit and push to `main` | DONE | `1ac8dc5` (site, docs, plugin, 005) + `574732a` (exclude `api/`, `*.php` from Pages artifact), pushed 2026-12-21 |
+| DC-02 | Live verification on pegasusnetwork.net | DONE | Actions run `50764350940` on `574732a`: green (LiteBans export, build, deploy). `live.js`: 111/111 checks ok — details in `TESTING.md` §7 |
 
 ## Open owner decisions
 

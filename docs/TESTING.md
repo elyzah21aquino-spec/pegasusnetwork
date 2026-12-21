@@ -107,6 +107,29 @@ Screenshots are saved to `_scratch/test/shots/` and the last run's data to `_scr
 - **Payment / checkout** — not connected by design.
 - **Live deployment** — verified separately after push (see `CHANGELOG.md` / final report).
 
+## 7. Live verification — `node live.js` (after deploy, 2026-12-21)
+
+Runs against `https://pegasusnetwork.net` (not the local mock server). Result: **111/111 ok, failures=0**.
+Covers: 31 clean-URL pages (status 200, final URL, title, marker); `js/store-config.js` evaluated in a VM
+(17 pets, 14 retired, active Hyper/Cage/Griffin, Hyper/Cage pending with no price, Griffin 1500, mystery box
+inactive, no discount fields) and `js/site-config.js` (`activeSeason: "christmas"`); headless-Chrome DOM
+renders of `/store/pets` (Price pending ×2, $15.00, one Add to cart, checkout note, no retired pets),
+`/home` (hero, IP, Christmas banner/lights), `/punishments` (records + 3 appeal links from real data),
+`/guard` (MSI link, $150 Premium); CDP checks of `/support/appeal` prefill (`TestPlayerAlpha`/Ban), invalid
+`?player=<script>` rejected, `/punishment-appeal.html?player=Steve&type=mute` redirect+prefill,
+`/store/pets/pet-griffin` → `?product=pet-griffin` with dialog text, `/punishments/player/TestPlayerAlpha` →
+`?player=TestPlayerAlpha`; 13 redirect stubs (meta refresh + JS); `/forums`, `/community`, unknown → 404
+branded page; 3 deep-link 404 handlers; `/data/punishments.json` fresh export; robots/sitemap(28)/manifest/
+favicons/OG image (1200×630)/CSS 200; MSI 200 with `Content-Length: 83177472` and OLE header `d0cf11e0`;
+excluded paths (`/docs/…`, `/minecraft/…`, `/supabase/…`, `/scripts/…`, `/README.md`, `/package.json`,
+`/punishments.php`, `/api/*`) all 404; HTTPS 200 via `GitHub.com`. `inspect.js` (CDP) on `/home`,
+`/store/pets`, `/punishments`, `/guard`, `/support/appeal`: no console errors, no exceptions, 0 overflow;
+the only console message is the informational Supabase-not-configured warning.
+
+Still NOT verified: HTTPS enforcement checkbox and custom-domain state inside GitHub Pages settings (no
+repo-admin API access here — check repository Settings → Pages); live Supabase flows; real payment flow;
+Lighthouse/axe.
+
 ## Reproducing
 
 ```bash

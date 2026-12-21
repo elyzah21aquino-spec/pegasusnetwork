@@ -88,4 +88,19 @@
 
 See `TESTING.md` and the final delivery report. Local: build OK (127 files); unit 33/33; linkcheck 45 HTML
 files / 28 sitemap URLs; secret scan 0 findings; headless Chrome probe failures = 0 (60/60 route×viewport
-checks + 11 functional blocks). Live deployment: see below (updated after push).
+checks + 11 functional blocks).
+
+**Live deployment (2026-12-21):** commits `1ac8dc5` and `574732a` pushed to `main`; GitHub Actions run
+`50764350940` on `574732a` completed successfully (install, LiteBans export, build, upload, deploy).
+Live checks against `https://pegasusnetwork.net`: **111/111 ok** — 31 clean-URL pages return 200 with the
+expected titles; `/js/store-config.js` evaluates to 17 pets (14 retired, active Hyper/Cage/Griffin; Hyper and
+Cage price-pending, Griffin `priceMinor: 1500`); rendered `/store/pets` shows "Price pending" for Hyper/Cage
+and $15.00 + one "Add to cart" for Griffin; `/home` renders with the Christmas banner/lights; appeal prefill
+(`TestPlayerAlpha`/Ban), invalid-player rejection, `/punishment-appeal.html?player=Steve&type=mute`
+redirect+prefill, `/store/pets/pet-griffin` and `/punishments/player/TestPlayerAlpha` deep-link restores all
+work live; 13 redirect stubs serve meta refresh + JS; `/forums`, `/community`, unknown URLs return HTTP 404
+with the branded page; `data/punishments.json` fresh (`2026-12-21T08:54:16Z`, bans 6, kicks 5); MSI 200,
+83,177,472 bytes, OLE header `d0cf11e0`; `docs/`, `minecraft/`, `supabase/`, `scripts/`, `README.md`,
+`package.json`, `api/`, `*.php` all 404; HTTPS 200 via `GitHub.com`. No console errors or exceptions on the
+live pages checked (only the informational Supabase-not-configured warning). Not verified via API: the HTTPS
+enforcement checkbox in GitHub Pages settings (confirm in repository settings).
