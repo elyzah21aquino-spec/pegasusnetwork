@@ -1,4 +1,4 @@
-/* PegasusPvP shared UI shell: navigation, drawer, transitions, snowfall, copy-IP, account chip. */
+/* PegasusNetwork shared UI shell: season, navigation, drawer, transitions, snowfall, festive audio, copy-IP, account chip. */
 (() => {
   'use strict';
 
@@ -6,15 +6,57 @@
   const root = doc.documentElement;
   const body = doc.body;
   const SERVER_IP = 'play.peasuspvp.net';
+  const SITE_CFG = window.PEGASUS_SITE_CONFIG || {};
+  const SEASONS = SITE_CFG.seasons || {};
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const $ = (sel, r = doc) => r.querySelector(sel);
   const $$ = (sel, r = doc) => [...r.querySelectorAll(sel)];
   const store = {
     get(key) { try { return localStorage.getItem(key); } catch (_) { return null; } },
     set(key, value) { try { localStorage.setItem(key, value); } catch (_) {} },
+    remove(key) { try { localStorage.removeItem(key); } catch (_) {} },
     session(key, value) { try { sessionStorage.setItem(key, value); } catch (_) {} },
     getSession(key) { try { return sessionStorage.getItem(key); } catch (_) { return null; } }
   };
+  const accent = () => { try { if (window.PEGASUS_FESTIVE_AUDIO && window.PEGASUS_FESTIVE_AUDIO.accent) window.PEGASUS_FESTIVE_AUDIO.accent(); } catch (_) {} };
+
+  /* ---------- Season system (see /js/site-config.js) ---------- */
+  function seasonInWindow(conf) {
+    const now = Date.now();
+    const start = Date.parse(String(conf.startDate || '') + 'T00:00:00');
+    const end = Date.parse(String(conf.endDate || '') + 'T23:59:59');
+    if (isFinite(start) && now < start) return false;
+    if (isFinite(end) && now > end) return false;
+    return true;
+  }
+  function resolveSeason() {
+    /* Preview/override: ?season=christmas|none or localStorage 'pegasus.season.preview' (owner tools + tests). */
+    let preview = null;
+    try { preview = new URLSearchParams(location.search).get('season'); } catch (_) {}
+    if (preview !== 'christmas' && preview !== 'none') preview = store.get('pegasus.season.preview');
+    if (preview === 'christmas' || preview === 'none') return preview;
+    const active = SITE_CFG.activeSeason || 'none';
+    if (active === 'none') return 'none';
+    if (active === 'auto') {
+      for (const key of Object.keys(SEASONS)) {
+        const conf = SEASONS[key];
+        if (conf && conf.enabled !== false && conf.startDate && seasonInWindow(conf)) return key;
+      }
+      return 'none';
+    }
+    const conf = SEASONS[active];
+    if (!conf || conf.enabled === false) return 'none';
+    if ((conf.startDate || conf.endDate) && !seasonInWindow(conf)) return 'none';
+    return active;
+  }
+  const SEASON = resolveSeason();
+  const SEASON_CONF = SEASONS[SEASON] || { enabled: false };
+  const CHRISTMAS_ON = SEASON === 'christmas' && SEASON_CONF.enabled !== false;
+  if (SEASON === 'none' || !SEASON_CONF.enabled) {
+    root.setAttribute('data-season', 'none');
+  } else {
+    root.setAttribute('data-season', SEASON);
+  }
 
   /* ---------- Toast ---------- */
   function toast(message) {
@@ -53,7 +95,8 @@
         helper.remove();
       }
     } catch (_) { copied = false; }
-    toast(copied ? 'Server IP copied: ' + ip : 'Server IP: ' + ip);
+    toast(copied ? 'Server IP copied. See you in game.' : 'Server IP: ' + ip);
+    if (copied) accent();
     if (trigger && trigger.tagName === 'BUTTON') {
       const label = trigger.querySelector('[data-copy-label]');
       trigger.classList.add('is-copied');
@@ -118,6 +161,21 @@
         toggle.setAttribute('aria-expanded', 'false');
       }
     });
+    group.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      const links = $$('.px-menu-link', group);
+      const idx = links.indexOf(doc.activeElement);
+      if (event.target === toggle && event.key === 'ArrowDown') {
+        event.preventDefault();
+        closeMenus(group);
+        group.classList.add('is-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        links[0]?.focus();
+      } else if (idx >= 0) {
+        event.preventDefault();
+        links[(idx + (event.key === 'ArrowDown' ? 1 : links.length - 1)) % links.length]?.focus();
+      }
+    });
   });
   if (userChip && userMenu) {
     userChip.addEventListener('click', event => {
@@ -156,6 +214,14 @@
   drawerClose?.addEventListener('click', () => setDrawer(false));
   scrim?.addEventListener('click', () => setDrawer(false));
   drawer?.addEventListener('click', event => { if (event.target.closest('a[href]')) setDrawer(false); });
+  drawer?.addEventListener('keydown', event => {
+    if (event.key !== 'Tab' || drawer.hidden) return;
+    const items = $$('a[href], button:not([disabled]), summary, input', drawer).filter(el => el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (event.shiftKey && doc.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && doc.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
   window.matchMedia('(min-width: 1081px)').addEventListener('change', event => { if (event.matches) setDrawer(false); });
   doc.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
@@ -168,21 +234,36 @@
     closeMenus();
   });
 
-  /* ---------- Holiday banner ---------- */
+  /* ---------- Holiday banner (Christmas season only) ---------- */
   const holiday = doc.getElementById('px-holiday');
   if (holiday) {
-    if (store.getSession('pegasus.holiday-dismissed') === '1') holiday.classList.add('is-dismissed');
-    doc.getElementById('px-holiday-close')?.addEventListener('click', () => {
+    if (!CHRISTMAS_ON) {
       holiday.classList.add('is-dismissed');
-      store.session('pegasus.holiday-dismissed', '1');
-      header?.classList.add('is-banner-hidden');
-    });
-    const syncBannerOffset = () => {
-      const h = holiday.classList.contains('is-dismissed') ? 0 : holiday.offsetHeight;
-      root.style.setProperty('--px-holiday-h', h + 'px');
-    };
-    syncBannerOffset();
-    window.addEventListener('resize', syncBannerOffset, { passive: true });
+      holiday.hidden = true;
+    } else {
+      const banner = SEASON_CONF.banner || {};
+      const tagEl = doc.getElementById('px-holiday-tag');
+      const textEl = doc.getElementById('px-holiday-text');
+      const linkEl = doc.getElementById('px-holiday-link');
+      if (tagEl && banner.tag) tagEl.textContent = banner.tag;
+      if (textEl && banner.text) textEl.innerHTML = String(banner.text).replace(/<(?!\/?strong>)/g, '&lt;');
+      if (linkEl && banner.href) {
+        linkEl.setAttribute('href', banner.href);
+        if (banner.linkLabel) linkEl.innerHTML = String(banner.linkLabel).replace(/[<>&]/g, '') + ' <span aria-hidden="true">→</span>';
+      }
+      if (store.getSession('pegasus.holiday-dismissed') === '1') holiday.classList.add('is-dismissed');
+      doc.getElementById('px-holiday-close')?.addEventListener('click', () => {
+        holiday.classList.add('is-dismissed');
+        store.session('pegasus.holiday-dismissed', '1');
+        header?.classList.add('is-banner-hidden');
+      });
+      const syncBannerOffset = () => {
+        const h = holiday.classList.contains('is-dismissed') ? 0 : holiday.offsetHeight;
+        root.style.setProperty('--px-holiday-h', h + 'px');
+      };
+      syncBannerOffset();
+      window.addEventListener('resize', syncBannerOffset, { passive: true });
+    }
   }
 
   /* ---------- Account chip / auth state ---------- */
@@ -234,7 +315,6 @@
     if (url.origin !== location.origin) return;
     if (url.pathname === location.pathname && url.search === location.search) return;
     if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
-    if (event.target.closest('[data-auth="guest"]') || event.target.closest('[data-auth="user"]')) { /* still a normal navigation */ }
     event.preventDefault();
     if (reduceMotion.matches) { location.href = url.href; return; }
     body.classList.add('is-leaving');
@@ -258,10 +338,11 @@
     }
   }
 
-  /* ---------- Snowfall ---------- */
+  /* ---------- Snowfall (Christmas season only) ---------- */
   const canvas = doc.getElementById('px-snow');
   const snowToggle = doc.getElementById('px-snow-toggle');
-  let snowOn = store.get('pegasus.snow.v1') !== 'off' && !reduceMotion.matches;
+  const snowAllowed = CHRISTMAS_ON && !(SEASON_CONF.snow && SEASON_CONF.snow.enabled === false);
+  let snowOn = snowAllowed && store.get('pegasus.snow.v1') !== 'off' && !reduceMotion.matches;
   let snowRaf = 0;
   let flakes = [];
   let ctx = null;
@@ -271,7 +352,9 @@
     const area = Math.max(1, window.innerWidth * window.innerHeight);
     const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4) || window.innerWidth < 720;
     const base = lowPower ? 34 : 78;
-    return Math.max(18, Math.min(lowPower ? 46 : 96, Math.round(base * area / (1440 * 900) + (lowPower ? 10 : 22))));
+    const n = Math.max(18, Math.min(lowPower ? 46 : 96, Math.round(base * area / (1440 * 900) + (lowPower ? 10 : 22))));
+    const density = SEASON_CONF.snow && SEASON_CONF.snow.density;
+    return Math.max(10, density === 'light' ? Math.round(n * 0.55) : density === 'heavy' ? Math.round(n * 1.25) : n);
   }
   function resizeSnow() {
     if (!canvas) return;
@@ -295,16 +378,20 @@
       phase: Math.random() * Math.PI * 2,
       speed: 0.4 + Math.random() * 0.9,
       o: 0.28 + Math.random() * 0.55,
-      gold: r > 0.9
+      gold: r > 0.9,
+      depth: 0.6 + r * 0.7
     };
   }
   function drawSnow(t) {
     if (!ctx || !W) return;
-    const step = Math.min(40, t - lastFrame || 16) / 1000;
+    const raw = t - lastFrame || 16;
+    const step = Math.min(40, raw) / 1000;
     lastFrame = t;
+    /* dynamic particle reduction when frames run slow */
+    if (raw > 34 && flakes.length > 20) flakes.length = Math.max(20, Math.floor(flakes.length * 0.86));
     ctx.clearRect(0, 0, W, H);
     for (const f of flakes) {
-      f.y += f.vy * step;
+      f.y += f.vy * f.depth * step;
       f.phase += f.speed * step;
       const x = f.x + Math.sin(f.phase) * f.sway;
       if (f.y > H + 6) { f.y = -8; f.x = Math.random() * W; }
@@ -337,9 +424,11 @@
     snowToggle.textContent = snowOn ? '❄ Snow: on' : '❄ Snow: off';
   }
   if (canvas) {
+    if (!snowAllowed) { canvas.hidden = true; }
     syncSnowButton();
     if (snowOn) startSnow();
     snowToggle?.addEventListener('click', () => {
+      if (!snowAllowed) return;
       snowOn = !snowOn;
       store.set('pegasus.snow.v1', snowOn ? 'on' : 'off');
       syncSnowButton();
@@ -357,6 +446,67 @@
     reduceMotion.addEventListener?.('change', event => {
       if (event.matches) { snowOn = false; stopSnow(); syncSnowButton(); }
     });
+  }
+
+  /* ---------- Festive audio (opt-in only, synthesized bell tones) ---------- */
+  const soundToggle = doc.getElementById('px-sound-toggle');
+  const soundVol = doc.getElementById('px-sound-vol');
+  const SOUND_KEY = 'pegasus.sound.v1';
+  const SOUND_VOL_KEY = 'pegasus.sound.volume.v1';
+  const audioConf = SEASON_CONF.audio || {};
+  const audioAllowed = CHRISTMAS_ON && audioConf.enabled !== false;
+  const defaultVol = typeof audioConf.defaultVolume === 'number' ? audioConf.defaultVolume : 0.15;
+  let soundVolValue = (() => { const v = parseFloat(store.get(SOUND_VOL_KEY)); return isFinite(v) ? Math.max(0, Math.min(1, v)) : defaultVol; })();
+  let soundOn = audioAllowed && store.get(SOUND_KEY) === 'on';
+  function loadAudio(cb) {
+    if (window.PEGASUS_FESTIVE_AUDIO) { cb(); return; }
+    const s = doc.createElement('script');
+    s.src = '/js/festive-audio.js';
+    s.onload = cb;
+    s.onerror = () => { toast('Festive sound could not be loaded.'); };
+    doc.head.appendChild(s);
+  }
+  function syncSoundUI() {
+    if (!soundToggle) return;
+    soundToggle.setAttribute('aria-pressed', String(soundOn));
+    soundToggle.textContent = soundOn ? '♪ Festive sound: on' : '♪ Festive sound: off';
+    if (soundVol) {
+      if (doc.activeElement !== soundVol) soundVol.value = String(Math.round(soundVolValue * 100));
+      soundVol.disabled = !soundOn;
+    }
+  }
+  function enableSound() {
+    if (!audioAllowed) return;
+    loadAudio(() => {
+      const api = window.PEGASUS_FESTIVE_AUDIO;
+      if (!api || !api.supported) {
+        soundOn = false; syncSoundUI(); toast('Festive sound is not supported in this browser.');
+        return;
+      }
+      api.enable(soundVolValue);
+      if (soundVol) soundVol.disabled = false;
+    });
+  }
+  if (soundToggle && audioAllowed) {
+    syncSoundUI();
+    soundToggle.addEventListener('click', () => {
+      soundOn = !soundOn;
+      store.set(SOUND_KEY, soundOn ? 'on' : 'off');
+      syncSoundUI();
+      if (soundOn) enableSound();
+      else loadAudio(() => window.PEGASUS_FESTIVE_AUDIO && window.PEGASUS_FESTIVE_AUDIO.disable());
+    });
+    soundVol?.addEventListener('input', () => {
+      soundVolValue = Math.max(0, Math.min(1, (Number(soundVol.value) || 0) / 100));
+      store.set(SOUND_VOL_KEY, String(soundVolValue));
+      if (window.PEGASUS_FESTIVE_AUDIO && soundOn) window.PEGASUS_FESTIVE_AUDIO.setVolume(soundVolValue);
+    });
+    /* Restore a previous opt-in only after the first real user gesture (never autoplay). */
+    if (soundOn) {
+      const resume = () => { doc.removeEventListener('pointerdown', resume); doc.removeEventListener('keydown', resume); if (soundOn && !window.PEGASUS_FESTIVE_AUDIO) enableSound(); };
+      doc.addEventListener('pointerdown', resume, { passive: true });
+      doc.addEventListener('keydown', resume);
+    }
   }
 
   /* ---------- Cookie consent (same keys as site-core.js) ---------- */

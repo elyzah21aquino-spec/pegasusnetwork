@@ -1,0 +1,20 @@
+name: PegasusPets
+version: 1.0.0
+main: net.pegasusnetwork.pets.PegasusPetsPlugin
+api-version: "1.20"
+author: PegasusNetwork
+description: Hyper, Cage and Griffin pets for PegasusPvP.
+
+commands:
+  pets:
+    description: List, activate and manage Pegasus pets.
+    usage: /pets <list|use <pet>|grant <player> <pet>|revoke <player> <pet>>
+    permission: pegasuspets.use
+
+permissions:
+  pegasuspets.use:
+    description: List owned pets and activate them.
+    default: true
+  pegasuspets.admin:
+    description: Grant or revoke pet ownership.
+    default: op

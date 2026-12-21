@@ -55,7 +55,7 @@
   function openDialog(position) {
     const user = authUser();
     if (!user) {
-      window.location.href = 'login.html?redirect=staff-applications.html&apply=' + encodeURIComponent(position);
+      window.location.href = '/login?redirect=/staff-applications&apply=' + encodeURIComponent(position);
       return;
     }
     if (!allowedPositions.has(position)) {

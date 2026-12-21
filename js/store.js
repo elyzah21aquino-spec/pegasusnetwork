@@ -1,581 +1,722 @@
+/* Unified Pegasus Marketplace: catalogue-driven, honest states, cart saved locally only.
+   Reads window.PEGASUS_STORE_CONFIG (js/store-config.js), window.PEGASUS_STORE_ART
+   (js/store-art.js) and promotions from window.PEGASUS_SITE_CONFIG (js/site-config.js). */
 (() => {
   'use strict';
 
   const CONFIG = window.PEGASUS_STORE_CONFIG || {};
-  const STORAGE_KEY = 'pegasus.store.cart.v1';
-  const MAX_CART_LINES = 50;
-  const FALLBACK_MAX_QUANTITY = 1;
-  const state = {
-    products: [],
-    cart: loadCart(),
-    category: 'all',
-    search: '',
-    currency: '',
-    catalogueReady: false,
-    checkoutBusy: false
-  };
+  const ART = window.PEGASUS_STORE_ART || {};
+  const PRODUCTS = Array.isArray(CONFIG.products) ? CONFIG.products.filter(Boolean) : [];
 
-  const el = (id) => document.getElementById(id);
-  const money = (minor, currency) => {
-    try {
-      return new Intl.NumberFormat(undefined, {
-        style: 'currency',
-        currency,
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      }).format(minor / 100);
-    } catch (_) {
-      return `${currency} ${(minor / 100).toFixed(2)}`;
-    }
-  };
+  const CATEGORIES = [
+    { key: 'gold', label: 'Gold Packages', kicker: 'Pegasus Gold', heading: 'Pegasus Gold', cats: ['Gold'],
+      blurb: 'Gold is the in-game currency you spend inside PegasusPvP. Bigger packs include bonus Gold on top.' },
+    { key: 'subscriptions', label: 'Subscriptions', kicker: 'Every month', heading: 'Monthly Subscriptions', cats: ['Subscriptions'],
+      blurb: 'Recurring monthly rewards: Gold, keys, tags and perks, delivered for as long as the subscription is active.' },
+    { key: 'pets', label: 'Pets', kicker: 'Legendary companions', heading: 'Pets', cats: ['Pets'],
+      blurb: 'Legendary companions with real abilities on the server. Every pet has a 5-minute per-player cooldown between activations.' },
+    { key: 'bundles', label: 'Bundles', kicker: 'Curated rewards', heading: 'Bundles', cats: ['Bundles'],
+      blurb: 'Curated reward packs that combine Gold, keys, pets and tags at a single price.' },
+    { key: 'tags', label: 'Custom Tags', kicker: 'Stand out in chat', heading: 'Custom Tags', cats: ['Custom Tags'],
+      blurb: 'Pick the text and colour of your own chat tag. Tag delivery is handled by the server-side tag integration.' },
+    { key: 'mystery-boxes', label: 'Mystery Boxes', kicker: 'Open one and see', heading: 'Mystery Boxes', cats: ['Mystery Box', 'Mystery Boxes'],
+      blurb: 'Mystery rewards with published odds. A mystery box only goes on sale once its rewards, odds and delivery are verified server-side.' }
+  ];
 
-  function safeEndpoint(value) {
-    const raw = String(value || '').trim();
-    if (!raw) return '';
-    try {
-      const url = new URL(raw, window.location.href);
-      const localDev = ['localhost', '127.0.0.1'].includes(url.hostname);
-      if (url.protocol !== 'https:' && !(localDev && url.protocol === 'http:')) return '';
-      if (url.username || url.password) return '';
-      return url.href;
-    } catch (_) {
-      return '';
-    }
-  }
+  const CART_KEY = 'pegasus.store.cart.v1';
+  const CAT = (document.body && document.body.dataset.storeCategory) || 'all';
 
-  function checkoutReady() {
-    const hostPattern = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*$/i;
-    return !!safeEndpoint(CONFIG.checkoutUrl) && Array.isArray(CONFIG.paymentHosts) && CONFIG.paymentHosts.some((host) => hostPattern.test(String(host).trim()));
-  }
+  const $ = id => document.getElementById(id);
+  const sectionsEl = $('storeSections');
+  const catbarEl = $('storeCatbar');
+  const balanceEl = $('storeBalanceValue');
+  const cartBtn = $('storeCartBtn');
+  const cartCountEl = $('storeCartCount');
+  const prodDialog = $('storeProductDialog');
+  const prodBody = $('storeProductBody');
+  const prodTitle = $('storeProductTitle');
+  const prodKicker = $('storeProductKicker');
+  const cartDialog = $('storeCartDialog');
+  const cartBody = $('storeCartBody');
+  const toastEl = $('toast');
+  if (!sectionsEl) return;
 
-  function safeImage(value) {
-    const raw = String(value || '').trim();
-    if (!raw) return '';
-    try {
-      const url = new URL(raw, window.location.href);
-      const localDev = ['localhost', '127.0.0.1'].includes(url.hostname);
-      if (url.protocol !== 'https:' && !(url.origin === window.location.origin && url.protocol === 'http:' && localDev)) {
-        if (!(url.origin === window.location.origin && url.protocol === 'https:')) return '';
-      }
-      if (url.username || url.password) return '';
-      return url.href;
-    } catch (_) {
-      return '';
-    }
-  }
+  let promoActiveIds = new Map();
+  let cart = [];
+  let toastTimer = 0;
+  let lastFocus = null;
 
-  function cleanText(value, maxLength = 500) {
-    return String(value == null ? '' : value).trim().slice(0, maxLength);
-  }
-
-  function normalizeProduct(raw) {
-    if (!raw || typeof raw !== 'object') return null;
-    const id = cleanText(raw.id, 80);
-    const name = cleanText(raw.name, 100);
-    const category = cleanText(raw.category, 50);
-    const description = cleanText(raw.description, 700);
-    const currency = cleanText(raw.currencyCode || raw.currency, 3).toUpperCase();
-    const priceMinor = Number(raw.priceMinor);
-    const quantityLimit = Number(raw.quantityLimit == null ? (raw.allowMultiple ? 10 : FALLBACK_MAX_QUANTITY) : raw.quantityLimit);
-    if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]{1,79}$/.test(id)) return null;
-    if (!name || !category || !description) return null;
-    if (!/^[A-Z]{3}$/.test(currency) || !Number.isSafeInteger(priceMinor) || priceMinor < 0) return null;
-    if (!Number.isInteger(quantityLimit) || quantityLimit < 1 || quantityLimit > 10) return null;
-    const active = raw.active !== false && raw.available !== false;
-    const features = Array.isArray(raw.features)
-      ? raw.features.map((item) => cleanText(item, 120)).filter(Boolean).slice(0, 8)
-      : [];
-    return {
-      id,
-      name,
-      category,
-      description,
-      priceMinor,
-      currency,
-      image: safeImage(raw.image),
-      featured: raw.featured === true,
-      active,
-      quantityLimit,
-      features,
-      terms: cleanText(raw.terms, 400)
-    };
-  }
-
-  function parseProducts(raw) {
-    const entries = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.products) ? raw.products : null);
-    if (!entries) throw new Error('The catalogue response must contain a products array.');
-    const products = entries.map(normalizeProduct);
-    if (products.some((product) => !product)) throw new Error('The catalogue contains an invalid or incomplete product listing.');
-    const ids = new Set();
-    const currencies = new Set();
-    for (const product of products) {
-      if (ids.has(product.id)) throw new Error('The catalogue contains duplicate product IDs.');
-      ids.add(product.id);
-      currencies.add(product.currency);
-    }
-    if (currencies.size > 1) throw new Error('The catalogue must use one currency per store page.');
-    return products;
-  }
-
-  function loadCart() {
-    try {
-      const parsed = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]');
-      if (!Array.isArray(parsed)) return [];
-      return parsed.slice(0, MAX_CART_LINES).map((item) => ({
-        id: cleanText(item && item.id, 80),
-        quantity: Math.min(10, Math.max(1, Number(item && item.quantity) || 1))
-      })).filter((item) => item.id);
-    } catch (_) {
-      return [];
-    }
-  }
-
-  function saveCart() {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
-    } catch (_) {
-      // The cart still works for this page view when storage is unavailable.
-    }
-  }
-
-  function showToast(message) {
-    const toast = el('storeToast');
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add('is-visible');
-    window.clearTimeout(showToast.timer);
-    showToast.timer = window.setTimeout(() => toast.classList.remove('is-visible'), 2600);
-  }
-
-  function make(tag, className, text) {
+  /* ---------- Helpers ---------- */
+  function el(tag, cls, text) {
     const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text != null) node.textContent = text;
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
     return node;
   }
 
-  function categorySymbol(category) {
-    const key = category.toLowerCase();
-    if (key.includes('rank')) return '♜';
-    if (key.includes('coin') || key.includes('currency')) return '◈';
-    if (key.includes('crate') || key.includes('key')) return '▣';
-    if (key.includes('cosmetic')) return '✦';
-    if (key.includes('bundle') || key.includes('package')) return '◆';
-    return '✧';
+  function toast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), 2600);
   }
 
-  function renderProduct(product) {
-    const card = make('article', 'store-product-card');
-    if (product.featured) card.classList.add('is-featured');
-    const art = make('div', 'store-product-art');
-    if (product.image) {
-      const image = document.createElement('img');
-      image.src = product.image;
-      image.alt = `${product.name} product artwork`;
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      image.addEventListener('error', () => {
-        image.remove();
-        art.classList.add('has-fallback');
-        art.textContent = categorySymbol(product.category);
-      }, { once: true });
-      art.append(image);
-    } else {
-      art.classList.add('has-fallback');
-      art.textContent = categorySymbol(product.category);
+  function money(minor, currency) {
+    const code = currency || 'USD';
+    try {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: code }).format(minor / 100);
+    } catch (_) {
+      return '$' + (minor / 100).toFixed(2);
     }
-    const badges = make('div', 'store-product-badges');
-    badges.append(make('span', 'store-category-label', product.category));
-    if (product.featured) badges.append(make('span', 'store-featured-label', 'FEATURED'));
-    if (!product.active) badges.append(make('span', 'store-unavailable-label', 'UNAVAILABLE'));
-    art.append(badges);
-    const body = make('div', 'store-product-body');
-    body.append(make('h3', 'store-product-name', product.name), make('p', 'store-product-description', product.description));
-    if (product.features.length) {
-      const list = make('ul', 'store-feature-list');
-      product.features.forEach((feature) => list.append(make('li', '', feature)));
-      body.append(list);
-    }
-    if (product.terms) body.append(make('p', 'store-product-terms', product.terms));
-    const foot = make('div', 'store-product-foot');
-    const price = make('div', 'store-product-price');
-    price.append(make('span', '', 'PRICE'), make('strong', '', money(product.priceMinor, product.currency)));
-    const add = make('button', 'store-add-button', product.active ? 'ADD TO CART' : 'UNAVAILABLE');
-    add.type = 'button';
-    add.disabled = !product.active;
-    add.setAttribute('aria-label', `${product.active ? 'Add' : 'Unavailable'} ${product.name}`);
-    add.addEventListener('click', () => addToCart(product));
-    foot.append(price, add);
-    body.append(foot);
-    card.append(art, body);
-    return card;
   }
 
-  function getFilteredProducts() {
-    const query = state.search.toLocaleLowerCase();
-    return state.products.filter((product) => {
-      const categoryMatch = state.category === 'all' || product.category === state.category;
-      const searchMatch = !query || [product.name, product.category, product.description, ...product.features]
-        .join(' ').toLocaleLowerCase().includes(query);
-      return categoryMatch && searchMatch;
-    });
+  function isAuthenticated() {
+    return !!(window.PEGASUS_AUTH && window.PEGASUS_AUTH.authenticated);
   }
 
-  function renderCategories() {
-    const wrap = el('storeCategories');
-    if (!wrap) return;
-    wrap.replaceChildren();
-    const categories = ['all', ...Array.from(new Set(state.products.map((product) => product.category))).sort((a, b) => a.localeCompare(b))];
-    categories.forEach((category) => {
-      const button = make('button', `store-filter-chip${state.category === category ? ' is-active' : ''}`, category === 'all' ? 'ALL ITEMS' : category.toUpperCase());
-      button.type = 'button';
-      button.setAttribute('aria-pressed', state.category === category ? 'true' : 'false');
-      button.addEventListener('click', () => {
-        state.category = category;
-        renderCategories();
-        renderProducts();
+  /* ---------- Promotions (real, configured, in-window only) ---------- */
+  function loadPromotions() {
+    promoActiveIds = new Map();
+    const site = window.PEGASUS_SITE_CONFIG || {};
+    const list = Array.isArray(site.promotions) ? site.promotions : [];
+    const now = Date.now();
+    list.forEach(promo => {
+      if (!promo || promo.active !== true) return;
+      const pct = Number(promo.discountPercent);
+      if (!Number.isFinite(pct) || pct <= 0 || pct >= 100) return;
+      if (promo.startAt && Date.parse(promo.startAt) > now) return;
+      if (promo.endAt && Date.parse(promo.endAt) < now) return;
+      if (!Array.isArray(promo.products) || !promo.products.length) return;
+      promo.products.forEach(id => {
+        if (!promoActiveIds.has(id)) promoActiveIds.set(id, { badge: String(promo.badge || 'Offer'), title: String(promo.title || 'Promotion'), discountPercent: pct });
       });
-      wrap.append(button);
     });
   }
 
-  function renderProducts() {
-    const grid = el('storeProductGrid');
-    const empty = el('storeNoResults');
-    const count = el('storeProductCount');
-    if (!grid || !empty || !count) return;
-    const products = getFilteredProducts();
-    grid.replaceChildren();
-    products.forEach((product) => grid.append(renderProduct(product)));
-    count.textContent = `${products.length} ${products.length === 1 ? 'ITEM' : 'ITEMS'}`;
-    empty.hidden = state.products.length === 0 || products.length !== 0;
-    grid.hidden = products.length === 0;
-  }
-
-  function renderFeatured() {
-    const section = el('storeFeaturedSection');
-    const grid = el('storeFeaturedGrid');
-    const featured = state.products.filter((product) => product.featured && product.active).slice(0, 3);
-    if (!section || !grid) return;
-    grid.replaceChildren();
-    featured.forEach((product) => grid.append(renderProduct(product)));
-    section.hidden = featured.length === 0;
-  }
-
-  function setCatalogueState(kind, message) {
-    const panel = el('storeCatalogueNotice');
-    const title = el('storeCatalogueTitle');
-    const detail = el('storeCatalogueMessage');
-    if (!panel || !title || !detail) return;
-    panel.dataset.state = kind;
-    title.textContent = kind === 'error' ? 'Catalogue could not be loaded' : 'The official catalogue is not connected yet';
-    detail.textContent = message;
-    panel.hidden = false;
-  }
-
-  function cartProducts() {
-    return state.cart.map((line) => {
-      const product = state.products.find((item) => item.id === line.id);
-      if (!product || !product.active) return null;
-      return { product, quantity: Math.min(line.quantity, product.quantityLimit) };
-    }).filter(Boolean);
-  }
-
-  function addToCart(product) {
-    if (!product.active) return;
-    const existing = state.cart.find((line) => line.id === product.id);
-    if (existing) {
-      if (existing.quantity >= product.quantityLimit) {
-        showToast(`Limit reached for ${product.name}.`);
-        return;
-      }
-      existing.quantity += 1;
-    } else {
-      if (state.cart.length >= MAX_CART_LINES) {
-        showToast('Your cart has reached its item limit.');
-        return;
-      }
-      state.cart.push({ id: product.id, quantity: 1 });
+  function priceInfo(product) {
+    const base = Number(product.priceMinor);
+    const promo = promoActiveIds.get(product.id);
+    if (promo && Number.isFinite(base) && base > 0) {
+      const now = Math.round(base * (1 - promo.discountPercent / 100));
+      return { base, current: now, promo, discounted: now < base };
     }
-    saveCart();
-    renderCart();
-    showToast(`${product.name} added to your cart.`);
+    return { base, current: base, promo: null, discounted: false };
   }
 
-  function changeQuantity(id, delta) {
-    const line = state.cart.find((item) => item.id === id);
-    const product = state.products.find((item) => item.id === id);
-    if (!line || !product) return;
-    line.quantity = Math.min(product.quantityLimit, Math.max(1, line.quantity + delta));
+  function priceNode(product) {
+    const wrap = el('div', 'px-prod-price');
+    if (product.pricePending || !Number.isFinite(Number(product.priceMinor))) {
+      wrap.append(el('strong', 'px-price-pending', 'Price pending'));
+      return wrap;
+    }
+    const info = priceInfo(product);
+    if (info.discounted) {
+      wrap.append(el('strong', '', money(info.current, product.currencyCode)));
+      wrap.append(el('del', '', money(info.base, product.currencyCode)));
+      wrap.append(el('span', 'px-prod-off', '−' + info.promo.discountPercent + '%'));
+    } else {
+      wrap.append(el('strong', '', money(info.current, product.currencyCode)));
+      if (product.category === 'Subscriptions') wrap.append(el('small', '', '/ month'));
+    }
+    return wrap;
+  }
+
+  /* ---------- Artwork ---------- */
+  function artFor(product) {
+    return ART[product.id] || '';
+  }
+
+  function artImg(product, alt) {
+    const src = artFor(product);
+    if (!src) {
+      const ph = el('div', 'px-art-missing', 'Artwork unavailable');
+      ph.style.cssText = 'display:grid;place-items:center;width:100%;height:100%;color:#6f7a8e;font:600 12px/1.4 var(--px-font-body);text-align:center;padding:8px';
+      return ph;
+    }
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = alt || '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.addEventListener('error', () => {
+      img.classList.add('px-art-missing');
+      img.alt = 'Artwork unavailable';
+      img.title = 'Artwork unavailable';
+    });
+    return img;
+  }
+
+  /* ---------- Availability ---------- */
+  function isRetired(product) { return product.retired === true; }
+  function isOnSale(product) { return product.active !== false && !product.retired && !product.pricePending && Number.isFinite(Number(product.priceMinor)) && Number(product.priceMinor) > 0; }
+  function isPending(product) { return product.active !== false && !product.retired && product.pricePending === true; }
+
+  function availabilityLabel(product) {
+    if (product.retired) return 'Retired';
+    if (product.active === false) return 'Not on sale';
+    if (product.pricePending) return 'Price pending';
+    return 'Available';
+  }
+
+  function cardBadges(product) {
+    const out = [];
+    const info = priceInfo(product);
+    if (info.discounted) out.push({ cls: 'px-badge-crimson', text: info.promo.badge || 'Offer' });
+    if (isPending(product)) out.push({ cls: 'px-badge-ice', text: 'Price pending' });
+    if (product.active === false) out.push({ cls: 'px-badge-dark', text: 'Not on sale' });
+    if (product.category === 'Subscriptions') out.push({ cls: 'px-badge-crimson', text: 'Monthly' });
+    if (product.category === 'Pets') out.push({ cls: 'px-badge-gold', text: 'Pet' });
+    if (product.category === 'Custom Tags') out.push({ cls: 'px-badge-ice', text: 'Personalize' });
+    if (product.category === 'Mystery Box' || product.category === 'Mystery Boxes') out.push({ cls: 'px-badge-dark', text: 'Odds required' });
+    if (Array.isArray(product.features)) {
+      if (product.features.includes('Most Popular')) out.push({ cls: 'px-badge-gold', text: 'Most Popular' });
+      if (product.features.includes('Best Value')) out.push({ cls: 'px-badge-gold', text: 'Best Value' });
+      const bonus = product.features.find(f => /^\+\d+% bonus$/.test(String(f)));
+      if (bonus && product.category === 'Gold') out.push({ cls: 'px-badge-gold', text: bonus });
+    }
+    return out.slice(0, 4);
+  }
+
+  /* ---------- Cart (localStorage, this browser only) ---------- */
+  function loadCart() {
+    try {
+      const raw = window.localStorage.getItem(CART_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(line => line && typeof line.id === 'string' && Number.isFinite(Number(line.qty)) && Number(line.qty) > 0)
+        .map(line => ({ id: line.id, qty: Math.max(1, Math.floor(Number(line.qty))) }));
+    } catch (_) { return []; }
+  }
+
+  function saveCart() {
+    try { window.localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (_) { /* storage may be blocked */ }
+    syncCartUi();
+  }
+
+  function findProduct(id) { return PRODUCTS.find(p => p && p.id === id) || null; }
+
+  function cartQty(id) {
+    const line = cart.find(l => l.id === id);
+    return line ? line.qty : 0;
+  }
+
+  function addToCart(product, qty) {
+    if (!isOnSale(product)) return false;
+    const limit = product.allowMultiple ? Math.max(1, Math.min(10, Number(product.quantityLimit) || 10)) : 1;
+    const next = Math.min(limit, cartQty(product.id) + (qty || 1));
+    const line = cart.find(l => l.id === product.id);
+    if (line) line.qty = next;
+    else cart.push({ id: product.id, qty: next });
     saveCart();
-    renderCart();
+    return true;
   }
 
   function removeFromCart(id) {
-    state.cart = state.cart.filter((line) => line.id !== id);
+    cart = cart.filter(l => l.id !== id);
     saveCart();
-    renderCart();
+  }
+
+  function cartTotal() {
+    let total = 0;
+    cart.forEach(line => {
+      const product = findProduct(line.id);
+      if (!product || !isOnSale(product)) return;
+      const info = priceInfo(product);
+      total += info.current * line.qty;
+    });
+    return total;
+  }
+
+  function syncCartUi() {
+    const valid = cart.filter(line => {
+      const p = findProduct(line.id);
+      return p && isOnSale(p);
+    });
+    if (valid.length !== cart.length) { cart = valid; try { window.localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (_) { /* ignore */ } }
+    const count = cart.reduce((sum, line) => sum + line.qty, 0);
+    if (cartCountEl) cartCountEl.textContent = String(count);
+    if (cartBtn) cartBtn.setAttribute('aria-label', 'Open cart, ' + count + (count === 1 ? ' item' : ' items'));
+    sectionsEl.querySelectorAll('[data-add-cart]').forEach(btn => {
+      const id = btn.getAttribute('data-add-cart');
+      const product = findProduct(id);
+      if (!product || !isOnSale(product)) return;
+      const limit = product.allowMultiple ? Math.max(1, Math.min(10, Number(product.quantityLimit) || 10)) : 1;
+      const inCart = cartQty(id);
+      const full = inCart >= limit;
+      btn.disabled = full;
+      const label = btn.querySelector('[data-add-label]');
+      if (label) label.textContent = full ? 'In cart' : (inCart ? 'Add another' : 'Add to cart');
+    });
+  }
+
+  /* ---------- Cards ---------- */
+  function cardActions(product) {
+    const wrap = el('div', 'px-prod-actions');
+    const details = el('button', 'px-btn px-btn-ghost px-btn-sm', 'Details');
+    details.type = 'button';
+    details.addEventListener('click', () => openProduct(product.id));
+    if (isPending(product)) {
+      const pending = el('button', 'px-btn px-btn-ghost px-btn-sm', 'Price pending');
+      pending.type = 'button';
+      pending.disabled = true;
+      pending.title = 'This item is not on sale yet — its price has not been set.';
+      wrap.append(details, pending);
+    } else if (!isOnSale(product)) {
+      const off = el('button', 'px-btn px-btn-ghost px-btn-sm', 'Not on sale');
+      off.type = 'button';
+      off.disabled = true;
+      wrap.append(details, off);
+    } else {
+      const add = el('button', 'px-btn px-btn-crimson px-btn-sm');
+      add.type = 'button';
+      add.setAttribute('data-add-cart', product.id);
+      const span = el('span', '', cartQty(product.id) ? 'Add another' : 'Add to cart');
+      span.setAttribute('data-add-label', '');
+      add.append(span);
+      add.addEventListener('click', () => {
+        const ok = addToCart(product, 1);
+        if (ok) toast('Added to cart: ' + product.name + ' (saved in this browser)');
+      });
+      wrap.append(details, add);
+    }
+    return wrap;
+  }
+
+  function buildCard(product) {
+    const card = el('article', 'px-prod-card' + (isPending(product) ? ' is-pending' : ''));
+    card.setAttribute('data-product', product.id);
+
+    const art = el('div', 'px-prod-art');
+    art.append(artImg(product, product.name + ' artwork'));
+    const badges = el('div', 'px-prod-badges');
+    cardBadges(product).forEach(b => badges.append(el('span', 'px-badge ' + b.cls, b.text)));
+    art.append(badges);
+    card.append(art);
+
+    const body = el('div', 'px-prod-body');
+    body.append(el('span', 'px-prod-cat', categoryLabel(product.category)));
+    body.append(el('h3', 'px-prod-name', product.name));
+    body.append(el('p', 'px-prod-desc', product.description || ''));
+    body.append(priceNode(product));
+    if (isPending(product)) {
+      const note = el('p', 'px-prod-note', 'Shown for information only — this item cannot be purchased until its price is published.');
+      body.append(note);
+    }
+    body.append(cardActions(product));
+    card.append(body);
+    return card;
+  }
+
+  function categoryLabel(cat) {
+    const map = { Gold: 'Gold', Subscriptions: 'Subscriptions', Pets: 'Pets', Bundles: 'Bundles', 'Custom Tags': 'Custom Tags', 'Mystery Box': 'Mystery Boxes', 'Mystery Boxes': 'Mystery Boxes' };
+    return map[cat] || cat || 'Product';
+  }
+
+  /* ---------- Sections ---------- */
+  function productsFor(catDef) {
+    return PRODUCTS.filter(p => !isRetired(p) && catDef.cats.includes(p.category));
+  }
+
+  function emptyCategoryNode(catDef) {
+    const box = el('div', 'px-empty');
+    const icon = el('span', 'px-empty-icon', '∅');
+    icon.setAttribute('aria-hidden', 'true');
+    box.append(icon);
+    if (catDef.key === 'mystery-boxes') {
+      box.append(el('strong', '', 'Mystery Boxes are not on sale yet'));
+      box.append(el('p', '', 'A mystery box only goes on sale once its reward pool, published odds and server-side delivery are verified. Until then nothing is sold in this category — no boxes, no keys and no chances.'));
+    } else {
+      box.append(el('strong', '', 'Nothing in ' + catDef.label + ' right now'));
+      box.append(el('p', '', 'There are no active products in this category at the moment.'));
+    }
+    return box;
+  }
+
+  function buildSection(catDef) {
+    const items = productsFor(catDef);
+    const visible = items.filter(p => p.active !== false || catDef.key === 'mystery-boxes');
+    const section = el('section', 'px-store-section');
+    section.id = 'cat-' + catDef.key;
+    section.setAttribute('aria-label', catDef.heading);
+
+    const head = el('div', 'px-store-sec-head');
+    const left = el('div');
+    left.append(el('span', 'px-kicker', catDef.kicker));
+    const h2 = el('h2', '', catDef.heading);
+    left.append(h2);
+    left.append(el('p', '', catDef.blurb));
+    head.append(left);
+    const onSale = visible.filter(isOnSale).length;
+    const pending = visible.filter(isPending).length;
+    const count = el('span', 'px-store-count', visible.length ? (onSale + (pending ? ' + ' + pending + ' pending' : '') + (visible.length === 1 ? ' product' : ' products')) : 'No products');
+    head.append(count);
+    section.append(head);
+
+    if (!visible.length) {
+      section.append(emptyCategoryNode(catDef));
+    } else {
+      const grid = el('div', 'px-prod-grid');
+      visible.forEach(p => grid.append(buildCard(p)));
+      section.append(grid);
+      if (catDef.key === 'mystery-boxes' && visible.every(p => p.active === false)) {
+        const note = el('p', 'px-prod-note', 'The Mystery Box listed in the catalogue is switched off. It cannot be added to a cart or purchased.');
+        note.style.marginTop = '12px';
+        section.append(note);
+      }
+    }
+    return section;
+  }
+
+  function renderSections() {
+    sectionsEl.replaceChildren();
+    const defs = CAT === 'all' ? CATEGORIES : CATEGORIES.filter(c => c.key === CAT);
+    if (!defs.length) {
+      sectionsEl.append(emptyCategoryNode({ key: 'all', label: 'the store' }));
+      return;
+    }
+    defs.forEach(def => sectionsEl.append(buildSection(def)));
+    syncCartUi();
+  }
+
+  function syncCatbar() {
+    if (!catbarEl) return;
+    catbarEl.querySelectorAll('.px-catbar-link').forEach(link => {
+      const isCurrent = link.dataset.cat === CAT;
+      link.classList.toggle('is-current', isCurrent);
+      if (isCurrent) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    const current = CAT === 'all' ? null : CATEGORIES.find(c => c.key === CAT);
+    const nav = catbarEl;
+    const activeLink = nav && nav.querySelector('.px-catbar-link.is-current');
+    if (activeLink && activeLink.scrollIntoView && window.matchMedia('(max-width: 720px)').matches) {
+      try { activeLink.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (_) { /* ignore */ }
+    }
+    if (current) {
+      document.title = current.label + ' — Store — PEGASUSNETWORK | Minecraft PvP';
+    }
+  }
+
+  /* ---------- Detail dialog ---------- */
+  function dialogOpen(dlg) {
+    if (!dlg) return;
+    lastFocus = document.activeElement;
+    if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); }
+    else dlg.setAttribute('open', '');
+  }
+
+  function dialogClose(dlg) {
+    if (!dlg) return;
+    if (typeof dlg.close === 'function') { if (dlg.open) dlg.close(); }
+    else dlg.removeAttribute('open');
+  }
+
+  function fact(label, value) {
+    const li = el('li');
+    li.append(el('span', '', label), el('strong', '', value));
+    return li;
+  }
+
+  function tagBuilder(product) {
+    const wrap = el('div', 'px-tag-builder');
+    wrap.append(el('span', 'px-prod-cat', 'Live tag preview'));
+    const row = el('div', 'px-tag-builder-row');
+    const textInput = document.createElement('input');
+    textInput.className = 'px-input';
+    textInput.type = 'text';
+    textInput.maxLength = 16;
+    textInput.placeholder = 'Tag text (e.g. Ember)';
+    textInput.setAttribute('aria-label', 'Tag text');
+    textInput.autocomplete = 'off';
+    textInput.spellcheck = false;
+    const colorSel = document.createElement('select');
+    colorSel.className = 'px-select';
+    colorSel.setAttribute('aria-label', 'Tag colour');
+    const COLORS = [['#F5D77B', 'Gold'], ['#E45C65', 'Crimson'], ['#9FD6FF', 'Ice'], ['#7BE0A8', 'Emerald'], ['#C9A7FF', 'Violet'], ['#FFFFFF', 'White']];
+    COLORS.forEach(([hex, label]) => {
+      const opt = document.createElement('option');
+      opt.value = hex;
+      opt.textContent = label;
+      colorSel.append(opt);
+    });
+    row.append(textInput, colorSel);
+    wrap.append(row);
+
+    const preview = el('div', 'px-tag-preview');
+    const line = el('div', 'px-tag-preview-line');
+    const raw = el('p', 'px-tag-preview-raw');
+    preview.append(line, raw);
+    wrap.append(preview);
+    wrap.append(el('p', 'px-tag-help', 'Preview only: this shows how your tag is planned to look in chat. The final in-game format is applied by the server-side tag integration after purchase.'));
+
+    function paint() {
+      const clean = textInput.value.replace(/[^A-Za-z0-9_\- ]/g, '').slice(0, 16);
+      if (textInput.value !== clean) textInput.value = clean;
+      const tag = clean.trim() || 'YourTag';
+      line.replaceChildren();
+      const tagSpan = el('span', '', '[' + tag + ']');
+      tagSpan.style.color = colorSel.value;
+      tagSpan.style.fontWeight = '800';
+      line.append(tagSpan, document.createTextNode(' Player123'));
+      raw.textContent = '[' + tag + '] Player123';
+    }
+    textInput.addEventListener('input', paint);
+    colorSel.addEventListener('change', paint);
+    paint();
+    return wrap;
+  }
+
+  function detailPriceLine(product) {
+    const row = el('div', 'px-prod-buyrow');
+    row.append(priceNode(product));
+    if (isOnSale(product)) {
+      const add = el('button', 'px-btn px-btn-crimson', 'Add to cart');
+      add.type = 'button';
+      add.id = 'storeDetailAdd';
+      add.addEventListener('click', () => {
+        if (addToCart(product, 1)) toast('Added to cart: ' + product.name + ' (saved in this browser)');
+      });
+      row.append(add);
+    } else if (isPending(product)) {
+      const pending = el('button', 'px-btn px-btn-ghost', 'Price pending — not on sale yet');
+      pending.type = 'button';
+      pending.disabled = true;
+      row.append(pending);
+    } else {
+      const off = el('button', 'px-btn px-btn-ghost', 'Not on sale');
+      off.type = 'button';
+      off.disabled = true;
+      row.append(off);
+    }
+    return row;
+  }
+
+  function renderProduct(product) {
+    prodKicker.textContent = categoryLabel(product.category);
+    prodTitle.textContent = product.name;
+    prodBody.replaceChildren();
+
+    const grid = el('div', 'px-prod-detail');
+    const art = el('div', 'px-prod-detail-art');
+    art.append(artImg(product, product.name + ' artwork'));
+    grid.append(art);
+
+    const right = el('div', 'px-prod-detail-main');
+    right.style.display = 'grid';
+    right.style.gap = '12px';
+
+    const badgeRow = el('div');
+    badgeRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px';
+    cardBadges(product).forEach(b => badgeRow.append(el('span', 'px-badge ' + b.cls, b.text)));
+    if (badgeRow.childNodes.length) right.append(badgeRow);
+
+    const desc = el('p', '', product.description || '');
+    desc.style.cssText = 'margin:0;color:#c4cddb;font-size:14px;line-height:1.75';
+    right.append(desc);
+
+    if (product.category === 'Custom Tags') right.append(tagBuilder(product));
+
+    const info = priceInfo(product);
+    if (isPending(product)) {
+      const note = el('div', 'px-checkout-box');
+      note.append(el('strong', '', 'Price pending'));
+      note.append(el('p', '', 'This item is shown for information only. Its price has not been published yet, so it cannot be added to a cart or purchased.'));
+      right.append(note);
+    }
+    if (product.active === false) {
+      const note = el('div', 'px-checkout-box');
+      note.append(el('strong', '', 'Not on sale'));
+      note.append(el('p', '', 'This product is switched off in the catalogue. It cannot be added to a cart or purchased until its reward rules, odds and delivery are verified.'));
+      right.append(note);
+    }
+    if (info.discounted) {
+      const note = el('div', 'px-checkout-box');
+      note.append(el('strong', '', (info.promo.badge || 'Offer') + ' — ' + info.promo.title));
+      note.append(el('p', '', 'Save ' + info.promo.discountPercent + '% during this promotion. The reduced price is applied automatically in the cart while the promotion is active.'));
+      right.append(note);
+    }
+
+    const facts = el('ul', 'px-prod-facts');
+    facts.append(fact('Product ID', product.id));
+    facts.append(fact('Category', categoryLabel(product.category)));
+    facts.append(fact('Price', isPending(product) || !Number.isFinite(Number(product.priceMinor)) ? 'Pending — not on sale' : money(info.current, product.currencyCode) + (product.category === 'Subscriptions' ? ' per month' : ' one-time')));
+    facts.append(fact('Availability', availabilityLabel(product)));
+    facts.append(fact('Delivery', 'In-game for your Minecraft Java account, once checkout and server delivery are connected.'));
+    right.append(facts);
+
+    if (Array.isArray(product.features) && product.features.length) {
+      const h = el('h3', '', 'What is included');
+      h.style.cssText = 'margin:4px 0 0;color:var(--px-ink);font:700 16px/1.3 var(--px-font-display)';
+      const list = el('ul', 'px-prod-list');
+      product.features.forEach(f => {
+        if (f === 'Most Popular' || f === 'Best Value') return;
+        list.append(el('li', '', String(f)));
+      });
+      right.append(h, list);
+    }
+
+    right.append(detailPriceLine(product));
+
+    const checkoutNote = el('div', 'px-checkout-box');
+    checkoutNote.append(el('strong', '', 'Checkout not configured'));
+    checkoutNote.append(el('p', '', 'Online checkout is not connected yet, so no payment can be taken on this website. Adding to the cart only saves the item in this browser. Questions? Contact the team on Discord.'));
+    right.append(checkoutNote);
+
+    if (product.terms) right.append(el('p', 'px-prod-terms', String(product.terms)));
+
+    grid.append(right);
+    prodBody.append(grid);
+  }
+
+  function openProduct(id) {
+    const product = findProduct(id);
+    if (!product) return;
+    renderProduct(product);
+    dialogOpen(prodDialog);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('product', product.id);
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (_) { /* ignore */ }
+  }
+
+  /* ---------- Cart dialog ---------- */
+  function checkoutConfigured() {
+    return !!(CONFIG.checkoutUrl && Array.isArray(CONFIG.paymentHosts) && CONFIG.paymentHosts.length);
   }
 
   function renderCart() {
-    const items = el('storeCartItems');
-    const empty = el('storeCartEmpty');
-    const subtotal = el('storeCartSubtotal');
-    const total = el('storeCartTotal');
-    const count = el('storeCartCount');
-    const checkout = el('storeCheckoutOpen');
-    if (!items || !empty || !subtotal || !total || !count || !checkout) return;
-    const lines = cartProducts();
-    const quantity = lines.reduce((sum, line) => sum + line.quantity, 0);
-    const amount = lines.reduce((sum, line) => sum + line.product.priceMinor * line.quantity, 0);
-    items.replaceChildren();
-    lines.forEach(({ product, quantity: qty }) => {
-      const row = make('article', 'store-cart-line');
-      const copy = make('div', 'store-cart-line-copy');
-      copy.append(make('strong', '', product.name), make('span', '', `${money(product.priceMinor, product.currency)} each`));
-      const controls = make('div', 'store-quantity-controls');
-      if (product.quantityLimit > 1) {
-        const minus = make('button', 'store-quantity-button', '−');
-        minus.type = 'button';
-        minus.setAttribute('aria-label', `Decrease ${product.name} quantity`);
-        minus.disabled = qty <= 1;
-        minus.addEventListener('click', () => changeQuantity(product.id, -1));
-        const qtyLabel = make('span', 'store-quantity-value', String(qty));
-        const plus = make('button', 'store-quantity-button', '+');
-        plus.type = 'button';
-        plus.setAttribute('aria-label', `Increase ${product.name} quantity`);
-        plus.disabled = qty >= product.quantityLimit;
-        plus.addEventListener('click', () => changeQuantity(product.id, 1));
-        controls.append(minus, qtyLabel, plus);
-      } else {
-        controls.append(make('span', 'store-quantity-value', `× ${qty}`));
-      }
-      const remove = make('button', 'store-remove-button', 'REMOVE');
+    cartBody.replaceChildren();
+    if (!cart.length) {
+      const box = el('div', 'px-empty');
+      const icon = el('span', 'px-empty-icon', '🛒');
+      icon.setAttribute('aria-hidden', 'true');
+      box.append(icon);
+      box.append(el('strong', '', 'Your cart is empty'));
+      box.append(el('p', '', 'Browse the store and add a product to see it here. The cart is saved in this browser only.'));
+      const actions = el('div', 'px-dialog-actions');
+      actions.style.marginTop = '6px';
+      const browse = el('a', 'px-btn px-btn-gold px-btn-sm', 'Browse Gold');
+      browse.href = '/store/gold';
+      const all = el('a', 'px-btn px-btn-ghost px-btn-sm', 'All products');
+      all.href = '/store';
+      actions.append(browse, all);
+      box.append(actions);
+      cartBody.append(box);
+      return;
+    }
+
+    const list = el('div', 'px-cart-list');
+    cart.forEach(line => {
+      const product = findProduct(line.id);
+      if (!product) return;
+      const info = priceInfo(product);
+      const row = el('div', 'px-cart-row');
+      const thumb = el('div', 'px-cart-thumb');
+      thumb.append(artImg(product, ''));
+      const mid = el('div');
+      mid.style.minWidth = '0';
+      mid.append(el('div', 'px-cart-name', product.name));
+      mid.append(el('div', 'px-cart-meta', 'Quantity ' + line.qty + ' · ' + categoryLabel(product.category)));
+      const price = el('div', 'px-cart-price', money(info.current * line.qty, product.currencyCode));
+      const remove = el('button', 'px-mini-btn', 'Remove');
       remove.type = 'button';
-      remove.addEventListener('click', () => removeFromCart(product.id));
-      controls.append(remove);
-      row.append(copy, controls);
-      items.append(row);
+      remove.setAttribute('aria-label', 'Remove ' + product.name + ' from cart');
+      remove.addEventListener('click', () => { removeFromCart(product.id); renderCart(); toast('Removed from cart: ' + product.name); });
+      row.append(thumb, mid, price, remove);
+      list.append(row);
     });
-    empty.hidden = lines.length > 0;
-    items.hidden = lines.length === 0;
-    const currency = state.currency || (lines[0] && lines[0].product.currency) || '';
-    subtotal.textContent = currency ? money(amount, currency) : '—';
-    total.textContent = currency ? money(amount, currency) : '—';
-    count.textContent = String(quantity);
-    checkout.disabled = lines.length === 0 || !checkoutReady() || state.checkoutBusy;
-    const checkoutSummary = el('storeCheckoutSummary');
-    if (checkoutSummary) {
-      checkoutSummary.replaceChildren();
-      checkoutSummary.append(make('strong', 'store-checkout-summary-title', 'Order summary'));
-      if (lines.length) {
-        const summaryList = make('div', 'store-checkout-summary-list');
-        lines.forEach(({ product, quantity: qty }) => {
-          summaryList.append(make('div', 'store-checkout-summary-line', `${product.name} × ${qty} — ${money(product.priceMinor * qty, product.currency)}`));
-        });
-        checkoutSummary.append(summaryList);
-      }
-      checkoutSummary.append(make('span', 'store-checkout-summary-total', currency ? `Subtotal: ${money(amount, currency)} (before provider fees or taxes).` : 'Your order summary will appear here.'));
+    cartBody.append(list);
+
+    const total = el('div', 'px-cart-total');
+    total.append(el('span', '', 'Estimated total'), el('strong', '', money(cartTotal(), 'USD')));
+    cartBody.append(total);
+
+    const box = el('div', 'px-checkout-box');
+    box.append(el('strong', '', 'CHECKOUT NOT CONFIGURED'));
+    if (checkoutConfigured()) {
+      box.append(el('p', '', 'A checkout endpoint is configured, but cart checkout is not enabled on this website yet. No payment has been taken.'));
+    } else {
+      box.append(el('p', '', 'Online checkout is not connected yet, so no payment can be taken on this website and nothing has been charged. Your cart is only saved in this browser. When checkout is ready it will be announced on Discord.'));
     }
-    const feeNote = el('storeCartFeeNote');
-    if (feeNote) feeNote.textContent = checkoutReady()
-      ? 'Taxes, payment fees, and final charges are confirmed by the payment provider.'
-      : 'Checkout is not configured. No payment will be collected on this website.';
+    const actions = el('div', 'px-dialog-actions');
+    actions.style.justifyContent = 'flex-start';
+    const pay = el('button', 'px-btn px-btn-gold px-btn-sm', 'Checkout unavailable');
+    pay.type = 'button';
+    pay.disabled = true;
+    const support = el('a', 'px-btn px-btn-ghost px-btn-sm', 'Open Support Center');
+    support.href = '/support';
+    const clear = el('button', 'px-btn px-btn-ghost px-btn-sm', 'Clear cart');
+    clear.type = 'button';
+    clear.addEventListener('click', () => { cart = []; saveCart(); renderCart(); toast('Cart cleared'); });
+    actions.append(pay, support, clear);
+    box.append(actions);
+    cartBody.append(box);
   }
 
-  function openDialog(dialog) {
-    if (!dialog) return;
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-    else dialog.setAttribute('open', '');
-  }
-
-  function closeDialog(dialog) {
-    if (!dialog) return;
-    if (typeof dialog.close === 'function') dialog.close();
-    else dialog.removeAttribute('open');
-  }
-
-  function validatePaymentRedirect(value) {
-    try {
-      const url = new URL(value);
-      const allowedHosts = Array.isArray(CONFIG.paymentHosts)
-        ? CONFIG.paymentHosts.map((host) => String(host).trim().toLowerCase()).filter(Boolean)
-        : [];
-      if (url.protocol !== 'https:' || url.username || url.password) return '';
-      if (!allowedHosts.includes(url.hostname.toLowerCase())) return '';
-      return url.href;
-    } catch (_) {
-      return '';
-    }
-  }
-
-  async function startCheckout(event) {
-    event.preventDefault();
-    if (state.checkoutBusy) return;
-    const endpoint = checkoutReady() ? safeEndpoint(CONFIG.checkoutUrl) : '';
-    const lines = cartProducts();
-    if (!endpoint || !lines.length) {
-      showToast('The official checkout service is not available.');
+  /* ---------- Balance ---------- */
+  function renderBalance() {
+    if (!balanceEl) return;
+    balanceEl.replaceChildren();
+    if (isAuthenticated()) {
+      balanceEl.textContent = 'Balance service unavailable — we could not load your Gold balance right now.';
       return;
     }
-    const form = el('storeCheckoutForm');
-    const username = cleanText(el('storeMinecraftUsername') && el('storeMinecraftUsername').value, 16);
-    const email = cleanText(el('storeEmail') && el('storeEmail').value, 254);
-    if (!/^[A-Za-z0-9_]{3,16}$/.test(username)) {
-      el('storeMinecraftUsername').setCustomValidity('Enter a valid Minecraft Java username (3–16 letters, numbers, or underscores).');
-      el('storeMinecraftUsername').reportValidity();
-      return;
-    }
-    el('storeMinecraftUsername').setCustomValidity('');
-    if (!form.reportValidity()) return;
+    balanceEl.append(document.createTextNode('Log in to view your balance and purchase. '));
+    const link = el('a', '', 'Log in');
+    link.href = '/login?redirect=/store';
+    balanceEl.append(link);
+  }
 
-    state.checkoutBusy = true;
-    const submit = el('storeCheckoutSubmit');
-    submit.disabled = true;
-    submit.textContent = 'CONNECTING TO SECURE CHECKOUT…';
-    const payload = {
-      player: { minecraftUsername: username },
-      items: lines.map(({ product, quantity }) => ({ productId: product.id, quantity })),
-      acceptedTerms: true
-    };
-    if (email) payload.player.email = email;
-
+  /* ---------- Wiring ---------- */
+  cartBtn?.addEventListener('click', () => { renderCart(); dialogOpen(cartDialog); });
+  $('storeCartClose')?.addEventListener('click', () => dialogClose(cartDialog));
+  cartDialog?.addEventListener('click', event => { if (event.target === cartDialog) dialogClose(cartDialog); });
+  $('storeProductClose')?.addEventListener('click', () => dialogClose(prodDialog));
+  prodDialog?.addEventListener('click', event => { if (event.target === prodDialog) dialogClose(prodDialog); });
+  prodDialog?.addEventListener('close', () => {
     try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        mode: 'cors',
-        credentials: 'omit',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload),
-        cache: 'no-store',
-        redirect: 'error'
-      });
-      if (!response.ok) throw new Error(`Checkout service returned HTTP ${response.status}.`);
-      const result = await response.json();
-      const redirectUrl = validatePaymentRedirect(result && result.redirectUrl);
-      const orderId = cleanText(result && result.orderId, 100);
-      if (!redirectUrl || !orderId) throw new Error('The checkout response was incomplete or used an unapproved payment domain.');
-      showToast(`Order ${orderId} created. Redirecting to secure payment…`);
-      window.location.assign(redirectUrl);
-    } catch (error) {
-      const message = cleanText(error && error.message, 180) || 'Please try again later.';
-      const errorBox = el('storeCheckoutError');
-      errorBox.textContent = `Checkout could not be started: ${message}`;
-      errorBox.hidden = false;
-      submit.disabled = false;
-      submit.textContent = 'CONTINUE TO SECURE PAYMENT';
-      state.checkoutBusy = false;
-      renderCart();
-    }
-  }
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('product')) {
+        url.searchParams.delete('product');
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+    } catch (_) { /* ignore */ }
+    if (lastFocus && typeof lastFocus.focus === 'function') { try { lastFocus.focus({ preventScroll: true }); } catch (_) { /* ignore */ } }
+  });
+  window.addEventListener('pegasus:auth-changed', renderBalance);
+  window.addEventListener('storage', event => {
+    if (event.key === CART_KEY) { cart = loadCart(); syncCartUi(); if (cartDialog && cartDialog.open) renderCart(); }
+  });
+  window.addEventListener('pegasus:promotions-changed', () => { loadPromotions(); renderSections(); });
 
-  async function loadCatalogue() {
-    const endpoint = safeEndpoint(CONFIG.catalogueUrl);
-    let raw = Array.isArray(CONFIG.products) ? CONFIG.products : [];
-    if (endpoint) {
-      const response = await fetch(endpoint, {
-        method: 'GET',
-        mode: 'cors',
-        credentials: 'omit',
-        headers: { 'Accept': 'application/json' },
-        cache: 'no-store',
-        redirect: 'error'
-      });
-      if (!response.ok) throw new Error(`Catalogue service returned HTTP ${response.status}.`);
-      raw = await response.json();
-    }
-    state.products = parseProducts(raw);
-    state.currency = state.products.length ? state.products[0].currency : '';
-    const knownIds = new Set(state.products.map((product) => product.id));
-    state.cart = state.cart.filter((line) => knownIds.has(line.id) && state.products.some((product) => product.id === line.id && product.active));
-    state.cart = state.cart.map((line) => {
-      const product = state.products.find((item) => item.id === line.id);
-      return { id: line.id, quantity: Math.min(line.quantity, product.quantityLimit) };
-    });
-    saveCart();
-    state.catalogueReady = true;
-    renderCategories();
-    renderFeatured();
-    renderProducts();
-    renderCart();
-    const notice = el('storeCatalogueNotice');
-    if (notice) {
-      notice.hidden = state.products.length > 0;
-      if (!state.products.length && endpoint) {
-        el('storeCatalogueTitle').textContent = 'No products are currently listed';
-        el('storeCatalogueMessage').textContent = 'The official catalogue connected successfully, but it currently contains no active product listings.';
+  loadPromotions();
+  cart = loadCart();
+  syncCatbar();
+  renderSections();
+  renderBalance();
+
+  const deepId = new URLSearchParams(window.location.search).get('product');
+  if (deepId) {
+    const product = findProduct(deepId);
+    if (product) {
+      if (CAT !== 'all' && !CATEGORIES.find(c => c.key === CAT && c.cats.includes(product.category))) {
+        prodKicker.textContent = categoryLabel(product.category);
+        prodTitle.textContent = product.name;
+        prodBody.replaceChildren();
+        const box = el('div', 'px-empty');
+        box.append(el('strong', '', product.name + ' is not listed on this category page'));
+        const p = el('p');
+        const link = el('a', '', 'Open it in the full store');
+        link.href = '/store?product=' + encodeURIComponent(product.id);
+        p.append(link);
+        box.append(p);
+        prodBody.append(box);
+        dialogOpen(prodDialog);
+      } else {
+        openProduct(product.id);
       }
     }
-    el('storeProductToolbar').hidden = state.products.length === 0;
-    el('storeAllProductsHeading').hidden = state.products.length === 0;
-    el('storeEmptyCatalogue').hidden = state.products.length !== 0;
-    const productCount = el('storeHeroProductCount');
-    if (productCount) productCount.textContent = String(state.products.filter((product) => product.active).length);
-    const availability = el('storeCheckoutAvailability');
-    if (availability) {
-      availability.textContent = checkoutReady() ? 'SECURE CHECKOUT CONFIGURED' : 'CHECKOUT NOT CONFIGURED';
-      availability.dataset.ready = checkoutReady() ? 'true' : 'false';
-    }
   }
-
-  function bindEvents() {
-    const search = el('storeSearch');
-    if (search) search.addEventListener('input', () => {
-      state.search = cleanText(search.value, 100);
-      renderProducts();
-    });
-    el('storeCartOpen').addEventListener('click', () => openDialog(el('storeCartDialog')));
-    el('storeCartClose').addEventListener('click', () => closeDialog(el('storeCartDialog')));
-    el('storeContinueShopping').addEventListener('click', () => closeDialog(el('storeCartDialog')));
-    el('storeCheckoutOpen').addEventListener('click', () => {
-      if (!checkoutReady()) {
-        showToast('Secure checkout has not been connected yet.');
-        return;
-      }
-      el('storeCheckoutError').hidden = true;
-      closeDialog(el('storeCartDialog'));
-      openDialog(el('storeCheckoutDialog'));
-    });
-    el('storeCheckoutClose').addEventListener('click', () => closeDialog(el('storeCheckoutDialog')));
-    el('storeCheckoutCancel').addEventListener('click', () => {
-      closeDialog(el('storeCheckoutDialog'));
-      openDialog(el('storeCartDialog'));
-    });
-    el('storeCheckoutForm').addEventListener('submit', startCheckout);
-    el('storeClearCart').addEventListener('click', () => {
-      state.cart = [];
-      saveCart();
-      renderCart();
-      showToast('Your cart has been cleared.');
-    });
-    [el('storeCartDialog'), el('storeCheckoutDialog')].forEach((dialog) => {
-      dialog.addEventListener('click', (event) => {
-        if (event.target === dialog) closeDialog(dialog);
-      });
-    });
-  }
-
-  function init() {
-    bindEvents();
-    renderCart();
-    const hasProducts = Array.isArray(CONFIG.products) && CONFIG.products.length > 0;
-    const hasEndpoint = !!safeEndpoint(CONFIG.catalogueUrl);
-    if (!hasProducts && !hasEndpoint) {
-      setCatalogueState('setup', 'The page is ready for official product listings, but no verified products or catalogue URL are configured. The cart and checkout stay disabled until real product and payment services are connected.');
-    }
-    if (hasEndpoint) {
-      setCatalogueState('loading', 'Connecting to the official PegasusPvP catalogue…');
-    }
-    loadCatalogue().catch((error) => {
-      setCatalogueState('error', cleanText(error && error.message, 220) || 'Please try again later.');
-      el('storeProductToolbar').hidden = true;
-      el('storeAllProductsHeading').hidden = true;
-      el('storeEmptyCatalogue').hidden = false;
-      el('storeEmptyCatalogue').querySelector('h2').textContent = 'We could not load the official catalogue';
-      el('storeEmptyCatalogue').querySelector('p').textContent = 'No products are displayed until the catalogue can be verified. Please try again later or contact support.';
-    });
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
-  else init();
 })();

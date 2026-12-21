@@ -51,7 +51,7 @@
         const status = document.getElementById('pageSearchStatus');
         if (status) status.textContent = `${matches} matching section${matches === 1 ? '' : 's'}.`;
       } else {
-        const target = new URL('index.html', location.href); target.searchParams.set('q', query); target.hash = 'news'; location.href = target.toString();
+        const target = new URL('/home', location.href); target.searchParams.set('q', query); target.hash = 'news'; location.href = target.toString();
       }
     });
   }

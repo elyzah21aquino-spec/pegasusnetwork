@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /ticket
+Disallow: /login
+
+Sitemap: https://pegasusnetwork.net/sitemap.xml

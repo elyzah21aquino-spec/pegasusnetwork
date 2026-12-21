@@ -301,6 +301,13 @@
       side.append(exp);
     }
 
+    const rawStatus = String(r.status || '').toLowerCase();
+    if ((r.type === 'bans' || r.type === 'mutes') && (rawStatus === 'active' || rawStatus === 'permanent') && NAME_RE.test(rawName)) {
+      const appeal = el('a', 'px-pun-appeal', 'Appeal this ' + (r.type === 'bans' ? 'ban' : 'mute') + ' →');
+      appeal.href = '/support/appeal?player=' + encodeURIComponent(rawName) + '&type=' + (r.type === 'bans' ? 'ban' : 'mute');
+      side.append(appeal);
+    }
+
     card.append(badge, main, side);
     return card;
   }
@@ -487,6 +494,10 @@
   });
 
   loadStats();
+  try {
+    const prefill = new URLSearchParams(location.search).get('player');
+    if (prefill && NAME_RE.test(prefill.trim())) input.value = prefill.trim();
+  } catch (_) { /* ignore malformed query strings */ }
   runSearch(false);
   window.setInterval(() => {
     if (document.hidden) return;

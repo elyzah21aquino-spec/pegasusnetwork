@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Pet egg artwork"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".28" stop-color="#F5D77B"/><stop offset=".62" stop-color="#D6AA4B"/><stop offset="1" stop-color="#8A5A12"/></linearGradient>
+<linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".5" stop-color="#D6AA4B"/><stop offset="1" stop-color="#7a4e0f"/></linearGradient>
+<linearGradient id="gdark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98a34"/><stop offset="1" stop-color="#5c3c0c"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a2e"/><stop offset=".5" stop-color="#6a411e"/><stop offset="1" stop-color="#3e2410"/></linearGradient>
+<linearGradient id="woodTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a87442"/><stop offset="1" stop-color="#6d4420"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f3fb"/><stop offset=".35" stop-color="#b9bfd6"/><stop offset=".7" stop-color="#7e86a6"/><stop offset="1" stop-color="#4d5470"/></linearGradient>
+<linearGradient id="lav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d6f0"/><stop offset=".45" stop-color="#9d9ac4"/><stop offset="1" stop-color="#5d5a86"/></linearGradient>
+<linearGradient id="crim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c22a3a"/><stop offset=".5" stop-color="#8f1b29"/><stop offset="1" stop-color="#4c0e16"/></linearGradient>
+<linearGradient id="crimV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e04a58"/><stop offset=".5" stop-color="#B62432"/><stop offset="1" stop-color="#5e121c"/></linearGradient>
+<linearGradient id="purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a678ea"/><stop offset=".55" stop-color="#5b36a8"/><stop offset="1" stop-color="#2b1858"/></linearGradient>
+<linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f8ff"/><stop offset=".4" stop-color="#c3cade"/><stop offset=".75" stop-color="#8a93b0"/><stop offset="1" stop-color="#555d7c"/></linearGradient>
+<radialGradient id="glowG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".85"/><stop offset=".45" stop-color="#D6AA4B" stop-opacity=".35"/><stop offset="1" stop-color="#D6AA4B" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowC" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff6b7a" stop-opacity=".55"/><stop offset="1" stop-color="#B62432" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9fe6ff" stop-opacity=".8"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+<radialGradient id="pearl" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fffdf3"/><stop offset=".45" stop-color="#f3e6c8"/><stop offset="1" stop-color="#b99f7a"/></radialGradient>
+<radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".7" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="vaultIn" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#ffe08a"/><stop offset=".35" stop-color="#b87a1e"/><stop offset=".75" stop-color="#3a2608"/><stop offset="1" stop-color="#120b04"/></radialGradient>
+<linearGradient id="gHyper" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#e6fbff"/><stop offset=".3" stop-color="#6fdcff"/><stop offset=".65" stop-color="#2a8fe0"/><stop offset="1" stop-color="#123f8f"/></linearGradient>
+<radialGradient id="eggShine" cx=".34" cy=".26" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="256" cy="260" rx="230" ry="220" fill="url(#glowB)" opacity=".8"/>
+<g opacity=".9"><path d="M26 236 H112 M12 276 H88 M34 316 H120 M400 228 H494 M420 268 H506 M404 308 H478" stroke="#9fe6ff" stroke-width="9" stroke-linecap="round"/></g>
+<ellipse cx="256" cy="474" rx="160" ry="22" fill="url(#shadow)"/>
+<ellipse cx="256" cy="440" rx="128" ry="30" fill="url(#crim)" stroke="url(#gv)" stroke-width="5"/>
+<path d="M128 440 V450 A128 30 0 0 0 384 450 V440Z" fill="#4c0e16" stroke="url(#gv)" stroke-width="4"/>
+<ellipse cx="256" cy="436" rx="86" ry="18" fill="#1a0d14" opacity=".55"/>
+<path d="M256 92 C373.8 92 380 234.2 380 268.96 C380 363.76 324.2 408 256 408 C187.8 408 132 363.76 132 268.96 C132 234.2 138.2 92 256 92Z" fill="url(#gHyper)" stroke="#0b4a6e" stroke-width="7"/>
+<path d="M256 92 C373.8 92 380 234.2 380 268.96 C380 363.76 324.2 408 256 408 C187.8 408 132 363.76 132 268.96 C132 234.2 138.2 92 256 92Z" fill="url(#eggShine)"/>
+<g fill="none" stroke="#fff7c9" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+<path d="M214 168 276 242 218 250 290 330"/>
+<path d="M322 150 292 204 336 212 300 276"/>
+</g>
+<g fill="#fff7c9" opacity=".95"><circle cx="176" cy="222" r="6"/><circle cx="340" cy="196" r="5"/><circle cx="182" cy="316" r="5"/><circle cx="346" cy="342" r="6"/><circle cx="256" cy="132" r="4"/><circle cx="156" cy="272" r="4"/></g>
+<g fill="#d6f6ff" opacity=".85"><path d="M126 196 l14 8 -12 10Z"/><path d="M370 300 l-14 8 12 10Z"/><path d="M226 356 l14 6 -10 12Z"/></g>
+<path d="M168 196 Q150 290 204 356" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="12" stroke-linecap="round"/>
+<path d="M102 104 Q104.56 117.44 118 120 Q104.56 122.56 102 136 Q99.44 122.56 86 120 Q99.44 117.44 102 104Z" fill="#FFF6D6" opacity="0.95"/><path d="M416 120 Q418.88 135.12 434 138 Q418.88 140.88 416 156 Q413.12 140.88 398 138 Q413.12 135.12 416 120Z" fill="#FFF6D6" opacity="1"/><path d="M426 360 Q427.92 370.08 438 372 Q427.92 373.92 426 384 Q424.08 373.92 414 372 Q424.08 370.08 426 360Z" fill="#FFF6D6" opacity="0.8"/><path d="M86 336 Q87.92 346.08 98 348 Q87.92 349.92 86 360 Q84.08 349.92 74 348 Q84.08 346.08 86 336Z" fill="#FFF6D6" opacity="0.8"/></svg>

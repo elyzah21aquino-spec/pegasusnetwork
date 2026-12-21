@@ -23,8 +23,13 @@
   const noteEl = $('lbNote');
   if (!tabsEl || !podiumEl || !tableEl) return;
 
+  const TITLES = {
+    punished: 'Most Punished Players — Hall of Fame — PEGASUSNETWORK | Minecraft PvP',
+    staff: 'Most Active Staff — Hall of Fame — PEGASUSNETWORK | Minecraft PvP'
+  };
+  const initialBoard = document.body.dataset.board;
   const state = {
-    board: 'punished',
+    board: (initialBoard && BOARDS[initialBoard]) ? initialBoard : 'punished',
     search: '',
     page: 1,
     loading: true,
@@ -87,7 +92,7 @@
     render();
     let data;
     try {
-      const res = await fetch('data/punishments.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+      const res = await fetch('/data/punishments.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
       if (!res.ok) throw new Error('Leaderboard data has not been published yet.');
       data = await res.json();
       if (!data || typeof data !== 'object' || !data.records) throw new Error('The published data file is invalid.');
@@ -312,6 +317,8 @@
     if (!tab || !tab.dataset.board || !BOARDS[tab.dataset.board] || tab.dataset.board === state.board) return;
     state.board = tab.dataset.board;
     state.page = 1;
+    if (TITLES[state.board]) document.title = TITLES[state.board];
+    try { history.replaceState(null, '', '/leaderboards/' + state.board); } catch (_) { /* keep current address */ }
     render();
   });
 

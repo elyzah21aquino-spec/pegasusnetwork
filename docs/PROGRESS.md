@@ -1,0 +1,56 @@
+# Progress — Work breakdown
+
+Status key: **DONE** = implemented and verified locally · **DONE (NOT TESTED)** = implemented but cannot be
+executed here · **PENDING** = not started / blocked on owner.
+
+| ID | Work item | Status | Evidence |
+| --- | --- | --- | --- |
+| PM-01 | Brief intake, constraints and assumption register | DONE | This docs set |
+| PM-02 | Existing-project inspection and file inventory | DONE | `AUDIT.md` |
+| AU-01 | Site structure, links and data-source audit | DONE | `AUDIT.md` |
+| AU-02 | Secret and trust-boundary audit | DONE | `SECURITY.md`, secret scan 0 findings |
+| DS-01 | Design tokens and theme layers (`theme.css`, `theme-extra.css`) | DONE | Probe: 60/60 route×viewport checks |
+| DS-02 | Season system (`activeSeason` christmas/none/auto, `?season=` preview, snow, lights, banner) | DONE | Probe `season` block |
+| DS-03 | Festive audio: WebAudio synth, muted by default, toggle + volume persisted | DONE | Probe `season` block; lazy module load verified |
+| DS-04 | Cookie consent gates optional storage | DONE | Probe: banner hidden for consented visitor; optional storage waits |
+| ART-01 | Branding artwork: emblem, wordmark, guard/client marks, favicon family, OG image | DONE | `ARTWORK.md` |
+| ART-02 | 18 hand-authored store product SVGs | DONE | `assets/store/` |
+| NAV-01 | Unified nav with dropdowns, mobile drawer, active states, Coming Soon tag | DONE | Probe matrix active-nav check (60 routes) |
+| HOME-01 | Homepage rewrite (hero, status card, modes, quick cards, steps, CTA) | DONE | Probe `home` block |
+| STORE-01 | Unified `/store` + 6 category routes | DONE | Probe matrix + `store` block |
+| STORE-02 | Catalogue rules: 3 pets only, 14 retired, no invented prices/discounts | DONE | `unit.js` (33 checks) |
+| STORE-03 | Cart, detail dialogs, deep links, tag builder, honest checkout state | DONE | Probe `store` block |
+| PET-01 | Pet copy/constants in store catalogue and FAQ | DONE | `unit.js` |
+| PET-02 | `minecraft/pegasus-pets` plugin source + unit test source | DONE (NOT TESTED) | Not compiled; `PLUGIN.md` |
+| GUARD-01 | Guard page: free MSI download, Free vs Premium ($150), honest dialog | DONE | Probe `guard-client`; MSI 200 OK, 83.2 MB |
+| CLIENT-01 | Pegasus Client coming-soon page (no download, no price) | DONE | Probe `guard-client` |
+| SRV-01 | Gamemodes / Rules / Staff / Staff Applications on clean URLs | DONE | Probe matrix |
+| LB-01 | Hall of Fame leaderboards + `/leaderboards/{punished,staff}` + tab switching | DONE | Probe `leaderboards` block |
+| PUN-01 | Punishment Center appeal links, `?player=` prefill, `/punishments/player/<name>` | DONE | Probe `punishments` block |
+| SUP-01 | Support hub, appeal/report pages, prefill, forum wording removed | DONE | Probe `support-forms` |
+| LEG-01 | Terms, Privacy, Refunds, Credits pages marked as drafts | DONE | Probe matrix; `COMPLIANCE.md` |
+| ERR-01 | Branded 404/500 + deep-link restoration (product, player, ticket) | DONE | Probe `errors` + redirects |
+| SEO-01 | Titles, descriptions, canonicals, OG, JSON-LD, sitemap, robots, manifest, clean URLs | DONE | `linkcheck.js`: 45 HTML, 28 sitemap URLs |
+| SEC-01 | Build-time script patches; secret scan | DONE | `scan.js`: 0 findings |
+| DB-01 | `005_store_delivery_pets.sql` + `_down.sql` (additive, RLS) | DONE (NOT TESTED) | Not applied to any database |
+| DB-02 | Supabase project configured for live site | PENDING | Owner must supply project URL + anon key and run migrations |
+| BR-01 | Website ↔ server delivery bridge (checkout → delivery_jobs → plugin) | PENDING | Not built; `BRIDGE.md` |
+| WF-01 | Workflow: exclude `docs` and `minecraft` from rsync | DONE | `.github/workflows/static.yml` |
+| DOC-01 | `docs/` set (22 files) + root `README.md` | DONE | This folder |
+| TST-01 | Unit, link check, secret scan, headless-Chrome probe | DONE | `TESTING.md` |
+| TST-02 | Lighthouse / axe automated audit | PENDING (NOT TESTED) | No local Chrome extension/Lighthouse accessible in harness |
+| DC-01 | Commit and push to `main` | PENDING | See `CHANGELOG.md` — recorded after push |
+| DC-02 | Live verification on pegasusnetwork.net | PENDING | Recorded after deployment |
+
+## Open owner decisions
+
+1. Final prices for **Hyper** and **Cage** pets (currently `pricePending: true`, no price shown).
+2. Whether the 5-minute pet cooldown is per player across all pets (implemented) or per pet.
+3. Cage trap behaviour details for the plugin: radius, cage block, whether protection plugins are in use.
+4. Whether old retired pet ownership should be honoured in the new plugin (currently: untouched, not handled).
+5. Mystery Boxes: drop the product or configure price + odds disclosure before enabling.
+6. Legal text placeholders in `[brackets]` on `/terms`, `/privacy`, `/refunds`; professional review.
+7. Supabase project URL + anon key for login/tickets/staff; running migrations 001–005.
+8. Payment provider for checkout (GCash manual approval, PayMongo, Stripe — none configured).
+9. "Plan" integration details (no access/documentation was provided).
+10. DNS/SSL for `pegasusnetwork.net` is managed by GitHub Pages — verify in GitHub settings, not here.

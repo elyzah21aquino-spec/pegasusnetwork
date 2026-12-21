@@ -38,8 +38,8 @@
     tell(message, '');
   }
   function safeReturnTarget() {
-    const target = new URLSearchParams(location.search).get('redirect') || 'index.html';
-    if (!/^(index(?:\.html)?|forums(?:\.html)?|community(?:\.html)?|staff(?:\.html)?|staff-applications(?:\.html)?|staff-apply(?:\.html)?|support(?:\.html)?|punishment(?:s)?(?:\.html)?|gamemodes?(?:\.html)?|rules(?:\.html)?|store(?:\.html)?|gold-store(?:\.html)?|subscriptions(?:\.html)?|pegasus-client(?:\.html)?|discord-rules(?:\.html)?|player-report(?:\.html)?|punishment-appeal(?:\.html)?|ticket(?:\.html)?|leaderboards(?:\.html)?|player(?:\.html)?|faq(?:\.html)?|admin(?:\.html)?)(\?[A-Za-z0-9_=&%-]*)?(#[A-Za-z0-9_-]+)?$/.test(target)) return 'index.html';
+    const target = new URLSearchParams(location.search).get('redirect') || '/home';
+    if (!/^\/(?:home|store(?:\/[a-z-]+)?|guard|client|server\/gamemodes|rules|staff|leaderboards(?:\/(?:punished|staff))?|punishments|punishments\/player\/[A-Za-z0-9_]{1,16}|support|support\/(?:appeal|report)|staff-applications|faq|player|login|ticket|discord-rules|terms|privacy|refunds|credits|admin)(?:\?[A-Za-z0-9_=&%.-]*)?(?:#[A-Za-z0-9_-]+)?$/.test(target)) return '/home';
     return target;
   }
   function publishUser(user) {
@@ -91,6 +91,7 @@
       } catch (_) { tell(appStatus, 'Application history is not available until the staff migration and account permissions are configured.'); }
     } else tell(appStatus, 'Application service is not connected.');
 
+    if (!forumList || !forumStatus) return;
     forumList.replaceChildren();
     const forumApi = window.PEGASUS_FORUM;
     if (forumApi?.listMyActivity) {

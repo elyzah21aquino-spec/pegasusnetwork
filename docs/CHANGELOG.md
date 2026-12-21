@@ -1,0 +1,90 @@
+# Changelog
+
+## 2026-12-21 — Christmas Edition redesign, Store overhaul, server integration groundwork
+
+### Added — site
+
+- **Design system & Christmas season**: dark navy / gold / crimson theme (`theme.css`, `theme-extra.css`);
+  configurable season (`js/site-config.js` → `activeSeason`: `christmas` | `none` | `auto`, date window
+  2026-12-01 → 2027-01-06); falling snow canvas, festive lights, optional seasonal banner, seasonal pill in
+  the nav; `?season=christmas|none` preview override.
+- **Festive audio** (`js/festive-audio.js`): Web Audio synthesised jingle bells, **muted by default**, toggle
+  + volume slider persisted as `pegasus.sound.v1` / `pegasus.sound.volume.v1`, module only loaded after the
+  visitor opts in.
+- **Cookie consent**: optional storage (snow/sound prefs) only written after "Accept"; rejecting keeps every
+  feature working. Choice stored as `pegasus.cookie-choice.v1`.
+- **New navigation**: Home, Store dropdown (6 categories + all products), Server dropdown (Gamemodes, Rules,
+  Staff, Leaderboards), Punishments, Support dropdown (Support Center, Appeal, Report, Staff Applications,
+  FAQ), Pegasus Guard, Pegasus Client (Coming Soon). Mobile drawer with grouped links. Forums removed from
+  every page, sitemap and footer.
+- **Homepage rewrite**: new hero, server IP pill with copy button, live status card, gamemodes, quick links,
+  "how to join" steps, closing CTA.
+- **Unified Store** at `/store` with category routes `/store/gold`, `/store/subscriptions`, `/store/pets`,
+  `/store/bundles`, `/store/tags`, `/store/mystery-boxes`; product cards, detail dialogs, cart drawer with
+  honest "Checkout not configured" state, product deep links (`?product=`), Custom Tag live builder.
+- **Store catalogue rules**: 7 Gold packs, 4 Bundles, 3 Subscriptions, Custom Tag $5, **Pets limited to
+  Hyper, Cage, Griffin** (14 old pets retired, data untouched); `pet-griffin` $15.00 active; Hyper and Cage
+  `pricePending: true` (no fabricated price); Mystery Boxes marked not on sale; no fake discounts or
+  strike-through prices; `promotions` ships empty.
+- **Pegasus Guard page** (`/guard`): free download of `PegasusGuard-1.0.0-Setup.msi`, Free vs Premium
+  ($150.00) comparison, honest "online checkout is not connected yet" dialog. Product id
+  `pegasus-client-premium` kept.
+- **Pegasus Client page** (`/client`): "Coming soon" — no download, no price.
+- **Server pages**: `/server/gamemodes`, `/rules`, `/staff`, `/staff-applications`.
+- **Hall of Fame**: `/leaderboards`, `/leaderboards/punished`, `/leaderboards/staff` (tab switching updates
+  URL + title via `replaceState`).
+- **Punishment Center**: stats cards, records from the LiteBans export, "Appeal" links for active/permanent
+  bans and mutes (`/support/appeal?player=…&type=ban|mute`), `?player=` prefill, deep-link restore
+  `/punishments/player/<name>`.
+- **Support**: `/support`, `/support/appeal`, `/support/report`, `/faq`; appeal prefill module; report and
+  login wording no longer mentions forums (form field `id`/`name` kept for compatibility).
+- **Legal pages**: `/terms`, `/privacy`, `/refunds`, `/credits` — Draft 1, visibly marked "Draft — requires
+  owner review", with `[bracket]` placeholders.
+- **Error pages**: branded `404.html` (restores `/punishments/player/<name>`, `/support/tickets/<id>`,
+  `/store/<category>/<product>` deep links) and `500.html`.
+- **Branding**: hand-authored SVG emblem, wordmark, Guard/Client marks, favicon SVG + PNG family (16/32/48,
+  apple-touch, 192/512, maskable), `site.webmanifest`, 1200×630 Open Graph image.
+- **Artwork**: 18 hand-authored SVG product illustrations in `assets/store/`.
+- **SEO**: unique titles and meta descriptions per page, canonicals, Open Graph/Twitter tags, JSON-LD
+  (`Organization`, `WebSite`, page-specific), `robots.txt` (disallows `/admin`, `/ticket`, `/login`),
+  `sitemap.xml` (28 indexable URLs), `noindex` on login/ticket/admin/error/stub pages.
+- **Clean URLs**: all `.html` links replaced with clean routes (`/store/gold`, `/support/appeal`, …);
+  12 static redirect stubs for old addresses; 404 handler for dynamic deep links.
+- **Docs**: 22 files in `docs/` (this changelog, audit, plan, design system, artwork, API, database,
+  migrations, bridge design, plugin, integration notes, security, compliance, testing, environment, ops,
+  redirects, owner guide, progress, credits) and a root `README.md`.
+- **Backend groundwork (not active)**:
+  - `supabase/005_store_delivery_pets.sql` — additive migration (tables for payment events, delivery jobs,
+    store promotions, pet ownership/cooldowns/activation log, mystery box inventory/openings, audit log,
+    site config; RLS enabled on every table; public read only for live promotions and public config flags).
+  - `supabase/005_store_delivery_pets_down.sql` — rollback for 005 only.
+  - `minecraft/pegasus-pets/` — Paper plugin source (PetType, PetRules, PetSettings, OwnershipStore,
+    CooldownStore, CageService, PetService, PetCommand, PegasusPetsPlugin, `config.yml`, `plugin.yml`,
+    JUnit `PetRulesTest`). **Source only — not compiled, not tested.**
+- **Workflow**: rsync now also excludes `docs` and `minecraft` from the deployed artifact. LiteBans export
+  step and its secrets are unchanged.
+
+### Changed
+
+- `js/store.js` replaced by the unified store implementation; old `store.html` content replaced by `/store`.
+- Legacy hero `<h2>` headings normalised so every page has exactly one `<h1>` (build step; CSS selector
+  mirroring added for `.pg-hero` / `.pg-heading`).
+- `js/account.js` return-target whitelist restricted to clean routes.
+- Staff page / forums references removed from navigation, footer and copy.
+
+### Removed
+
+- Forums pages from the published site (`forums.html`, `community.html`, forum scripts) — database tables
+  and SQL (`supabase/002_forums_system.sql`) untouched.
+- Old sale listings for the 14 retired pets (data kept as `retired: true, active: false`).
+
+### Not changed
+
+- `scripts/export-punishments.js`, LiteBans schema/queries/credentials, `js/punishments-static.js` data
+  source, `supabase/001`–`004` SQL, Guard MSI download payload, workflow trigger/schedule and secrets.
+
+### Verification
+
+See `TESTING.md` and the final delivery report. Local: build OK (127 files); unit 33/33; linkcheck 45 HTML
+files / 28 sitemap URLs; secret scan 0 findings; headless Chrome probe failures = 0 (60/60 route×viewport
+checks + 11 functional blocks). Live deployment: see below (updated after push).

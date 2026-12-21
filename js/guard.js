@@ -1,4 +1,4 @@
-/* Pegasus Client page: Premium purchase dialog wired to the existing store checkout contract. */
+/* Pegasus Guard page: Premium purchase dialog wired to the existing store checkout contract. */
 (() => {
   'use strict';
 
@@ -61,9 +61,9 @@
     if (CONFIG.products.some(p => p && p.id === PRODUCT_ID)) return;
     CONFIG.products.push({
       id: PRODUCT_ID,
-      name: 'Pegasus Client Premium Licence',
-      category: 'Pegasus Client',
-      description: 'One-time Premium licence for PEGASUS GUARD (Pegasus Client) on Windows. Bound to one device at a time; cannot be copied, shared or redistributed.',
+      name: 'Pegasus Guard Premium Licence',
+      category: 'Pegasus Guard',
+      description: 'One-time Premium licence for PEGASUS GUARD on Windows. Bound to one device at a time; cannot be copied, shared or redistributed.',
       priceMinor: 15000,
       currencyCode: 'USD',
       active: true,
@@ -90,7 +90,7 @@
     icon.setAttribute('aria-hidden', 'true');
     box.append(icon);
     box.append(el('strong', '', 'Online checkout is not connected yet'));
-    box.append(el('p', '', 'Secure online payment has not been switched on for PegasusPvP yet, so no payment can be taken on this page. To order the Premium licence now, contact the Pegasus team on Discord and they will arrange it with you. Once your payment is verified you receive an Order ID and activation code.'));
+    box.append(el('p', '', 'Secure online payment has not been switched on for PegasusPvP yet, so no payment can be taken on this page. To order the Premium licence now, contact the Pegasus team on Discord and they will arrange it with you. Once your payment is verified you receive an Order ID and activation code. The Premium licence unlocks the PEGASUS GUARD Windows app only — it is not an in-game item.'));
     const actions = el('div', 'px-dialog-actions');
     actions.style.marginTop = '8px';
     const discord = el('a', 'px-btn px-btn-crimson px-btn-sm', 'Contact us on Discord ↗');
@@ -98,7 +98,7 @@
     discord.target = '_blank';
     discord.rel = 'noopener noreferrer';
     const support = el('a', 'px-btn px-btn-ghost px-btn-sm', 'Open Support Center');
-    support.href = 'support.html';
+    support.href = '/support';
     actions.append(discord, support);
     box.append(actions);
     bodyEl.append(box);

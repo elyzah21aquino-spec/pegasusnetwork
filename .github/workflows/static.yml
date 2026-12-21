@@ -43,7 +43,7 @@ jobs:
           mkdir _site
           rsync -a \
             --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='scripts' --exclude='_site' \
-            --exclude='supabase' --exclude='original-source' --exclude='*.md' --exclude='*.sql' \
+            --exclude='supabase' --exclude='original-source' --exclude='docs' --exclude='minecraft' --exclude='*.md' --exclude='*.sql' \
             --exclude='package.json' --exclude='package-lock.json' --exclude='*.original.html' --exclude='*.original.txt' \
             ./ _site/
       - uses: actions/configure-pages@v5

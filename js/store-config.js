@@ -517,3 +517,85 @@ window.PEGASUS_STORE_CONFIG = window.PEGASUS_STORE_CONFIG || {
   }
 ]
 };
+
+
+/* Build-time catalogue patch (appended to js/store-config.js in the output).
+   Pets are reduced to the three real companions. Every older pet is retired from sale
+   (active:false, retired:true) without touching any ownership data. Hyper and Cage have
+   no configured price yet: pricePending:true and priceMinor:null so nothing is invented. */
+(function () {
+  'use strict';
+  var config = window.PEGASUS_STORE_CONFIG;
+  if (!config || !Array.isArray(config.products)) return;
+  var products = config.products;
+  var TERMS = 'Checkout and Minecraft reward delivery remain disabled until a verified provider and server-side delivery integration are configured.';
+
+  products.forEach(function (product) {
+    if (!product || product.category !== 'Pets') return;
+    if (product.id !== 'pet-griffin') {
+      product.active = false;
+      product.retired = true;
+    }
+  });
+
+  function upsert(item, beforeId) {
+    var existing = null;
+    for (var i = 0; i < products.length; i++) { if (products[i] && products[i].id === item.id) { existing = products[i]; break; } }
+    if (existing) { Object.assign(existing, item); return; }
+    var at = -1;
+    for (var j = 0; j < products.length; j++) { if (products[j] && products[j].id === beforeId) { at = j; break; } }
+    if (at >= 0) products.splice(at, 0, item);
+    else products.push(item);
+  }
+
+  upsert({
+    id: 'pet-hyper',
+    name: 'Hyper Pet',
+    category: 'Pets',
+    description: 'Legendary companion. Activate it to gain Speed VI for 10 seconds. 5-minute cooldown per player.',
+    priceMinor: null,
+    pricePending: true,
+    currencyCode: 'USD',
+    active: true,
+    quantityLimit: 10,
+    allowMultiple: false,
+    features: ['Legendary', 'Speed VI for 10 seconds', '5-minute per-player cooldown'],
+    terms: TERMS
+  }, 'pet-griffin');
+
+  upsert({
+    id: 'pet-cage',
+    name: 'Cage Pet',
+    category: 'Pets',
+    description: 'Legendary companion. Activate it to trap the nearest eligible enemy in a cage for 60 seconds. 5-minute cooldown per player.',
+    priceMinor: null,
+    pricePending: true,
+    currencyCode: 'USD',
+    active: true,
+    quantityLimit: 10,
+    allowMultiple: false,
+    features: ['Legendary', 'Cage trap for 60 seconds', '5-minute per-player cooldown'],
+    terms: TERMS
+  }, 'pet-griffin');
+
+  upsert({
+    id: 'pet-griffin',
+    name: 'Griffin Pet',
+    category: 'Pets',
+    description: 'Legendary companion. Activate it to gain Strength IV for 5 seconds. 5-minute cooldown per player.',
+    priceMinor: 1500,
+    currencyCode: 'USD',
+    active: true,
+    quantityLimit: 10,
+    allowMultiple: false,
+    features: ['Legendary', 'Strength IV for 5 seconds', '5-minute per-player cooldown'],
+    terms: TERMS
+  }, 'pet-griffin');
+  var griffin = null;
+  for (var k = 0; k < products.length; k++) { if (products[k] && products[k].id === 'pet-griffin') { griffin = products[k]; break; } }
+  if (griffin) { delete griffin.pricePending; delete griffin.retired; }
+
+  products.forEach(function (product) {
+    if (product && product.id === 'mystery-box') product.active = false;
+  });
+})();

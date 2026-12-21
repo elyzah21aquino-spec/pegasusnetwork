@@ -156,7 +156,7 @@
 
     panel.append(el('h3', '', 'Quick links'));
     const grid = el('div', 'px-admin-grid2');
-    [['Support Center & ticket queue', 'support.html'], ['Staff directory & management panel', 'staff.html'], ['Staff applications (player view)', 'staff-applications.html'], ['Account & notifications', 'login.html']].forEach(([label, href]) => {
+    [['Support Center & ticket queue', '/support'], ['Staff directory & management panel', '/staff'], ['Staff applications (player view)', '/staff-applications'], ['Account & notifications', '/login']].forEach(([label, href]) => {
       const link = el('a', 'px-btn px-btn-ghost', label);
       link.href = href;
       link.style.justifyContent = 'center';
@@ -765,8 +765,8 @@
       if (errorCode === 'library-blocked') reason = 'The Supabase client library could not be loaded from its CDN, so admin tools are unavailable right now.';
       else if (errorCode === 'unsafe-key') reason = 'The configured Supabase key was rejected for safety reasons. Use only the public anon key in js/supabase-config.js.';
       showGate('⚙', 'Admin tools are not connected yet', reason, [
-        { label: 'Open Support Center', href: 'support.html' },
-        { label: 'Back to Home', href: 'index.html' }
+        { label: 'Open Support Center', href: '/support' },
+        { label: 'Back to Home', href: '/home' }
       ]);
       return;
     }
@@ -774,8 +774,8 @@
     const auth = window.PEGASUS_AUTH || {};
     if (auth.authenticated !== true) {
       showGate('🔑', 'Sign in to open the Admin Dashboard', 'Use your PegasusPvP account. Only accounts with support or staff permissions will see admin tools.', [
-        { label: 'Sign in', href: 'login.html?redirect=admin.html', cls: 'px-btn-crimson px-btn-sm' },
-        { label: 'Register', href: 'login.html?register=1' }
+        { label: 'Sign in', href: '/login?redirect=/admin', cls: 'px-btn-crimson px-btn-sm' },
+        { label: 'Register', href: '/login?register=1' }
       ]);
       return;
     }
@@ -799,8 +799,8 @@
 
     if (!view.isSupportAgent && !view.isOwner && view.permissions.length === 0) {
       showGate('🛡', 'This account does not have staff permissions', 'You are signed in as ' + view.name + ', but this account has no support or staff-management permissions yet. If you believe this is a mistake, contact the network owner.', [
-        { label: 'Back to site', href: 'index.html' },
-        { label: 'My account', href: 'login.html' },
+        { label: 'Back to site', href: '/home' },
+        { label: 'My account', href: '/login' },
         { label: 'Log out', tag: 'button', cls: 'px-btn-crimson px-btn-sm', onClick: signOutAndReload }
       ]);
       return;

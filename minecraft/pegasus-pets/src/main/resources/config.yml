@@ -1,0 +1,54 @@
+# PegasusPets configuration.
+# Values below are the approved reward rules for the three pets sold on pegasusnetwork.net:
+#   Hyper   - Speed VI for 10 seconds
+#   Cage    - traps a nearby player in a cage for 60 seconds
+#   Griffin - Strength IV for 5 seconds
+# All three share one per-player cooldown of 5 minutes (300 seconds).
+# Amplifier 0 = level I, so amplifier 5 = Speed VI and amplifier 3 = Strength IV.
+# 20 ticks = 1 second.
+
+# Shared per-player cooldown between successful activations (seconds).
+cooldown-seconds: 300
+
+pets:
+  hyper:
+    display-name: "Hyper"
+    speed:
+      amplifier: 5
+      duration-ticks: 200
+  cage:
+    display-name: "Cage"
+    cage:
+      cage-seconds: 60
+      duration-ticks: 1200
+      # Only players within this many blocks of the activator can be trapped.
+      radius: 8.0
+      # Material used for the temporary cage walls. Restored to the original blocks afterwards.
+      block: "GLASS"
+  griffin:
+    display-name: "Griffin"
+    strength:
+      amplifier: 3
+      duration-ticks: 100
+
+# Ownership and cooldowns are stored as YAML files in plugins/PegasusPets/.
+# There is no live website-to-server bridge yet; ownership is granted in game with /pets grant.
+storage:
+  ownership-file: "ownership.yml"
+  cooldowns-file: "cooldowns.yml"
+
+messages:
+  prefix: "&6PegasusPets &8» "
+  no-permission: "&cYou do not have permission to do that."
+  not-owned: "&cYou do not own the %pet% pet."
+  unknown-pet: "&cUnknown pet. Choose: hyper, cage, griffin."
+  cooldown: "&cYour pets are resting. Try again in %seconds%s."
+  activated-hyper: "&aHyper activated: Speed VI for 10 seconds."
+  activated-griffin: "&aGriffin activated: Strength IV for 5 seconds."
+  activated-cage: "&aCage activated: %target% is trapped for 60 seconds."
+  cage-no-target: "&cNo player was close enough to trap. Cooldown was not used."
+  owned-list-header: "&eYour pets:"
+  owned-list-empty: "&7You do not own any pets yet."
+  granted: "&aGranted %pet% to %player%."
+  revoked: "&aRevoked %pet% from %player%."
+  command-usage: "&7Usage: /pets <list|use <pet>|grant <player> <pet>|revoke <player> <pet>>"
