@@ -131,6 +131,32 @@ Still NOT verified: HTTPS enforcement checkbox and custom-domain state inside Gi
 repo-admin API access here — check repository Settings → Pages); live Supabase flows; real payment flow;
 Lighthouse/axe.
 
+## 8. Homepage redesign verification (2026-12-24)
+
+Local CDP runs (headless Chrome, real network, `home.html` via static server):
+
+| Viewport | scrollWidth × height | Overflow X | Console errors / exceptions | Reveals |
+| --- | --- | --- | --- | --- |
+| 390 × 844 (mobile emulation, DPR 2) | 390 × 7999 | 0 | 0 / 0 | 25/25 |
+| 768 × 1024 | 768 × 6784 | 0 | 0 / 0 | 25/25 |
+| 1440 × 900 | 1440 × 6054 | 0 | 0 / 0 | 25/25 |
+
+Each run: `h1Count: 1`, `#hm-intro` dismissed (`.is-done`), no broken/pending images, webfonts
+(Bebas Neue / Shippori Mincho / Cinzel) loaded, `[data-server-ip]` → `play.pegasuspvp.net`, copy-button
+`aria-label`s updated, `#serverStatusCard` `data-state="online"` ("1 / 2026 players online · Paper 26.2").
+Copy IP click → `.is-copied`, label swap, `#toast` "Server IP: play.pegasuspvp.net" (clipboard write is
+denied in headless, exercising the shared fallback branch). Reduced-motion layout captured via
+`--force-prefers-reduced-motion`; normal-motion hero captured after entrance animations settled.
+
+Live (after push, `https://pegasusnetwork.net/home`): same CDP diagnostics at 1440×900 and 390×844
+(DPR 2, full-page scroll) — 0 px overflow, 0 console errors / exceptions, live status `online`
+("1 / 2026 players online · Paper 26.2"), 25/25 reveals on mobile scroll, fonts loaded; cookie banner
+accepts and hides; Copy IP toggles `.is-copied` + toast; `#px-year` = 2026. `css/home.css` 42,735 B and
+`assets/home/hero-keyart.jpg` 343,760 B return HTTP 200.
+
+Not covered: physical devices; Lighthouse/axe (`TST-02` still pending); `node scripts/verify-site.js` could
+not be executed here (Node unavailable) — its rules were replicated manually and pass.
+
 ## Reproducing
 
 ```bash

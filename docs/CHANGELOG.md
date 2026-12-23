@@ -1,5 +1,42 @@
 # Changelog
 
+## 2026-12-24 — Homepage redesign: anime-inspired PEGASUSPVP identity
+
+### Changed
+
+- **Homepage (`home.html`) rebuilt** around a cinematic hero (`GRIND. DOMINATE.`), original key art, server IP
+  box with Copy IP, gold Join Server CTA, live status pill, server dossier, KitPvP showcase with honest
+  `In development` / `Planned` roadmap, 12-column bento features grid, three-step How to Join, Discord
+  community band and a refreshed footer (Mojang non-affiliation disclaimer kept). Shared shell (header,
+  drawer, auth bridge, toast, cookie banner) and the `index.html` redirect stub are unchanged.
+- **New scoped stylesheet `css/home.css`** (`.hm-*`, `body[data-page="home"]`) built on the official tokens
+  plus Bebas Neue / Shippori Mincho display accents, with full responsive breakpoints and a reduced-motion
+  block. `css/theme.css`, `css/legacy.css` and `js/theme.js` were not modified.
+- **`js/home.js` rewritten**: real live status from mcstatus.io (60 s poll, 9 s timeout, tab-return refresh,
+  `loading/online/offline/error` states, never invents numbers), intro veil cleanup, hero embers canvas,
+  pointer spotlight + subtle parallax and feature-card glow (reduced-motion / fine-pointer gated).
+
+### Added
+
+- **Original homepage illustrations** under `assets/home/` — hero key art, KitPvP duel, floating-fortress
+  landscape and pegasus community scene — each with a smaller `srcset` variant. Documented in
+  `docs/ARTWORK.md`; the homepage layer is documented in `docs/DESIGN-SYSTEM.md`.
+
+### Verification (2026-12-24)
+
+Local (headless Chrome via CDP device emulation, real network): 390×844 (DPR 2), 768×1024 and 1440×900 —
+0 px horizontal overflow, 0 console errors / exceptions, single `<h1>`, all 25 `[data-reveal]` blocks
+revealed after scroll, no broken images, webfonts loaded, `[data-server-ip]` synced, Copy IP toggles
+`.is-copied` + toast, live status `online` ("1 / 2026 players online · Paper 26.2"). `scripts/verify-site.js`
+rules were replicated manually (Node unavailable on host) and pass.
+
+**Live deployment:** commit `7553dcb` pushed to `main`; `https://pegasusnetwork.net/home` serves the new
+build (`css/home.css`, `js/home.js` with plain-digit player counts, `assets/home/*` all HTTP 200). Live CDP
+checks against `https://pegasusnetwork.net/home` at 1440×900 and 390×844 (DPR 2): 0 px horizontal overflow
+(page height 6116 / 7999 px), 0 console errors / exceptions, live status `online` ("1 / 2026 players online ·
+Paper 26.2"), all 25 reveals on mobile scroll, fonts loaded; cookie banner accepts and hides, Copy IP
+toggles `.is-copied` + toast. Details in `TESTING.md` §8.
+
 ## 2026-12-24 — Phase 2: Brand & Design Foundation
 
 ### Changed
