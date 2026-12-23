@@ -9,7 +9,7 @@
     toast.timer = window.setTimeout(() => el.classList.remove('show'), 2300);
   };
   window.copyIp = async function copyIp() {
-    const ip = 'play.pegasuspvp.net';
+    const ip = (window.PEGASUS_SITE_CONFIG && window.PEGASUS_SITE_CONFIG.serverIp) || 'play.pegasuspvp.net';
     try {
       if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(ip);
       else {

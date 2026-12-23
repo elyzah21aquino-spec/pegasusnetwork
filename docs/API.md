@@ -31,7 +31,7 @@ configured) and the existing PHP files (not served by GitHub Pages; kept for com
 ## 3. Server status card
 
 `js/public-stats-ui.js` (unchanged) renders `#serverStatusCard` on `/home` from public Minecraft server
-status services (e.g. `mcsrvstat.us` for `play.peasuspvp.net`) and refreshes every 60 s. During local
+status services (e.g. `mcsrvstat.us` for `play.pegasuspvp.net`) and refreshes every 60 s. During local
 testing the probe could not reach the external status API, so the card showed its honest "Offline" state.
 
 ## 4. Supabase (existing client wrappers, unconfigured)

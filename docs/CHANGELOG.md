@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-12-24 — Phase 2: Brand & Design Foundation
+
+### Changed
+
+- **Official brand palette** applied to `css/theme.css`: page background `#0A0809`, secondary `#110D0F`,
+  elevated panels `#191316`, muted borders `#33262B`, text `#F4F0EC` / `#A69DA0`, crimson `#741E2C`
+  (deep `#3B101A`), antique gold `#C9A24B` (light `#F0D78C`). 405 colour literals remapped; legacy `--pg-*`
+  tokens alias the same values. `css/legacy.css` is unchanged (loaded first, overridden by tokens).
+- **Theme colour** `#0A0809` in all 33 HTML pages (`<meta name="theme-color">`) and `site.webmanifest`.
+- **Seasonal layer now off by default** (`js/site-config.js` → `activeSeason: 'none'`); snow, lights, banner,
+  festive audio and the date window remain available as an opt-in or `?season=christmas` preview.
+- **Static backdrop**: removed infinite drift/twinkle animations from `.px-orb-a/b/c` and `.px-stars`
+  (`pxDrift` keyframes deleted); stars opacity lowered to `.32`; orb washes retuned to crimson and antique
+  gold. UI micro-transitions and `prefers-reduced-motion` handling unchanged.
+
+### Fixed
+
+- **Server address typo** `play.peasuspvp.net` → `play.pegasuspvp.net` in 33 pages; the address now comes
+  from one place: `PEGASUS_SITE_CONFIG.serverIp` (`js/site-config.js`), consumed by `js/theme.js`,
+  `js/home.js` and `js/site-core.js` (copy-IP buttons, live status card, page footers).
+
+### Added
+
+- `scripts/verify-site.js` — repository verification (local links/assets, server-IP consistency, palette and
+  theme-color, seasonal default, secret patterns). Wired as `npm run verify`; not executed locally because
+  Node is unavailable on the build host.
+- `docs/DESIGN-SYSTEM.md` rewritten for the official palette, motion policy, single-source IP and Phase 2
+  viewport results (360 / 768 / 1280 / 1920).
+
 ## 2026-12-21 — Christmas Edition redesign, Store overhaul, server integration groundwork
 
 ### Added — site

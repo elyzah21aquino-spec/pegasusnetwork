@@ -9,8 +9,8 @@ executed here · **PENDING** = not started / blocked on owner.
 | PM-02 | Existing-project inspection and file inventory | DONE | `AUDIT.md` |
 | AU-01 | Site structure, links and data-source audit | DONE | `AUDIT.md` |
 | AU-02 | Secret and trust-boundary audit | DONE | `SECURITY.md`, secret scan 0 findings |
-| DS-01 | Design tokens and theme layers (`theme.css`, `theme-extra.css`) | DONE | Probe: 60/60 route×viewport checks |
-| DS-02 | Season system (`activeSeason` christmas/none/auto, `?season=` preview, snow, lights, banner) | DONE | Probe `season` block |
+| DS-01 | Design tokens and theme layers (`theme.css`) | DONE | Phase 2 official palette + static backdrop; CDP probe 4 viewports, 0 overflow / 0 console errors |
+| DS-02 | Season system (`activeSeason` christmas/none/auto, `?season=` preview, snow, lights, banner) | DONE | Ships `none` since Phase 2; opt-in/preview preserved; probe `season` block |
 | DS-03 | Festive audio: WebAudio synth, muted by default, toggle + volume persisted | DONE | Probe `season` block; lazy module load verified |
 | DS-04 | Cookie consent gates optional storage | DONE | Probe: banner hidden for consented visitor; optional storage waits |
 | ART-01 | Branding artwork: emblem, wordmark, guard/client marks, favicon family, OG image | DONE | `ARTWORK.md` |
@@ -37,7 +37,12 @@ executed here · **PENDING** = not started / blocked on owner.
 | BR-01 | Website ↔ server delivery bridge (checkout → delivery_jobs → plugin) | PENDING | Not built; `BRIDGE.md` |
 | WF-01 | Workflow: exclude `docs` and `minecraft` from rsync | DONE | `.github/workflows/static.yml` |
 | DOC-01 | `docs/` set (22 files) + root `README.md` | DONE | This folder |
-| TST-01 | Unit, link check, secret scan, headless-Chrome probe | DONE | `TESTING.md` |
+| TST-01 | Unit, link check, secret scan, headless-Chrome probe | DONE | `TESTING.md` (original `_scratch` scripts not in this snapshot) |
+| PH2-01 | Single-source server IP (`PEGASUS_SITE_CONFIG.serverIp`) + typo fix across 33 pages | DONE | `TESTING.md` Phase 2; scan 0 typos / 47 correct |
+| PH2-02 | Official brand palette in `css/theme.css` + `theme-color` `#0A0809` in 33 pages/manifest | DONE | 405 literals remapped; CDP computed-style check |
+| PH2-03 | Static backdrop (no infinite orb/star animation), seasonal layer off by default | DONE | CDP `orbAnimation: none`, `season: none` |
+| PH2-04 | Responsive homepage verification 360 / 768 / 1280 / 1920 + link check | DONE | CDP probe + Perl linkcheck 3430 refs, 0 broken |
+| PH2-05 | `scripts/verify-site.js` + `npm run verify` | DONE (NOT TESTED) | Node unavailable on host; equivalent Perl/grep checks passed |
 | TST-02 | Lighthouse / axe automated audit | PENDING (NOT TESTED) | No local Chrome extension/Lighthouse accessible in harness |
 | DC-01 | Commit and push to `main` | DONE | `1ac8dc5` (site, docs, plugin, 005) + `574732a` (exclude `api/`, `*.php` from Pages artifact), pushed 2026-12-21 |
 | DC-02 | Live verification on pegasusnetwork.net | DONE | Actions run `50764350940` on `574732a`: green (LiteBans export, build, deploy). `live.js`: 111/111 checks ok — details in `TESTING.md` §7 |

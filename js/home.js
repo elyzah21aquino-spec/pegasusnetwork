@@ -3,7 +3,8 @@
   'use strict';
 
   const STATUS_API = 'https://api.mcstatus.io/v2/status/java/';
-  const SERVER_IP = 'play.peasuspvp.net';
+  const SITE_CFG = window.PEGASUS_SITE_CONFIG || {};
+  const SERVER_IP = SITE_CFG.serverIp || 'play.pegasuspvp.net';
   const POLL_SECONDS = 60;
 
   const card = document.getElementById('serverStatusCard');
@@ -87,8 +88,8 @@
     main.append(el('span', 'px-status-players', 'Offline'));
     body.append(main);
     body.append(el('p', 'px-status-label', data && data.online === false
-      ? 'The public status API reports that play.peasuspvp.net is offline at this moment.'
-      : 'The public status API did not return an online server for play.peasuspvp.net at this moment.'));
+      ? 'The public status API reports that ' + SERVER_IP + ' is offline at this moment.'
+      : 'The public status API did not return an online server for ' + SERVER_IP + ' at this moment.'));
     body.append(renderRows([
       ['Address', SERVER_IP],
       ['Status', 'Offline'],

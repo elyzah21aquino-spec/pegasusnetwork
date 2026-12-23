@@ -4,10 +4,11 @@ This is what changed on the website, what works today, and the short list of thi
 
 ## What is live after the push
 
-- A new look (dark navy, gold, crimson) with a **Christmas theme** that turns itself on between
-  1 December 2026 and 6 January 2027. Want it off early? Change `activeSeason` in `js/site-config.js`
-  to `none`. Want to peek without changing anything? Add `?season=christmas` or `?season=none` to any page
-  address.
+- A new look (warm obsidian, antique gold, crimson) matching the official brand palette. The **Christmas
+  theme** is now **off by default** (no snow, lights or banner) to keep the site calm and premium; the whole
+  seasonal layer is still available. Want it on? Change `activeSeason` in `js/site-config.js` to
+  `'christmas'` or `'auto'`. Want to peek without changing anything? Add `?season=christmas` or
+  `?season=none` to any page address.
 - A new top menu: Home, Store (6 categories), Server, Punishments, Support, Pegasus Guard and
   Pegasus Client (marked "Coming soon"). Forums are gone from every page.
 - One store at `/store` with Gold, Subscriptions, Pets, Bundles, Custom Tags and Mystery Boxes. Prices are

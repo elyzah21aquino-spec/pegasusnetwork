@@ -5,8 +5,8 @@
   const doc = document;
   const root = doc.documentElement;
   const body = doc.body;
-  const SERVER_IP = 'play.peasuspvp.net';
   const SITE_CFG = window.PEGASUS_SITE_CONFIG || {};
+  const SERVER_IP = SITE_CFG.serverIp || 'play.pegasuspvp.net';
   const SEASONS = SITE_CFG.seasons || {};
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const $ = (sel, r = doc) => r.querySelector(sel);

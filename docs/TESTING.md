@@ -23,7 +23,8 @@ Result: **UNIT OK — 33 checks passed**. Covers:
   non-positive prices; no `compareAtPrice`/`originalPrice`/`discountPercent`; mystery boxes not on sale; ≥7
   gold packs active and priced; `guard.js` keeps product id `pegasus-client-premium`, name "Pegasus Guard
   Premium Licence" and `priceMinor: 15000`.
-- Site config: `activeSeason` is christmas/none/auto; `promotions` is empty.
+- Site config: `activeSeason` is christmas/none/auto (shipped value `none` since Phase 2, 2026-12-24);
+  `promotions` is empty.
 - Punishment status derivation (legacy `js/punishments-static.js` in a VM against a 22-row mock): statuses
   limited to `active|permanent|expired|removed|recorded`; active filter; expired filter; name lookup; stats
   total 22.
@@ -138,3 +139,41 @@ node unit.js && node linkcheck.js && node scan.js
 node server.js &            # port 8765
 node probe.js               # ONLY=matrix | ONLY=fn to run one part
 ```
+
+Note: `_scratch/*` is NOT present in this repository snapshot (see `AUDIT.md`). Commands above describe the
+original working workspace. `docs/OWNER-GUIDE.md` builds and tests refer to it; treat those results as
+historical until the build/test sources are restored.
+
+## Phase 2 verification — 2026-12-24 (this repository snapshot)
+
+Host tooling: Windows 10, Git Bash, Perl 5, Chrome 142 headless. **No Node/npm/PHP/Python on PATH**, so
+Node-based checks could not be executed here.
+
+Executed and passed:
+
+- Server IP: global scan `play.peasuspvp.net` → 0 matches; `play.pegasuspvp.net` → 47 matches across HTML/MD;
+  `theme.js`, `home.js`, `site-core.js` read `PEGASUS_SITE_CONFIG.serverIp`.
+- Palette: 405 colour literals remapped in `css/theme.css`; 0 leftover cool literals from the scan list;
+  `theme-color` `#0A0809` in 33 HTML files and `site.webmanifest`; 0 HTML files still using `#08090D`.
+- Motion: `.px-orb-a/b/c` and `.px-stars` have `animation: none` (computed); `pxDrift` keyframes removed.
+- Static server (`_phase2/serve.pl`, Perl) + Chrome DevTools Protocol (`_phase2/cdp-shot.pl`, Perl) against
+  `http://127.0.0.1:8765/home.html` at 360×900, 768×1024, 1280×900, 1920×1080 (all live, real network):
+  - `scrollWidth == innerWidth` (1280×900 reports 1270 due to scrollbar) — no horizontal overflow;
+  - zero console errors, exceptions, failed local requests or HTTP ≥ 400;
+  - `data-season="none"`, zero visible seasonal elements;
+  - live status card `data-state="online"` (mcstatus.io returned 1/2026 players, Paper 26.2);
+  - IP text `play.pegasuspvp.net` in hero, status rows and config.
+- Screenshots inspected visually at 360, 768, 1280, 1920 (saved outside the repo in `_phase2/shots/`).
+
+Implemented, NOT executed locally:
+
+- `scripts/verify-site.js` (Node 20, stdlib only) — link/asset/SEO/IP/palette/secret checks, wired as
+  `npm run verify` / `node scripts/verify-site.js`. Node is unavailable on this host; run it in CI or on a
+  machine with Node ≥ 18 before relying on it.
+
+Not covered by Phase 2:
+
+- Non-home routes were not re-screenshotted this phase; only `home.html` was viewport-probed.
+- No real-device / physical mobile browser test; Chrome emulation only.
+- Seasonal `?season=christmas` preview was not re-run after the palette change (JS gating unchanged).
+- Lighthouse/axe not run.

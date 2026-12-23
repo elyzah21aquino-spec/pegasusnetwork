@@ -2,8 +2,13 @@
 window.PEGASUS_SITE_CONFIG = {
   siteName: 'PEGASUSNETWORK',
   tagline: 'Minecraft PvP',
-  /* 'christmas' | 'none' | 'auto' (auto = date-window based) */
-  activeSeason: 'christmas',
+  /* Canonical Minecraft server address. Single source for copy-IP buttons, status checks and page footers. */
+  serverIp: 'play.pegasuspvp.net',
+  /* 'christmas' | 'none' | 'auto' (auto = date-window based).
+     Shipped as 'none': the official brand direction excludes decorative particles and
+     constantly animated backgrounds. The seasonal layer stays available as an opt-in
+     (set to 'christmas'/'auto' or preview with ?season=christmas). */
+  activeSeason: 'none',
   seasons: {
     christmas: {
       enabled: true,

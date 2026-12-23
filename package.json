@@ -3,5 +3,6 @@
   "private": true,
   "version": "1.0.0",
   "engines": { "node": ">=18" },
+  "scripts": { "verify": "node scripts/verify-site.js" },
   "dependencies": { "mysql2": "^3.11.0" }
 }
