@@ -1,7 +1,8 @@
 # Artwork
 
-Every image on the site is hand-authored vector SVG (or a raster export of our own SVG). Nothing is hotlinked,
-downloaded from a third party, or generated from copyrighted game assets.
+Every image on the site is hand-authored vector SVG (or a raster export of our own SVG), with one exception: the
+original anime-fantasy illustrations in `assets/home/` were created specifically for the PEGASUSPVP homepage
+redesign. Nothing is hotlinked, downloaded from a third party, or generated from copyrighted game assets.
 
 ## Branding — `assets/branding/`
 
@@ -25,6 +26,22 @@ downloaded from a third party, or generated from copyrighted game assets.
 
 - `assets/og-image.png` — 1200×630, emblem + wordmark on the dark/gold theme; referenced as `og:image` and
   `twitter:image` on every indexable page.
+
+## Homepage illustrations — `assets/home/`
+
+Original anime-fantasy illustrations made for the homepage redesign (own artwork for this project; illustrative
+only — no player numbers, stats or feature claims are painted into the art). Each ships as a full-size JPEG plus
+a smaller width used by `srcset`:
+
+| File | Dimensions | Used by |
+| --- | --- | --- |
+| `hero-keyart.jpg` / `hero-keyart-960.jpg` | 1792×1024 (960w variant) | Hero background in `#hero` (preloaded with `imagesrcset`/`imagesizes`) |
+| `kitpvp-duel.jpg` / `kitpvp-duel-560.jpg` | 900×1125 (560w) | KitPvP showcase artwork (`#kitpvp`) |
+| `world-landscape.jpg` / `world-landscape-860.jpg` | 1280×853 (860w) | Server introduction frame (`#intro`) |
+| `community-pegasus.jpg` / `community-pegasus-960.jpg` | 1600×914 (960w) | Community band background (`#community`), mirrored with CSS `scaleX(-1)` |
+
+All four are lazy-loaded with explicit `width`/`height` (no layout shift) except the hero, which uses
+`fetchpriority="high"`. Raw full-resolution masters stay outside the repository.
 
 ## Store product illustrations — `assets/store/` (18 SVGs)
 

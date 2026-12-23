@@ -3,7 +3,8 @@
 Dark MMORPG-inspired "Pegasus" theme (warm obsidian, antique gold, crimson) layered over the legacy stylesheet
 bundle. Tokens live at the top of `css/theme.css`; seasonal and page-layer rules are appended to the same file
 under "REDESIGN LAYER (v3)". `css/legacy.css` is loaded first for older `pg-*` components and its palette is
-overridden through the `--pg-*` / `--gold*` variables in `:root`.
+overridden through the `--pg-*` / `--gold*` variables in `:root`. The homepage has its own scoped layer in
+`css/home.css` (see "Homepage layer" below).
 
 ## Palette (CSS custom properties)
 
@@ -34,12 +35,13 @@ Display type is a high-contrast serif for hero titles (`PEGASUSPVP`, `The Pegasu
 
 ### Motion policy
 
-- No constantly animated backgrounds, drifting orbs, twinkling star layers or floating decorative particles.
-  The `.px-bg` washes and `.px-stars` specks are static and low-contrast.
+- No constantly animated backgrounds, drifting orbs, twinkling star layers or floating decorative particles on
+  the shared backdrop. The `.px-bg` washes and `.px-stars` specks are static and low-contrast.
 - Animation is limited to short UI transitions (hover/active buttons, page fade, status dot pulse, skeleton
-  shimmer, reveal-on-scroll) and the opt-in seasonal layer.
+  shimmer, reveal-on-scroll) and the opt-in seasonal layer. The homepage layer adds its own scoped motion (intro
+  veil, hero embers canvas, pointer spotlight/parallax, card glow) — see "Homepage layer".
 - `prefers-reduced-motion: reduce` neutralises every animation and transition (see "Reduced motion" block in
-  `css/theme.css`).
+  `css/theme.css`, plus the matching block at the end of `css/home.css`).
 
 ## Core components
 
@@ -66,6 +68,40 @@ Display type is a high-contrast serif for hero titles (`PEGASUSPVP`, `The Pegasu
 
 `js/site-config.js` → `window.PEGASUS_SITE_CONFIG.serverIp` (`play.pegasuspvp.net`) is the single source for
 copy-IP buttons, live status checks, footer addresses and page copy. Do not hardcode the address in pages.
+
+## Homepage layer (`css/home.css`, `js/home.js`)
+
+Loaded only by `home.html`, after `legacy.css` + `theme.css`. Rules are scoped to `.hm-*` and
+`body[data-page="home"]`; the redesign keeps the shared shell (header, drawer, auth bridge, toast, cookie banner)
+and the seasonal layer untouched.
+
+- **Type**: Bebas Neue (`.hm-hero-title`, `.hm-h2`, `--hm-display`), Shippori Mincho for Japanese accents
+  (`--hm-jp`), Cinzel / Inter from the shared system. Local accents: `--hm-red #C8303F`, `--hm-red-hi #E0454F`,
+  `--hm-header-h 68px`.
+- **Palette**: reuses the official tokens above plus near-black hero veils (`rgba(7,5,6,…)`) over the artwork.
+- **Intro veil** `#hm-intro`: brand crest + wordmark; CSS `hmIntroOut` forwards and JS adds `.is-done` on
+  `animationend` (1700 ms fallback). Hidden entirely under reduced motion.
+- **Hero** `#hero`: `.hm-hero-stage` holds the illustration (`.hm-hero-art`), veil/bloom layers, embers canvas
+  `#hmEmbers`, pointer spotlight `#hmSpot` and the vertical JP rail. Copy: brand + crest, single `<h1>`
+  ("GRIND. / DOMINATE."), lead, gold `Join Server` button, `.hm-ipbox` (server address + copy button),
+  live status pill `#serverStatusCard` and Discord link.
+- **Live status** `#serverStatusCard[data-state="loading|online|offline|error"]`: filled by `js/home.js` from the
+  public mcstatus.io API for `PEGASUS_SITE_CONFIG.serverIp` (poll 60 s, 9 s timeout, refresh on tab return).
+  It never invents numbers — offline/error states are shown plainly.
+- **Sections**: `#intro` (`.hm-frame` + overlapping `.hm-dossier`), `#kitpvp` (`.hm-kit-grid`, `.hm-roadmap`
+  with honest `In development` / `Planned` chips), `#features` (12-column bento `.hm-feat-grid` with
+  `.hm-feat-wide/half/horizon` and cursor glow), `#join` (`.hm-steps`, `.hm-join-bar`), `#community`
+  (`.hm-community-band` with mirrored illustration) and the homepage footer `.hm-footer` (resets the bare
+  `footer` rule from `legacy.css`).
+- **Motion** (all in `js/home.js`, skipped for `prefers-reduced-motion: reduce` and, where relevant, touch
+  pointers):
+  - hero entrance `hmRise` stagger + `hmHeroStage` settle;
+  - embers canvas — 14/24/36 particles by viewport width, DPR capped at 1.5, pauses off-screen/backgrounded,
+    sheds particles under frame drops;
+  - pointer spotlight (`--mx`/`--my` on `.hm-hero-spot`) and subtle hero parallax (`--pa-x`/`--pa-y`), rAF
+    throttled, fine pointers only;
+  - feature-card cursor glow (`--mx`/`--my` on `.hm-feat`);
+  - reveal-on-scroll via the shared `[data-reveal]` observer (homepage adds `left`/`right` variants).
 
 ## Seasonal layer
 
@@ -122,3 +158,16 @@ Each run also confirmed `html[data-season="none"]`, zero visible seasonal elemen
 `--px-bg` computed `rgb(10, 8, 9)`, gold button gradient `#F6E5BC → #C9A24B → #8C6C2E`, static orbs/stars
 (`animation-name: none`), the live status card resolving `online` with `play.pegasuspvp.net`, and the hero IP
 text matching `play.pegasuspvp.net`. Screenshots are stored outside the repo (working folder `_phase2/shots/`).
+
+Homepage redesign verification (2026-12-24, headless Chrome via CDP with device emulation, real network):
+
+| Viewport | scrollWidth | Horizontal overflow | Console errors / exceptions |
+| --- | --- | --- | --- |
+| 390 × 844 (mobile, DPR 2) | 390 | none | none |
+| 768 × 1024 | 768 | none | none |
+| 1440 × 900 | 1440 | none | none |
+
+Each run also confirmed a single `<h1>`, `#hm-intro` dismissed (`.is-done`), all 25 `[data-reveal]` blocks
+revealed after scrolling, no broken or pending images, webfonts loaded, `[data-server-ip]` synced to
+`play.pegasuspvp.net`, copy-button `aria-label`s updated, the Copy IP button toggling `.is-copied` with toast
+feedback, and the live status pill resolving `online` ("1 / 2026 players online · Paper 26.2") from mcstatus.io.
