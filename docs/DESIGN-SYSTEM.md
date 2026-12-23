@@ -148,6 +148,61 @@ header/drawer (Server group current, Gamemodes `aria-current="page"`), the share
   hero buttons, figure becomes 16:11, seal shrinks, headings step down, slots overlap −28 px; ≤400 the address
   row wraps when the copy label shows the IP.
 
+## Store pages layer (`css/store.css`)
+
+Loaded only by the seven store pages (`store.html` + `store/{gold,subscriptions,pets,bundles,tags,mystery-boxes}.html`),
+after `css/home.css`. Every rule is scoped to `.st-*` / `.px-catbar` classes or `body[data-page^="store"]`.
+`css/theme.css`, `css/legacy.css` and `js/store.js`'s render contract (ids, classes, `data-*` hooks, catalogue
+filtering, honest states, cart storage, deep links) are unchanged — the layer restyles the markup `js/store.js`
+already emits.
+
+- **Page shell**: `px-body hm-body`, `data-page="store[-<category>]"`, `data-store-category="all|<key>"`, the
+  shared header/drawer (Store group current, the page's own link `aria-current="page"`, Store drawer group open),
+  the shared `.hm-footer` (Store column lists all seven routes) and the original script set (`store-config`,
+  `store-art`, `store`, auth bridge). No `home.js`; no holiday banner, lights or festive controls.
+- **Header**: `body[data-page^="store"] .px-header` mirrors the homepage's transparent-over-hero header and gains
+  the solid `.is-scrolled` state after 10 px of scroll (`js/theme.js`).
+- **Hero** `#hero.st-hero`: `st-hero-stage` (crimson/gold radial washes, dotted grid, outlined ghost word per
+  category, vertical JP rail), brand row (crest, wordmark, `ペガサスPvP`), two-line `<h1>` `st-hero-title`
+  (line 1 white, line 2 gold→crimson gradient) — per page: The Pegasus / Marketplace., Pegasus / Gold.,
+  Every month, / More rewards., Legendary / Companions., Curated / Rewards., Stand out / In chat., Open one /
+  And see. — lead, gold `Browse the catalogue` anchor (→ `#storeSections`), ghost `Cart · N` button
+  (`#storeCartBtn`/`#storeCartCount`, unchanged hook), and the `#storeBalance` pill (`#storeBalanceValue`).
+- **Hero deck** `.st-hero-deck` (decorative, `aria-hidden`): three rotated product-art cards (`st-deck-a/b/c`,
+  centre card largest) drawn from `assets/store/` — gold: 1300/16000/65000; subscriptions: tiers 1/3/2; pets:
+  cage/hyper/griffin; bundles: starter/overlord/champion; store: adventurer/pet-griffin/gold-65000; tags: a single
+  `custom-tag` card; Mystery Boxes: a dashed locked card with padlock + `Not on sale yet` (no invented art).
+- **Category rail** `#storeCatbar.st-catbar`: a direct child of `.st-rail` (`position: sticky`, top
+  `calc(var(--hm-header-h) + 10px)`), centred with `width: min(1240px, calc(100% - 40px))`; current link gets
+  `.is-current` from `js/store.js` (diamond marker, crimson tint). `js/store.js` centres the active link by
+  scrolling the rail horizontally (`scrollLeft`) instead of `scrollIntoView`, so page load never scrolls the
+  page down on mobile. `#storeSections { scroll-margin-top: calc(var(--hm-header-h) + 82px) }` keeps the anchor
+  clear of the sticky rail.
+- **Sections**: `.st-body` carries `counter-reset: st-sec`; each rendered `.px-store-section` increments it and
+  `px-store-sec-head .px-kicker::before` prints the outlined Bebas number (`01`–`06`) so the section order
+  matches the homepage/gamemodes numbering. Headings are Bebas `clamp(40px, 5.2vw, 68px)`, the `px-store-count`
+  chip sits bottom-right.
+- **Product cards** (JS-rendered): chamfered radius `6px 24px 6px 24px`, gradient panel, gold hairline, hover
+  lift + glow; art panel gets a per-category tint via `#cat-gold` … `#cat-tags` and a dotted radial pattern;
+  badges squared; names Bebas uppercase; prices Bebas 30 px; `Price pending` renders as a gold chip on dashed
+  `.is-pending` cards. Card actions (`.px-btn` inside `.hm-main` only — header/drawer keep the base look) become
+  chamfered 9 px buttons: gold, crimson and ghost variants, disabled states flat. The Mystery Box card keeps its
+  "Artwork unavailable" placeholder and `Not on sale` disabled button.
+- **How panel** `section.st-how#how[data-reveal]`: original "How buying works" copy (online checkout not
+  connected, cart saved in this browser only, announcement on Discord) with eyebrow `ご利用案内 / Good to know`,
+  `How buying works.` title, honesty chips (`Real catalogue prices`, `Cart saved in this browser`,
+  `Checkout not connected yet`) and `hm-link-arrow` links (Store FAQ, Refund policy, Discord), plus a `商店`
+  watermark.
+- **Dialogs**: `#storeProductDialog` and `#storeCartDialog` keep their markup/ids. `dialog.px-dialog` gets a
+  `6px 28px` radius, warm gradient, gold hairline and blurred backdrop; head `h2` is Bebas; `.px-prod-facts`
+  rows use a gold left border; `.px-checkout-box`, `.px-tag-builder`, `.px-tag-preview-line`, `.px-cart-row`,
+  `.px-cart-total` and `.px-mini-btn` are restyled to the same tokens. Tag builder logic is untouched.
+- **Reduced motion**: hero entrances (`hmRise`, `stDeckIn`), hover lifts and transitions are disabled; static
+  deck rotations are kept so the composition doesn't collapse.
+- **Responsive**: ≤1080 JP rail hidden, deck 400 px; ≤980 hero stacks (copy → deck), deck centred, how panel
+  stacks; ≤680 full-width hero buttons, title `clamp(42px, 12.4vw, 70px)`, deck 330 px, rail padding/radius
+  reduced, section numbers 32 px; ≤400 rail links tighten.
+
 ## Seasonal layer
 
 Controlled by `js/site-config.js` → `window.PEGASUS_SITE_CONFIG`:

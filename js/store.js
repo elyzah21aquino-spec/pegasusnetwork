@@ -11,7 +11,7 @@
   const CATEGORIES = [
     { key: 'gold', label: 'Gold Packages', kicker: 'Pegasus Gold', heading: 'Pegasus Gold', cats: ['Gold'],
       blurb: 'Gold is the in-game currency you spend inside PegasusPvP. Bigger packs include bonus Gold on top.' },
-    { key: 'subscriptions', label: 'Subscriptions', kicker: 'Every month', heading: 'Monthly Subscriptions', cats: ['Subscriptions'],
+    { key: 'subscriptions', label: 'Monthly Subscriptions', kicker: 'Every month', heading: 'Monthly Subscriptions', cats: ['Subscriptions'],
       blurb: 'Recurring monthly rewards: Gold, keys, tags and perks, delivered for as long as the subscription is active.' },
     { key: 'pets', label: 'Pets', kicker: 'Legendary companions', heading: 'Pets', cats: ['Pets'],
       blurb: 'Legendary companions with real abilities on the server. Every pet has a 5-minute per-player cooldown between activations.' },
@@ -131,7 +131,7 @@
     const src = artFor(product);
     if (!src) {
       const ph = el('div', 'px-art-missing', 'Artwork unavailable');
-      ph.style.cssText = 'display:grid;place-items:center;width:100%;height:100%;color:#6f7a8e;font:600 12px/1.4 var(--px-font-body);text-align:center;padding:8px';
+      ph.style.cssText = 'display:grid;place-items:center;width:100%;height:100%;color:var(--px-muted);font:600 12px/1.4 var(--px-font-body);text-align:center;padding:8px';
       return ph;
     }
     const img = document.createElement('img');
@@ -390,11 +390,14 @@
     const current = CAT === 'all' ? null : CATEGORIES.find(c => c.key === CAT);
     const nav = catbarEl;
     const activeLink = nav && nav.querySelector('.px-catbar-link.is-current');
-    if (activeLink && activeLink.scrollIntoView && window.matchMedia('(max-width: 720px)').matches) {
-      try { activeLink.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (_) { /* ignore */ }
+    if (activeLink && window.matchMedia('(max-width: 720px)').matches) {
+      try {
+        /* Horizontal-only: keep the active category centred in the rail without scrolling the page. */
+        catbarEl.scrollLeft = Math.max(0, activeLink.offsetLeft - (catbarEl.clientWidth - activeLink.offsetWidth) / 2);
+      } catch (_) { /* ignore */ }
     }
     if (current) {
-      document.title = current.label + ' — Store — PEGASUSNETWORK | Minecraft PvP';
+      document.title = current.label + ' — Store — PEGASUSPVP | Minecraft KitPvP';
     }
   }
 
@@ -512,7 +515,7 @@
     if (badgeRow.childNodes.length) right.append(badgeRow);
 
     const desc = el('p', '', product.description || '');
-    desc.style.cssText = 'margin:0;color:#c4cddb;font-size:14px;line-height:1.75';
+    desc.style.cssText = 'margin:0;color:#C9BEC0;font-size:14px;line-height:1.75';
     right.append(desc);
 
     if (product.category === 'Custom Tags') right.append(tagBuilder(product));

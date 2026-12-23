@@ -1,5 +1,58 @@
 # Changelog
 
+## 2026-12-24 — Store pages redesign: anime-inspired marketplace
+
+### Changed
+
+- **Store pages rebuilt** — `store.html` and the six category routes `store/gold.html`,
+  `store/subscriptions.html`, `store/pets.html`, `store/bundles.html`, `store/tags.html`,
+  `store/mystery-boxes.html` — in the homepage's anime-inspired identity, with clean URLs and canonical URLs
+  unchanged. Each page replaces the legacy `px-store-*` markup (and the page's old inline styles) with: the shared
+  header/drawer (`Store` group current, the page's own category marked `aria-current="page"`), a cinematic hero
+  (`.st-hero`, eyebrow, two-line Bebas title, lead, `Browse the catalogue` + `Cart` buttons with count chip,
+  login-linked balance pill, decorative card deck built from existing store artwork, category JP rail and ghost
+  watermark), a **sticky category rail** (`nav.px-catbar.st-catbar`) directly above the catalogue, numbered
+  sections (`.px-kicker` counter `01…06`), and the "How buying works" panel reusing the original honest copy.
+  The two dialogs (`#storeProductDialog`, `#storeCartDialog`), `#storeSections` skeleton and toast are carried
+  over with the same ids so `js/store.js` renders everything as before.
+- **Per-page heroes** (title line 1 / line 2): Store `The Pegasus / Marketplace.`; Gold `Pegasus / Gold.`;
+  Monthly Subscriptions `Every month, / More rewards.`; Pets `Legendary / Companions.`; Bundles `Curated /
+  Rewards.`; Custom Tags `Stand out / In chat.`; Mystery Boxes `Open one / And see.` The original meta
+  descriptions and canonical URLs are kept; titles follow `<Label> — Store — PEGASUSPVP | Minecraft KitPvP`.
+  Mystery Boxes keeps its honest "Not on sale yet" hero card and placeholder art (no artwork is invented).
+- **New `css/store.css`** — store layer scoped to `.st-*` and `body[data-page^="store"]`, loaded after
+  `home.css` on the seven pages. It restyles the shared `.px-prod-*`, `.px-badge`, `.px-empty`, `.px-dialog*`,
+  `.px-tag-builder`, `.px-cart-*`, `.px-mini-btn` and `.px-catbar*` classes without touching `css/theme.css`.
+  See `DESIGN-SYSTEM.md` "Store pages layer".
+- **`js/store.js` (DOM contract unchanged)** — nav label `Monthly Subscriptions`; `document.title` suffix
+  `PEGASUSPVP | Minecraft KitPvP` matching the static titles; mobile rail centring now sets horizontal
+  `scrollLeft` instead of `scrollIntoView` (the latter scrolled the whole page on load); detail description and
+  missing-art colours moved to the warm palette (`#C9BEC0`, `var(--px-muted)`).
+
+### Reused assets
+
+- Existing `assets/store/*.svg` product illustrations (hero decks per category: gold packages, subscription
+  tiers, cage/hyper/griffin pets, starter/champion/overlord bundles, custom tag; store deck
+  `bundle-adventurer`, `pet-griffin`, `gold-65000`), `assets/emblem.svg` crest, and the `css/home.css`
+  primitives (`.hm-body` tokens, `.hm-hero-brand`, `.hm-btn`, `hmRise`). No new artwork was added.
+
+### Not changed
+
+- Catalogue data and honest states: 19 products across 6 categories; retired pets and the Mystery Box still have
+  no product card; Hyper Pet and Cage Pet remain "Price pending — not on sale yet"; Mystery Box stays
+  "Not on sale"; cart still ends at "Checkout not configured" (no payment path added). `css/theme.css`,
+  `css/legacy.css`, `css/home.css`, `js/theme.js`, `js/site-config.js`, `js/home.js`, `index.html` and every
+  other page's navigation/footer are untouched; the cart storage key `pegasus.store.cart.v1` and `?product=`
+  deep links are unchanged.
+
+### Verification (2026-12-24)
+
+Local CDP at 390 / 768 / 1440: 0 horizontal overflow, 0 console errors, single `h1`, reveals fire, sticky rail
+and header states correct, deep link → dialog → add to cart → cart dialog, tag builder sanitising, price-pending
+dialog and mobile drawer all verified; manual replication of the `verify-site.js` rules passes (45 HTML, 87 text
+files, 0 failures). Details in `TESTING.md` §10. Node `verify-site.js`, physical devices and Lighthouse/axe not
+run locally.
+
 ## 2026-12-24 — Gamemodes page redesign: anime-inspired game directory
 
 ### Changed

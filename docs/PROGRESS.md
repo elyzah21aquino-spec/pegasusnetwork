@@ -49,6 +49,7 @@ executed here · **PENDING** = not started / blocked on owner.
 | DC-01 | Commit and push to `main` | DONE | `1ac8dc5` (site, docs, plugin, 005) + `574732a` (exclude `api/`, `*.php` from Pages artifact), pushed 2026-12-21 |
 | DC-02 | Live verification on pegasusnetwork.net | DONE | Actions run `50764350940` on `574732a`: green (LiteBans export, build, deploy). `live.js`: 111/111 checks ok — details in `TESTING.md` §7 |
 | DC-03 | Gamemodes redesign commit, push and live verification | DONE | `d959410`; Actions run `51431777336`: green; live CDP clean at 1440 / 390 — details in `TESTING.md` §9 |
+| STORE-04 | Store pages redesign (`store.html` + 6 category routes, `css/store.css`, `js/store.js` micro-edits) | DONE | Local CDP clean at 390 / 768 / 1440; dialogs, cart, tag builder, deep links; verify rules replicated manually — details in `TESTING.md` §10 (not yet committed / live) |
 
 ## Open owner decisions
 

@@ -219,6 +219,80 @@ group open and `Gamemodes` the only `aria-current="page"` item, and closes back 
 Implemented but NOT executed locally: `node scripts/verify-site.js` (Node unavailable — rules replicated
 manually above); physical devices; Lighthouse/axe (`TST-02` still pending).
 
+## 10. Store pages redesign verification (2026-12-24)
+
+Local CDP runs (headless Chrome, real network, the seven clean URLs served by the static preview server, cookie
+consent accepted before capture):
+
+| Page | Viewport | scrollWidth × height | Overflow X | Console errors / exceptions | Rendered |
+| --- | --- | --- | --- | --- | --- |
+| `/store` | 1440 × 900 | 1440 × 6760 | 0 | 0 / 0 | 6 sections, 19 cards, 2 price-pending |
+| `/store` | 768 × 1024 | 768 × 10120 | 0 | 0 / 0 | 2-column card grid, deck 420 px, copy-IP works |
+| `/store` | 390 × 844 (DPR 2) | 390 × 14020 | 0 | 0 / 0 | 6 sections, 19 cards, rail 763/356 px scrollable |
+| `/store/gold` | 1440 × 900 | — | 0 | 0 / 0 | 1 section, 7 cards |
+| `/store/subscriptions` | 1440 × 900 | — | 0 | 0 / 0 | 1 section, 3 cards |
+| `/store/pets` | 1440 × 900 | — | 0 | 0 / 0 | 1 section, 3 cards, 2 price-pending |
+| `/store/bundles` | 1440 × 900 | — | 0 | 0 / 0 | 1 section, 4 cards |
+| `/store/tags` | 1440 × 900 | — | 0 | 0 / 0 | 1 section, 1 card |
+| `/store/mystery-boxes` | 1440 × 900 | — | 0 | 0 / 0 | 1 section, 1 card (not on sale) |
+
+Each run: `h1Count: 1`, `[data-server-ip]` → `play.pegasuspvp.net`, `#px-year` = 2026, cookie banner accept hides
+it, no broken images after full scroll, `data-reveal` block (the how panel) revealed. Category titles after
+`js/store.js` sync equal the static titles (`Gold Packages — Store — PEGASUSPVP | Minecraft KitPvP`, …,
+`Monthly Subscriptions — Store — …`); header nav, drawer sublink and sticky rail `.is-current` all point at the
+page's own category; `window.scrollY` stays 0 on load at every viewport. The only flagged bounding boxes are the
+decorative `.st-hero-ghost` watermark inside the overflow-hidden hero and links scrolled inside the horizontally
+scrollable rail (not page overflow). No `<del>`/strike-through/discount markup in `#storeSections`; retired pets
+are not rendered; Gold bonuses, bundle prices, subscription tiers, Griffin $15.00 and the Custom Tag $5.00 come
+from the unchanged catalogue.
+
+Note: the 390 px full-page capture at DPR 2 came out blank below ~6,500 px (14,020 CSS px × 2 exceeds the
+headless texture limit). Re-captured as a DPR 1 full page plus DPR 2 viewport/segment shots — all sections,
+cards, the how panel and the footer were present and inspected.
+
+Functional checks (CDP evaluation):
+
+- **Deep link + product dialog**: `/store/pets?product=pet-griffin` opens `#storeProductDialog` (title
+  "Griffin Pet", kicker "Pets", 5 `.px-prod-facts` rows, `#storeDetailAdd` "Add to cart"). Clicking Add shows
+  the toast "Added to cart: Griffin Pet (saved in this browser)"; closing and opening `#storeCartBtn` shows one
+  row (Griffin Pet · Quantity 1 · Pets · $15.00), count chip `1`, "Estimated total $15.00", the
+  "CHECKOUT NOT CONFIGURED" box ("Online checkout is not connected yet, so no payment can be taken…") and
+  buttons CHECKOUT UNAVAILABLE / OPEN SUPPORT CENTER / CLEAR CART.
+- **Price-pending dialog** (`/store/pets?product=pet-hyper`, 390 px DPR 2): "Price pending" note, buy-row button
+  "Price pending — not on sale yet" disabled, no `#storeDetailAdd`.
+- **Tag builder** (`/store/tags?product=custom-tag`): typing `<b>Ember**</b>!` is sanitised to `bEmberb`,
+  preview line `[bEmberb] Player123` recoloured to Crimson (`rgb(228, 92, 101)`), `#storeDetailAdd` present.
+- **Mystery Box**: "Artwork unavailable" placeholder, `Not on sale` disabled button, section note present;
+  hero deck shows the dashed locked card ("Not on sale yet").
+- **Sticky rail**: at 1440 scrollY 1500 the header has `.is-scrolled` (bottom 69 px) and `#storeCatbar` sits at
+  top 78 px, left 100 px, width 1240 px over the cards. Selecting `Browse the catalogue` scrolls the page to
+  the catalogue with the first kicker at 246 px, below the rail bottom (188 px).
+- **Mobile rail / page load**: `js/store.js` no longer calls `scrollIntoView` — before the fix page load jumped
+  to `scrollY = 218`; after it `scrollY = 0` on `/store` and `/store/pets`, and on `/store/pets` the rail is
+  scrolled 211 px so `Pets` is centred.
+- **Mobile drawer** (390, `/store/pets`): burger sets `aria-expanded="true"`, drawer 351 px wide, only the Store
+  group open (`Store:true, Server:false, Support:false`), `Pets` the only current sublink.
+- **Copy IP**: footer `[data-copy-ip]` adds `.is-copied`, headless denies the clipboard so the shared fallback
+  shows the IP as the label and `#toast` "Server IP: play.pegasuspvp.net".
+
+Findings fixed during QA: (1) the sticky rail was wrapped in its own `div.hm-wrap`, limiting its sticky range —
+the nav is now a direct child of `.st-rail` centred with auto margins; (2) `syncCatbar`'s `scrollIntoView`
+scrolled the whole page down on mobile — replaced with horizontal `scrollLeft` centring; (3) `#storeSections`
+got `scroll-margin-top` so the hero anchor clears header + rail; (4) the balance pill's "Log in" link restyled
+gold; (5) `js/store.js` title suffix updated to `PEGASUSPVP | Minecraft KitPvP`, subscriptions label
+`Monthly Subscriptions`, detail description and missing-art colors moved to the warm palette.
+
+Manual replication of `scripts/verify-site.js` rules (Node unavailable on host — Perl port of the same checks):
+45 HTML pages, 87 text files, 0 failures (lang, title, description, `theme-color` `#0A0809`, single `<h1>`, all
+local references resolve; IP single-source, 0 `peasuspvp` typos; palette tokens; static backdrop; manifest;
+0 secret matches). JSON-LD on all seven pages parses as `Organization` + `WebSite` + `CollectionPage` with
+`url` equal to the page canonical; HTML tag balance check passes; `PEGASUSNETWORK` no longer appears in any
+store page. `css/theme.css`, `css/legacy.css`, `css/home.css`, `js/theme.js`, `js/site-config.js`, `js/home.js`,
+`index.html` untouched (`git diff`).
+
+Not executed locally: `node scripts/verify-site.js`, physical devices, Lighthouse/axe (`TST-02`), CDP
+`prefers-reduced-motion` emulation (the reduced-motion rule is present in `css/store.css` and was not toggled).
+
 ## Reproducing
 
 ```bash

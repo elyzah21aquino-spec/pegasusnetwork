@@ -58,6 +58,11 @@ Raw full-resolution masters stay outside the repository.
 Retired pets and the Mystery Box have **no** artwork and no card on the storefront (Mystery Box page shows an
 honest "not on sale" state without a product illustration).
 
+The redesigned store heroes reuse these SVGs decoratively in a card deck (gold packages, subscription tiers,
+pets, bundles and the custom tag on their own pages; the store home mixes `bundle-adventurer`, `pet-griffin`
+and `gold-65000`). The Mystery Box hero shows a dashed locked placeholder card instead of artwork. No new
+artwork was added for the store redesign; the SVGs are lazy-loaded with explicit dimensions in the deck.
+
 ## Authoring rules followed
 
 - `viewBox` + `role="img"`/`aria-hidden` set per context; no external references, fonts or scripts.
