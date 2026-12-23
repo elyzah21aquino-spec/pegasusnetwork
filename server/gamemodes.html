@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gamemodes — PEGASUSNETWORK | Minecraft PvP</title>
-<meta name="description" content="PegasusPvP game modes: custom KitPvP on classic PvP foundations, with quests, progression and unique armor abilities planned.">
+<title>Gamemodes — PEGASUSPVP | Minecraft KitPvP</title>
+<meta name="description" content="PEGASUSPVP game modes: custom KitPvP on classic PvP foundations, with quests, progression and unique armor abilities planned.">
 <meta name="theme-color" content="#0A0809">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -15,170 +15,36 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="canonical" href="https://pegasusnetwork.net/server/gamemodes">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="PEGASUSNETWORK">
-<meta property="og:title" content="Gamemodes — PEGASUSNETWORK | Minecraft PvP">
-<meta property="og:description" content="PegasusPvP game modes: custom KitPvP on classic PvP foundations, with quests, progression and unique armor abilities planned.">
+<meta property="og:site_name" content="PEGASUSPVP">
+<meta property="og:title" content="Gamemodes — PEGASUSPVP | Minecraft KitPvP">
+<meta property="og:description" content="PEGASUSPVP game modes: custom KitPvP on classic PvP foundations, with quests, progression and unique armor abilities planned.">
 <meta property="og:url" content="https://pegasusnetwork.net/server/gamemodes">
 <meta property="og:image" content="https://pegasusnetwork.net/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gamemodes — PEGASUSNETWORK | Minecraft PvP">
-<meta name="twitter:description" content="PegasusPvP game modes: custom KitPvP on classic PvP foundations, with quests, progression and unique armor abilities planned.">
+<meta name="twitter:title" content="Gamemodes — PEGASUSPVP | Minecraft KitPvP">
+<meta name="twitter:description" content="PEGASUSPVP game modes: custom KitPvP on classic PvP foundations, with quests, progression and unique armor abilities planned.">
 <meta name="twitter:image" content="https://pegasusnetwork.net/assets/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PEGASUSNETWORK","alternateName":"PegasusPvP","url":"https://pegasusnetwork.net/home","logo":"https://pegasusnetwork.net/assets/icons/icon-512.png"},{"@type":"WebSite","name":"PEGASUSNETWORK | Minecraft PvP","url":"https://pegasusnetwork.net/home"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PEGASUSPVP","alternateName":["PegasusPvP","Pegasus Network"],"url":"https://pegasusnetwork.net/home","logo":"https://pegasusnetwork.net/assets/icons/icon-512.png"},{"@type":"WebSite","name":"PEGASUSPVP | GRIND. DOMINATE.","url":"https://pegasusnetwork.net/home"},{"@type":"CollectionPage","name":"Gamemodes — PEGASUSPVP | Minecraft KitPvP","url":"https://pegasusnetwork.net/server/gamemodes","description":"PEGASUSPVP game modes: custom KitPvP on classic PvP foundations, with quests, progression and unique armor abilities planned.","isPartOf":{"@type":"WebSite","name":"PEGASUSPVP | GRIND. DOMINATE.","url":"https://pegasusnetwork.net/home"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/home/kitpvp-duel.jpg" imagesrcset="/assets/home/kitpvp-duel-560.jpg 560w, /assets/home/kitpvp-duel.jpg 900w" imagesizes="(max-width: 980px) 100vw, 424px" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/legacy.css">
 <link rel="stylesheet" href="/css/theme.css">
-<style id="pegasus-glass-gamemode-overrides">
-    .portal-frame {
-      border: 1px solid rgba(184, 194, 210, .32);
-      border-radius: 12px;
-      padding: 8px;
-      background: linear-gradient(140deg, rgba(151, 164, 184, .30), rgba(21, 24, 32, .94) 13%, rgba(8, 10, 15, .98) 86%, rgba(140, 151, 169, .26));
-      box-shadow: 0 20px 54px rgba(0,0,0,.58), inset 0 1px 0 rgba(255,255,255,.16);
-    }
-    .portal-frame::before, .portal-frame::after { display:none; }
-    .portal-inner.games-page.games-grid-only {
-      min-height: 0;
-      padding: clamp(24px, 4vw, 46px);
-      overflow: hidden;
-      border: 1px solid rgba(210, 220, 235, .12);
-      border-radius: 9px;
-      background:
-        radial-gradient(ellipse at 8% 0%, rgba(133, 145, 167, .13), transparent 35%),
-        radial-gradient(ellipse at 96% 100%, rgba(165, 42, 57, .10), transparent 38%),
-        linear-gradient(145deg, rgba(20, 23, 30, .98), rgba(8, 10, 15, .99) 62%, rgba(15, 16, 22, .98));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.07), inset 0 0 60px rgba(0,0,0,.35);
-    }
-    .games-grid-only::before {
-      content:""; position:absolute; inset:0; pointer-events:none; opacity:.27;
-      background-image: linear-gradient(rgba(255,255,255,.026) 1px, transparent 1px), linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px);
-      background-size: 44px 44px;
-      mask-image: linear-gradient(to bottom, #000, transparent 90%);
-    }
-    .games-grid-only .mode-directory { position:relative; z-index:1; width:min(1220px,100%); margin:0 auto; }
-    .games-grid-only .directory-heading {
-      position:relative; display:flex; justify-content:center; align-items:center;
-      margin:0 0 24px; padding:0 0 17px; text-align:center;
-      border-bottom:1px solid rgba(216, 224, 237, .15);
-    }
-    .games-grid-only .directory-heading::after {
-      content:""; position:absolute; bottom:-1px; left:50%; width:min(210px,45%); height:1px;
-      transform:translateX(-50%); background:linear-gradient(90deg,transparent,rgba(224,190,126,.78),transparent);
-      box-shadow:0 0 15px rgba(224,190,126,.28);
-    }
-    .games-grid-only .directory-heading h1 {
-      margin:0; color:#f2f3f6; font:800 clamp(21px,2.4vw,30px)/1.12 Inter,"Segoe UI",Arial,sans-serif;
-      letter-spacing:.035em; text-shadow:0 3px 22px rgba(0,0,0,.6);
-    }
-    .games-grid-only .mode-tile-grid {
-      display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px;
-      max-width:1220px; margin:0 auto;
-    }
-    .games-grid-only .mode-tile {
-      position:relative; isolation:isolate; overflow:hidden; min-width:0;
-      display:grid; grid-template-columns:minmax(0,1fr) 62px; grid-template-rows:1fr;
-      align-items:center; gap:6px 13px; min-height:104px; padding:14px 15px;
-      border:1px solid rgba(202,214,232,.20); border-radius:9px;
-      background:linear-gradient(128deg,rgba(75,84,101,.30),rgba(35,40,51,.42) 42%,rgba(17,20,28,.76));
-      -webkit-backdrop-filter:blur(18px) saturate(135%); backdrop-filter:blur(18px) saturate(135%);
-      box-shadow:0 9px 22px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.105),inset 0 -1px 0 rgba(0,0,0,.24);
-      transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;
-    }
-    .games-grid-only .mode-tile::before {
-      content:""; position:absolute; z-index:0; inset:0; pointer-events:none;
-      background:linear-gradient(112deg,rgba(255,255,255,.10),transparent 24%,transparent 72%,rgba(255,255,255,.035));
-      opacity:.8;
-    }
-    .games-grid-only .mode-tile::after {
-      content:""; position:absolute; z-index:0; top:-65%; left:-25%; width:38%; height:230%;
-      transform:rotate(25deg); pointer-events:none; opacity:.16;
-      background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
-      transition:left .45s ease;
-    }
-    .games-grid-only .mode-tile:hover {
-      transform:translateY(-4px); border-color:rgba(222,197,151,.50);
-      background:linear-gradient(128deg,rgba(102,105,116,.37),rgba(45,47,58,.56) 45%,rgba(22,24,33,.86));
-      box-shadow:0 15px 32px rgba(0,0,0,.35),0 0 24px rgba(198,171,126,.08),inset 0 1px 0 rgba(255,255,255,.17);
-    }
-    .games-grid-only .mode-tile:hover::after { left:110%; }
-    .games-grid-only .mode-tile-featured {
-      border-color:rgba(232,194,123,.72);
-      background:linear-gradient(128deg,rgba(139,105,53,.48),rgba(82,66,48,.42) 45%,rgba(28,26,27,.88));
-      box-shadow:0 10px 28px rgba(0,0,0,.28),0 0 25px rgba(221,177,97,.10),inset 0 1px 0 rgba(255,238,196,.20);
-    }
-    .games-grid-only .mode-tile-featured:hover { border-color:rgba(255,222,164,.92); box-shadow:0 16px 34px rgba(0,0,0,.38),0 0 28px rgba(221,177,97,.15),inset 0 1px 0 rgba(255,238,196,.25); }
-    .games-grid-only .tile-icon {
-      position:relative; z-index:1; grid-column:2; grid-row:1; justify-self:end;
-      display:grid; place-items:center; width:62px; height:62px;
-      border:1px solid rgba(220,226,238,.28); border-radius:7px;
-      color:#e5d0a6; background:linear-gradient(145deg,rgba(201,210,224,.19),rgba(66,76,93,.18) 48%,rgba(17,20,29,.64));
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 0 17px rgba(255,255,255,.035),0 7px 16px rgba(0,0,0,.25);
-      font:34px/1 Georgia,serif; text-shadow:0 0 19px rgba(231,197,135,.32);
-    }
-    .games-grid-only .mode-tile-featured .tile-icon {
-      color:#fff0c5; border-color:rgba(255,224,170,.64);
-      background:linear-gradient(145deg,rgba(214,174,104,.55),rgba(93,68,40,.68) 52%,rgba(37,29,24,.9));
-      box-shadow:inset 0 1px 0 rgba(255,245,218,.36),0 0 23px rgba(218,173,97,.14),0 7px 16px rgba(0,0,0,.28);
-    }
-    .games-grid-only .tile-copy { position:relative; z-index:1; grid-column:1; grid-row:1; min-width:0; display:grid; align-items:center; }
-    .games-grid-only .mode-tile { grid-template-rows:1fr; min-height:102px; }
-    .games-grid-only .tile-copy b { overflow:hidden; color:#f1f1f3; font:750 15px/1.15 Inter,"Segoe UI",Arial,sans-serif; text-overflow:ellipsis; white-space:nowrap; }
-    .games-grid-only .mode-tile-featured .tile-copy b { color:#ffe2aa; }
-    .games-grid-only .tile-copy small { overflow:hidden; color:#aeb4bf; font:11px/1.3 Inter,"Segoe UI",Arial,sans-serif; text-overflow:ellipsis; white-space:nowrap; }
-    .games-grid-only .tile-status { grid-column:1; grid-row:2; color:#b7b6b2; font:800 8px/1.2 Inter,"Segoe UI",Arial,sans-serif; letter-spacing:.17em; }
-    .games-grid-only .mode-tile-featured .tile-status { color:#f1cb87; }
-    @media (min-width:901px) {
-      .games-grid-only .mode-tile:nth-child(17) { grid-column:2; }
-    }
-    @media (max-width:900px) {
-      .games-grid-only .mode-tile-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; }
-      .games-grid-only .mode-tile:nth-child(19) { grid-column:2; }
-    }
-    @media (max-width:680px) {
-      .portal-inner.games-page.games-grid-only { padding:23px 17px 27px; }
-      .games-grid-only .mode-tile-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-      .games-grid-only .mode-tile:nth-child(19) { grid-column:1 / -1; width:calc(50% - 5px); justify-self:center; }
-      .games-grid-only .mode-tile { grid-template-columns:minmax(0,1fr) 52px; grid-template-rows:1fr; min-height:88px; padding:11px; gap:5px 8px; }
-      .games-grid-only .tile-icon { width:52px; height:52px; font-size:29px; }
-      .games-grid-only .tile-copy b { font-size:13px; }
-      .games-grid-only .tile-copy small { font-size:9px; }
-    }
-    @media (max-width:420px) {
-      .portal-inner.games-page.games-grid-only { padding:20px 12px 23px; }
-      .games-grid-only .mode-tile-grid { grid-template-columns:1fr; gap:9px; }
-      .games-grid-only .mode-tile:nth-child(19) { grid-column:auto; width:100%; }
-      .games-grid-only .mode-tile { min-height:82px; grid-template-columns:minmax(0,1fr) 50px; grid-template-rows:1fr; padding:10px 13px; }
-      .games-grid-only .tile-icon { width:50px; height:50px; }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      .games-grid-only .mode-tile,.games-grid-only .mode-tile::after { transition:none; }
-      .games-grid-only .mode-tile:hover { transform:none; }
-    }
-  </style>
+<link rel="stylesheet" href="/css/home.css">
+<link rel="stylesheet" href="/css/gamemodes.css">
 </head>
-<body class="px-body" data-page="gamemodes">
+<body class="px-body hm-body" data-page="gamemodes">
 <a class="px-skip" href="#main">Skip to content</a>
 <div class="px-bg" aria-hidden="true">
   <div class="px-orb px-orb-a"></div>
   <div class="px-orb px-orb-b"></div>
   <div class="px-orb px-orb-c"></div>
   <div class="px-stars"></div>
-  <canvas class="px-snow" id="px-snow"></canvas>
-</div>
-<div class="px-holiday" id="px-holiday">
-  <div class="px-holiday-in">
-    <span class="px-holiday-tag" id="px-holiday-tag">❄ Christmas on PegasusPvP</span>
-    <span class="px-holiday-text" id="px-holiday-text">Winter has come to the network — festive theme, <strong>Pegasus Gold</strong> packs and Pegasus Guard.</span>
-    <a class="px-holiday-link" id="px-holiday-link" href="/store">Visit the Store <span aria-hidden="true">→</span></a>
-    <button class="px-holiday-close" id="px-holiday-close" type="button" aria-label="Dismiss holiday banner">×</button>
-  </div>
 </div>
 <header class="px-header" id="px-header">
-  <div class="px-lights" aria-hidden="true"><svg viewBox="0 0 900 26" preserveAspectRatio="none" focusable="false"><path d="M0 8 Q225 26 450 16 T900 8" fill="none" stroke="rgba(214,170,75,.55)" stroke-width="1.5"/><circle class="px-bulb" cx="60" cy="14" r="5.2" fill="#F5D77B" style="animation-delay:0.00s"/><circle class="px-bulb" cx="132" cy="16" r="5.2" fill="#E45C65" style="animation-delay:0.31s"/><circle class="px-bulb" cx="204" cy="18" r="5.2" fill="#FFFFFF" style="animation-delay:0.62s"/><circle class="px-bulb" cx="276" cy="20" r="5.2" fill="#D6AA4B" style="animation-delay:0.93s"/><circle class="px-bulb" cx="348" cy="21" r="5.2" fill="#F5D77B" style="animation-delay:1.24s"/><circle class="px-bulb" cx="420" cy="22" r="5.2" fill="#E45C65" style="animation-delay:1.55s"/><circle class="px-bulb" cx="492" cy="22" r="5.2" fill="#FFFFFF" style="animation-delay:1.86s"/><circle class="px-bulb" cx="564" cy="21" r="5.2" fill="#D6AA4B" style="animation-delay:2.17s"/><circle class="px-bulb" cx="636" cy="20" r="5.2" fill="#F5D77B" style="animation-delay:2.48s"/><circle class="px-bulb" cx="708" cy="18" r="5.2" fill="#E45C65" style="animation-delay:2.79s"/><circle class="px-bulb" cx="780" cy="16" r="5.2" fill="#FFFFFF" style="animation-delay:3.10s"/><circle class="px-bulb" cx="852" cy="14" r="5.2" fill="#D6AA4B" style="animation-delay:3.41s"/></svg></div>
   <div class="px-header-in">
     <a class="px-brand" href="/home" aria-label="PegasusPvP home"><img class="px-crest" src="/assets/branding/emblem.svg" width="38" height="38" alt="" aria-hidden="true" decoding="async"><span class="px-brand-text"><strong>PEGASUS</strong><em>PVP</em></span></a>
     <nav class="px-nav" id="px-nav" aria-label="Main navigation"><a class="px-nav-link" data-nav="home" href="/home">Home</a><div class="px-nav-group" data-group="store"><button class="px-nav-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-toggle="store">Store<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="px-menu" role="menu" aria-label="Store"><a class="px-menu-link" data-nav="store" href="/store"><span class="px-menu-label">All Products</span><span class="px-menu-desc">Everything in the marketplace</span></a><a class="px-menu-link" data-nav="store-gold" href="/store/gold"><span class="px-menu-label">Gold Packages</span><span class="px-menu-desc">Pegasus Gold packs</span></a><a class="px-menu-link" data-nav="store-subscriptions" href="/store/subscriptions"><span class="px-menu-label">Monthly Subscriptions</span><span class="px-menu-desc">Ongoing perks every month</span></a><a class="px-menu-link" data-nav="store-pets" href="/store/pets"><span class="px-menu-label">Pets</span><span class="px-menu-desc">Legendary companions</span></a><a class="px-menu-link" data-nav="store-bundles" href="/store/bundles"><span class="px-menu-label">Bundles</span><span class="px-menu-desc">Curated reward bundles</span></a><a class="px-menu-link" data-nav="store-tags" href="/store/tags"><span class="px-menu-label">Custom Tags</span><span class="px-menu-desc">Stand out in chat</span></a><a class="px-menu-link" data-nav="store-mystery-boxes" href="/store/mystery-boxes"><span class="px-menu-label">Mystery Boxes</span><span class="px-menu-desc">Open one and see</span></a></div></div><div class="px-nav-group is-current" data-group="server"><button class="px-nav-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-toggle="server">Server<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="px-menu" role="menu" aria-label="Server"><a class="px-menu-link is-current" data-nav="gamemodes" href="/server/gamemodes" aria-current="page"><span class="px-menu-label">Gamemodes</span><span class="px-menu-desc">KitPvP &amp; the network</span></a><a class="px-menu-link" data-nav="rules" href="/rules"><span class="px-menu-label">Rules</span><span class="px-menu-desc">Community rules &amp; policies</span></a><a class="px-menu-link" data-nav="staff" href="/staff"><span class="px-menu-label">Staff</span><span class="px-menu-desc">Meet the team</span></a><a class="px-menu-link" data-nav="leaderboards" href="/leaderboards"><span class="px-menu-label">Leaderboards</span><span class="px-menu-desc">The Hall of Fame</span></a></div></div><a class="px-nav-link" data-nav="punishments" href="/punishments">Punishments</a><div class="px-nav-group" data-group="support"><button class="px-nav-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-toggle="support">Support<svg class="px-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="px-menu" role="menu" aria-label="Support"><a class="px-menu-link" data-nav="support" href="/support"><span class="px-menu-label">Support Center</span><span class="px-menu-desc">Tickets &amp; help routes</span></a><a class="px-menu-link" data-nav="appeal" href="/support/appeal"><span class="px-menu-label">Punishment Appeals</span><span class="px-menu-desc">Request a review of a punishment</span></a><a class="px-menu-link" data-nav="report" href="/support/report"><span class="px-menu-label">Player Reports</span><span class="px-menu-desc">Report a player with evidence</span></a><a class="px-menu-link" data-nav="staff-applications" href="/staff-applications"><span class="px-menu-label">Staff Applications</span><span class="px-menu-desc">Apply to join the team</span></a><a class="px-menu-link" data-nav="faq" href="/faq"><span class="px-menu-label">FAQ</span><span class="px-menu-desc">Answers to common questions</span></a><a class="px-menu-link" data-nav="player" href="/player"><span class="px-menu-label">Player Profiles</span><span class="px-menu-desc">Look up a player profile</span></a><a class="px-menu-link" data-nav="discord" href="https://discord.gg/eZhw6eMF7N" target="_blank" rel="noopener noreferrer"><span class="px-menu-label">Discord <span class="px-ext" aria-hidden="true">↗</span></span><span class="px-menu-desc">Join the community server</span></a></div></div><a class="px-nav-link" data-nav="guard" href="/guard">Pegasus Guard</a><a class="px-nav-link" data-nav="client" href="/client">Pegasus Client <span class="px-soon-tag">Coming soon</span></a></nav>
@@ -218,73 +84,364 @@
     <button class="px-btn px-btn-crimson" type="button" data-auth="user" data-px-logout hidden>Log out</button>
   </div>
 </aside>
-<main class="px-main" id="main">
-<div class="portal-frame pg-page">
-<header class="pg-hero"><span class="pg-kicker">PEGASUS NETWORK / GAME DIRECTORY</span><h1>Enter the arena. Prove your skill.</h1><p>One focused experience: custom PegasusPvP KitPvP. Fight, improve, and dominate the battlefield.</p><button class="pg-btn" data-copy-ip="" type="button">Copy server IP</button></header>
-<div class="pg-heading"><div><span class="pg-kicker">CURRENT GAME</span><h2>Game Modes</h2><p>KitPvP is the only currently featured game mode. More adventures will be announced when they are ready.</p></div><span class="pg-badge crimson">1 ACTIVE MODE</span></div>
-<section class="pg-panel" data-searchable=""><div class="pg-panel-body pg-grid-2" style="align-items:center"><div><span class="pg-kicker">AVAILABLE GAMEMODE / 01</span><h2 style="margin:10px 0;color:#f4f5f7;font-size:28px">KITPVP</h2><p class="pg-muted">Experience custom PegasusPvP KitPvP, where players compete, fight, grind, improve their skills, and dominate the battlefield. Discover a custom PvP experience designed for competitive players.</p><div class="forum-actions"><span class="pg-badge">Custom PvP</span><span class="pg-badge">Competitive</span><span class="pg-badge crimson">Available</span></div><button class="pg-btn" data-copy-ip="" style="margin-top:18px" type="button">Copy play.pegasuspvp.net</button></div><div style="display:grid;place-items:center;min-height:200px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:radial-gradient(circle at 50% 40%,rgba(189,52,69,.2),transparent 60%),#0c0e12"><div style="text-align:center"><div style="font-size:64px;color:#d6d9df;text-shadow:0 0 35px rgba(189,52,69,.2)">♞</div><strong style="font-size:12px;letter-spacing:.18em;color:#e5e7ec">PEGASUS NETWORK</strong><p class="pg-muted">Official network identity</p></div></div></div></section>
-<section class="pg-grid-3" aria-label="Upcoming game modes" style="margin-top:16px"><article class="pg-panel pg-panel-body"><span class="pg-badge">COMING SOON</span><h3>New Adventures</h3><p class="pg-muted">A new game mode is being prepared. Details will be announced when confirmed.</p></article><article class="pg-panel pg-panel-body"><span class="pg-badge">COMING SOON</span><h3>More Challenges</h3><p class="pg-muted">Future experiences will be revealed through official announcements.</p></article><article class="pg-panel pg-panel-body"><span class="pg-badge">COMING SOON</span><h3>More to Explore</h3><p class="pg-muted">Stay tuned for future Pegasus Network updates.</p></article></section>
-<div class="pg-grid-3" style="margin-top:16px"><div class="pg-stat"><strong>Gameplay</strong><span>Competitive custom KitPvP battles.</span></div><div class="pg-stat"><strong>One active gamemode</strong><span>KitPvP is the only currently available mode.</span></div><div class="pg-stat"><strong>Server address</strong><span>play.pegasuspvp.net · copy the address to connect when the server is available.</span></div></div>
-<p class="pg-muted" style="margin-top:16px">Additional game modes are coming soon. Only KitPvP is presented as currently available; no unavailable mode is advertised as playable.</p>
-</div>
-</main>
-<footer class="px-footer" id="px-footer">
-  <div class="px-footer-in">
-    <div class="px-footer-brand">
-      <a class="px-brand px-brand-footer" href="/home" aria-label="PegasusPvP home"><img class="px-crest" src="/assets/branding/emblem.svg" width="38" height="38" alt="" aria-hidden="true" decoding="async"><span class="px-brand-text"><strong>PEGASUS</strong><em>PVP</em></span></a>
-      <p>Fast KitPvP. Real rankings. A network built to compete.</p>
-      <div class="px-footer-ip"><span>Server IP</span><code id="px-footer-ip">play.pegasuspvp.net</code><button class="px-mini-btn" type="button" data-copy-ip>Copy</button></div>
-      <a class="px-footer-discord" href="https://discord.gg/eZhw6eMF7N" target="_blank" rel="noopener noreferrer">Join our Discord <span aria-hidden="true">↗</span></a>
+
+<main class="px-main hm-main" id="main">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="gm-hero" id="hero" aria-labelledby="heroTitle">
+    <div class="gm-hero-stage" aria-hidden="true">
+      <div class="gm-hero-ghost">Modes</div>
+      <canvas class="hm-hero-embers" id="hmEmbers"></canvas>
+      <div class="hm-hero-spot" id="hmSpot"></div>
+      <div class="hm-hero-rail" lang="ja">ゲームディレクトリ</div>
     </div>
-    <div class="px-footer-col">
+
+    <div class="gm-hero-in">
+      <div class="gm-hero-grid">
+        <div class="gm-hero-copy">
+          <div class="hm-hero-brand">
+            <img class="hm-hero-crest" src="/assets/branding/emblem.svg" width="46" height="46" alt="">
+            <span class="hm-hero-wordmark">PEGASUS<em>PVP</em></span>
+            <span class="hm-hero-jp" lang="ja">ゲームモード</span>
+          </div>
+
+          <h1 class="gm-hero-title" id="heroTitle">
+            <span class="gm-hero-line1">Enter the arena.</span>
+            <span class="gm-hero-line2">Prove your skill.</span>
+          </h1>
+
+          <p class="gm-hero-lead">One focused experience: <strong>custom PegasusPvP KitPvP</strong>. Fight, improve, and dominate the battlefield.</p>
+
+          <div class="gm-hero-cta">
+            <button class="hm-btn hm-btn-gold hm-btn-xl" type="button" data-copy-ip aria-label="Copy server IP">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M5.5 15.5h-1a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-copy-label>Copy Server IP</span>
+            </button>
+            <a class="hm-btn hm-btn-ghost hm-btn-xl" href="#current">
+              <span>Explore the mode</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div class="hm-hero-status">
+            <div class="hm-live" id="serverStatusCard" data-state="loading" role="status" aria-live="polite">
+              <span class="hm-live-dot" aria-hidden="true"></span>
+              <span class="hm-live-text" id="serverStatusText">Checking server status…</span>
+              <span class="hm-live-meta" id="serverStatusMeta" hidden></span>
+            </div>
+            <a class="hm-hero-discord" href="https://discord.gg/eZhw6eMF7N" target="_blank" rel="noopener noreferrer">Join the Discord <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <p class="hm-hero-note">KitPvP is the only currently featured game mode. More adventures will be announced when they are ready.</p>
+        </div>
+
+        <figure class="gm-hero-art">
+          <div class="gm-hero-artclip">
+            <img src="/assets/home/kitpvp-duel-560.jpg" srcset="/assets/home/kitpvp-duel-560.jpg 560w, /assets/home/kitpvp-duel.jpg 900w" sizes="(max-width: 980px) 100vw, 424px" width="900" height="1125" alt="Anime key art of two armored warriors clashing glowing swords above a burning voxel citadel under a red moon" fetchpriority="high" decoding="async">
+          </div>
+          <span class="gm-hero-ribbon"><b>01</b> Mode <span class="gm-chip-open">Available</span></span>
+          <figcaption class="gm-hero-caption"><span lang="ja">キットPvP</span><strong>KitPvP</strong></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <a class="hm-scroll" href="#current" aria-label="Scroll to the current game mode">
+      <span class="hm-scroll-text">Explore</span>
+      <span class="hm-scroll-line" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <!-- ============================== 01 CURRENT GAME ============================== -->
+  <section class="gm-section gm-current" id="current" aria-labelledby="currentTitle">
+    <div class="hm-wrap">
+      <div class="gm-head">
+        <div class="gm-head-copy">
+          <div class="hm-eyebrow" data-reveal>
+            <span class="hm-eyebrow-num">01</span>
+            <span class="hm-eyebrow-line" aria-hidden="true"></span>
+            <span class="hm-eyebrow-jp" lang="ja">現在のモード</span>
+            <span class="hm-eyebrow-text">Current Game</span>
+          </div>
+          <h2 id="currentTitle" class="hm-h2" data-reveal>One mode. <em>All in.</em></h2>
+          <p class="hm-lead" data-reveal>KitPvP is the only currently featured game mode. More adventures will be announced when they are ready.</p>
+        </div>
+        <div class="gm-seal" role="img" aria-label="1 active mode" data-reveal="right">
+          <span class="gm-seal-in" aria-hidden="true">
+            <span class="gm-seal-num">1</span>
+            <span class="gm-seal-txt">Active<br>mode</span>
+          </span>
+        </div>
+      </div>
+
+      <article class="gm-mode" id="kitpvp" data-reveal>
+        <div class="gm-mode-body">
+          <span class="gm-mode-kicker"><span>Available gamemode</span><span class="gm-mode-slash" aria-hidden="true">/</span><span>01</span></span>
+          <h3 class="gm-mode-title">Kit<span>PvP</span></h3>
+          <p class="gm-mode-desc">Experience custom PegasusPvP KitPvP, where players compete, fight, grind, improve their skills, and dominate the battlefield. Discover a custom PvP experience designed for competitive players.</p>
+          <div class="gm-mode-tags">
+            <span class="hm-chip">Custom PvP</span>
+            <span class="hm-chip">Competitive</span>
+            <span class="gm-chip-open">Available</span>
+          </div>
+          <div class="gm-mode-actions">
+            <button class="hm-btn hm-btn-gold" type="button" data-copy-ip>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M5.5 15.5h-1a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-copy-label>Copy play.pegasuspvp.net</span>
+            </button>
+            <a class="hm-btn hm-btn-ghost" href="/rules">Read the rules</a>
+          </div>
+        </div>
+        <div class="gm-mode-plate" aria-hidden="true">
+          <span class="gm-mode-ring"></span>
+          <img class="gm-mode-crest" src="/assets/branding/emblem.svg" width="120" height="120" alt="" decoding="async">
+          <span class="gm-mode-plate-num">01</span>
+          <span class="gm-mode-plate-jp" lang="ja">決闘</span>
+          <span class="gm-mode-plate-tag"><i></i>Available</span>
+        </div>
+      </article>
+
+      <dl class="gm-facts" data-reveal>
+        <div class="gm-fact">
+          <dt>Gameplay</dt>
+          <dd>Competitive custom KitPvP battles.</dd>
+        </div>
+        <div class="gm-fact">
+          <dt>One active gamemode</dt>
+          <dd>KitPvP is the only currently available mode.</dd>
+        </div>
+        <div class="gm-fact gm-fact-ip">
+          <dt>Server address</dt>
+          <dd>
+            <span class="gm-fact-ip-row">
+              <code data-server-ip>play.pegasuspvp.net</code>
+              <button type="button" data-copy-ip aria-label="Copy server IP"><span data-copy-label>Copy</span></button>
+            </span>
+            <small>Copy the address to connect when the server is available.</small>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================== 02 INSIDE KITPVP ============================== -->
+  <section class="gm-section gm-systems" id="systems" aria-labelledby="systemsTitle">
+    <div class="hm-wrap">
+      <div class="hm-sec-head" data-reveal>
+        <div class="hm-eyebrow">
+          <span class="hm-eyebrow-num">02</span>
+          <span class="hm-eyebrow-line" aria-hidden="true"></span>
+          <span class="hm-eyebrow-jp" lang="ja">キットPvP</span>
+          <span class="hm-eyebrow-text">Inside KitPvP</span>
+        </div>
+        <h2 id="systemsTitle" class="hm-h2">Built on <em>classic foundations.</em></h2>
+        <p class="hm-lead">Custom KitPvP on classic PvP foundations — with quests, progression and unique armor abilities planned.</p>
+      </div>
+
+      <div class="gm-pillars">
+        <article class="gm-pillar is-core" data-reveal>
+          <div class="gm-pillar-top">
+            <span class="hm-feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" y1="14" x2="9" y2="18"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="3" y1="19" x2="5" y2="21"/></svg></span>
+            <span class="hm-feat-idx">01</span>
+          </div>
+          <h3>Custom Kits</h3>
+          <p>Choose your kit, step into the arena and fight for every inch of ground.</p>
+          <div class="gm-pillar-foot">
+            <span class="hm-chip hm-chip-red">In development</span>
+            <span class="gm-pillar-jp" lang="ja" aria-hidden="true">装備</span>
+          </div>
+        </article>
+
+        <article class="gm-pillar" data-reveal>
+          <div class="gm-pillar-top">
+            <span class="hm-feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg></span>
+            <span class="hm-feat-idx">02</span>
+          </div>
+          <h3>Classic PvP</h3>
+          <p>A gameplay foundation inspired by the fast, skill-based feel of Minecraft 1.8.9 combat.</p>
+          <div class="gm-pillar-foot">
+            <span class="hm-chip">Planned</span>
+            <span class="gm-pillar-jp" lang="ja" aria-hidden="true">剣</span>
+          </div>
+        </article>
+
+        <article class="gm-pillar" data-reveal>
+          <div class="gm-pillar-top">
+            <span class="hm-feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h11a2 2 0 0 1 2 2v11a3 3 0 0 1-3 3H6a2 2 0 0 1-2-2v-2h13"/><path d="M8 8h8M8 12h6"/></svg></span>
+            <span class="hm-feat-idx">03</span>
+          </div>
+          <h3>Quests &amp; Progression</h3>
+          <p>Challenges and rewards designed to give every battle a purpose and every session a next goal.</p>
+          <div class="gm-pillar-foot">
+            <span class="hm-chip">Planned</span>
+            <span class="gm-pillar-jp" lang="ja" aria-hidden="true">試練</span>
+          </div>
+        </article>
+
+        <article class="gm-pillar" data-reveal>
+          <div class="gm-pillar-top">
+            <span class="hm-feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 5.5v5.5c0 4.6-2.9 7.6-7 9.5-4.1-1.9-7-4.9-7-9.5V5.5L12 3Z"/><path d="m12 8 2.5 2.5L12 13l-2.5-2.5L12 8Z"/></svg></span>
+            <span class="hm-feat-idx">04</span>
+          </div>
+          <h3>Unique Armor Abilities</h3>
+          <p>Special set abilities planned as part of the progression experience — gear that changes how you fight.</p>
+          <div class="gm-pillar-foot">
+            <span class="hm-chip">Planned</span>
+            <span class="gm-pillar-jp" lang="ja" aria-hidden="true">鎧</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 03 FUTURE MODES ============================== -->
+  <section class="gm-section gm-future" id="upcoming" aria-labelledby="futureTitle">
+    <div class="hm-wrap">
+      <div class="gm-future-band" data-reveal>
+        <div class="gm-future-bg" aria-hidden="true">
+          <img src="/assets/home/world-landscape-860.jpg" srcset="/assets/home/world-landscape-860.jpg 860w, /assets/home/world-landscape.jpg 1280w" sizes="(max-width: 1280px) 96vw, 1240px" width="1280" height="853" loading="lazy" decoding="async" alt="">
+        </div>
+        <div class="gm-future-in">
+          <div class="hm-eyebrow">
+            <span class="hm-eyebrow-num">03</span>
+            <span class="hm-eyebrow-line" aria-hidden="true"></span>
+            <span class="hm-eyebrow-jp" lang="ja">今後のモード</span>
+            <span class="hm-eyebrow-text">Future Modes</span>
+          </div>
+          <h2 id="futureTitle" class="hm-h2">More adventures <em>on the horizon.</em></h2>
+          <p class="hm-lead">A new game mode is being prepared. Details will be announced when confirmed.</p>
+        </div>
+      </div>
+
+      <div class="gm-slots">
+        <article class="gm-slot" data-reveal>
+          <div class="gm-slot-top">
+            <span class="gm-slot-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+            <span class="gm-slot-num" aria-hidden="true">02</span>
+          </div>
+          <span class="hm-chip">Coming soon</span>
+          <h3>New Adventures</h3>
+          <p>A new game mode is being prepared. Details will be announced when confirmed.</p>
+          <span class="gm-slot-state">Not playable yet</span>
+        </article>
+
+        <article class="gm-slot" data-reveal>
+          <div class="gm-slot-top">
+            <span class="gm-slot-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+            <span class="gm-slot-num" aria-hidden="true">03</span>
+          </div>
+          <span class="hm-chip">Coming soon</span>
+          <h3>More Challenges</h3>
+          <p>Future experiences will be revealed through official announcements.</p>
+          <span class="gm-slot-state">Not playable yet</span>
+        </article>
+
+        <article class="gm-slot" data-reveal>
+          <div class="gm-slot-top">
+            <span class="gm-slot-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+            <span class="gm-slot-num" aria-hidden="true">04</span>
+          </div>
+          <span class="hm-chip">Coming soon</span>
+          <h3>More to Explore</h3>
+          <p>Stay tuned for future Pegasus Network updates.</p>
+          <span class="gm-slot-state">Not playable yet</span>
+        </article>
+      </div>
+
+      <p class="gm-note" data-reveal>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <span>Additional game modes are coming soon. Only KitPvP is presented as currently available; no unavailable mode is advertised as playable.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================== 04 CONNECT ============================== -->
+  <section class="gm-section gm-connect-sec" id="connect" aria-labelledby="connectTitle">
+    <div class="hm-wrap">
+      <div class="gm-connect" data-reveal>
+        <span class="gm-connect-jp" lang="ja" aria-hidden="true">参戦</span>
+        <div class="gm-connect-copy">
+          <div class="hm-eyebrow">
+            <span class="hm-eyebrow-num">04</span>
+            <span class="hm-eyebrow-line" aria-hidden="true"></span>
+            <span class="hm-eyebrow-jp" lang="ja">参戦</span>
+            <span class="hm-eyebrow-text">Enter the Arena</span>
+          </div>
+          <h2 id="connectTitle" class="hm-h2">Ready when <em>you are.</em></h2>
+          <p class="hm-lead">Minecraft: Java Edition. Copy the address to connect when the server is available — the opening date will be announced on Discord only when it is official.</p>
+        </div>
+        <div class="gm-connect-side">
+          <div class="gm-connect-addr">
+            <span class="gm-join-label">Server Address · Java Edition</span>
+            <code data-server-ip>play.pegasuspvp.net</code>
+          </div>
+          <div class="gm-connect-actions">
+            <button class="hm-btn hm-btn-gold" type="button" data-copy-ip>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M5.5 15.5h-1a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-copy-label>Copy Server IP</span>
+            </button>
+            <a class="hm-btn hm-btn-ghost" href="https://discord.gg/eZhw6eMF7N" target="_blank" rel="noopener noreferrer">Opening announcement <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="gm-connect-links">
+            <a class="hm-link-arrow" href="/rules">Server rules <span aria-hidden="true">→</span></a>
+            <a class="hm-link-arrow" href="/leaderboards">Hall of Fame <span aria-hidden="true">→</span></a>
+            <a class="hm-link-arrow" href="/support">Support center <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="hm-footer" id="px-footer">
+  <div class="hm-wrap hm-footer-top">
+    <div class="hm-footer-brand">
+      <a class="hm-footer-logo" href="/home" aria-label="PegasusPvP home">
+        <img src="/assets/branding/emblem.svg" width="42" height="42" alt="" aria-hidden="true" decoding="async">
+        <span>PEGASUS<em>PVP</em></span>
+      </a>
+      <p>Fast KitPvP. Real rankings. A network built to compete.</p>
+      <div class="hm-footer-ip">
+        <span>Server IP</span>
+        <code data-server-ip>play.pegasuspvp.net</code>
+        <button type="button" data-copy-ip><span data-copy-label>Copy</span></button>
+      </div>
+    </div>
+    <nav class="hm-footer-col" aria-label="Play">
+      <h2>Play</h2>
+      <a href="/server/gamemodes">Gamemodes</a>
+      <a href="/leaderboards">Hall of Fame</a>
+      <a href="/rules">Rules</a>
+      <a href="/punishments">Punishments</a>
+      <a href="/staff">Staff</a>
+    </nav>
+    <nav class="hm-footer-col" aria-label="Store">
       <h2>Store</h2>
       <a href="/store">All Products</a>
       <a href="/store/gold">Gold Packages</a>
       <a href="/store/subscriptions">Subscriptions</a>
       <a href="/store/pets">Pets</a>
       <a href="/store/bundles">Bundles</a>
-      <a href="/store/tags">Custom Tags</a>
-      <a href="/store/mystery-boxes">Mystery Boxes</a>
-    </div>
-    <div class="px-footer-col">
-      <h2>Server</h2>
-      <a href="/server/gamemodes">Gamemodes</a>
-      <a href="/rules">Rules</a>
-      <a href="/staff">Staff</a>
-      <a href="/leaderboards">Leaderboards</a>
-      <a href="/punishments">Punishments</a>
-    </div>
-    <div class="px-footer-col">
-      <h2>Support</h2>
+    </nav>
+    <nav class="hm-footer-col" aria-label="Community">
+      <h2>Community</h2>
+      <a href="https://discord.gg/eZhw6eMF7N" target="_blank" rel="noopener noreferrer">Discord ↗</a>
       <a href="/support">Support Center</a>
       <a href="/support/appeal">Punishment Appeals</a>
-      <a href="/support/report">Player Reports</a>
-      <a href="/staff-applications">Staff Applications</a>
       <a href="/faq">FAQ</a>
-      <a href="/player">Player Profiles</a>
-    </div>
-    <div class="px-footer-col">
-      <h2>More</h2>
       <a href="/guard">Pegasus Guard</a>
-      <a href="/client">Pegasus Client <span class="px-soon-tag">Soon</span></a>
-      <a href="/login">Log in / Register</a>
-      <a href="/admin">Admin Dashboard</a>
-      <a href="https://discord.gg/eZhw6eMF7N" target="_blank" rel="noopener noreferrer">Discord ↗</a>
-    </div>
+    </nav>
   </div>
-  <div class="px-footer-bottom">
-    <div class="px-footer-legal">
-      <span>© <span id="px-year">2026</span> PegasusPvP · Pegasus Network. All rights reserved.</span>
-      <nav class="px-footer-legal-links" aria-label="Legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a><a href="/credits">Credits</a><a href="/support">Support</a></nav>
-      <span class="px-footer-disclaimer">PEGASUSNETWORK is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.</span>
+  <div class="hm-wrap hm-footer-bottom">
+    <div class="hm-footer-legal">
+      <span>© <span id="px-year">2026</span> PEGASUSPVP · Pegasus Network. All rights reserved.</span>
+      <nav class="hm-footer-legal-links" aria-label="Legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a><a href="/credits">Credits</a></nav>
+      <span class="hm-footer-disclaimer">PEGASUSPVP is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.</span>
     </div>
-    <div class="px-festive-controls" role="group" aria-label="Festive settings">
-      <button class="px-snow-toggle" id="px-snow-toggle" type="button" aria-pressed="true" title="Toggle snowfall">❄ Snow: on</button>
-      <button class="px-snow-toggle px-sound-toggle" id="px-sound-toggle" type="button" aria-pressed="false" title="Toggle festive sound (starts muted)">♪ Festive sound: off</button>
-      <label class="px-sound-vol-wrap" for="px-sound-vol"><span class="px-sr-only">Festive sound volume</span><input class="px-sound-vol" id="px-sound-vol" type="range" min="0" max="100" step="5" value="15" aria-label="Festive sound volume" disabled></label>
-    </div>
+    <a class="hm-footer-top-link" href="#hero">Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
+
 <div aria-live="polite" class="toast" id="toast" role="status"></div>
 <section aria-label="Cookie preferences" class="cookie-banner" hidden id="cookieBanner">
 <div class="cookie-content">
@@ -298,12 +455,10 @@
 </section>
 <script defer src="/js/site-config.js"></script>
 <script defer src="/js/theme.js"></script>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script defer src="/js/supabase-config.js"></script>
 <script defer src="/js/supabase-client.js"></script>
-<script defer src="/js/site-core.js"></script>
 <script defer src="/js/pegasus-auth-bridge.js"></script>
-<script defer src="/js/pegasus-ui.js"></script>
+<script defer src="/js/home.js"></script>
 </body>
 </html>

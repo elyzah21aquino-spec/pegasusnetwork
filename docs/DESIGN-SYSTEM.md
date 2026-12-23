@@ -3,8 +3,10 @@
 Dark MMORPG-inspired "Pegasus" theme (warm obsidian, antique gold, crimson) layered over the legacy stylesheet
 bundle. Tokens live at the top of `css/theme.css`; seasonal and page-layer rules are appended to the same file
 under "REDESIGN LAYER (v3)". `css/legacy.css` is loaded first for older `pg-*` components and its palette is
-overridden through the `--pg-*` / `--gold*` variables in `:root`. The homepage has its own scoped layer in
-`css/home.css` (see "Homepage layer" below).
+overridden through the `--pg-*` / `--gold*` variables in `:root`. The anime layer lives in `css/home.css`
+(`.hm-*` primitives, homepage sections, shared footer) and is loaded by both `home.html` and
+`server/gamemodes.html`; the gamemodes page adds its own layer in `css/gamemodes.css` (see "Homepage layer" and
+"Gamemodes page layer" below).
 
 ## Palette (CSS custom properties)
 
@@ -71,9 +73,11 @@ copy-IP buttons, live status checks, footer addresses and page copy. Do not hard
 
 ## Homepage layer (`css/home.css`, `js/home.js`)
 
-Loaded only by `home.html`, after `legacy.css` + `theme.css`. Rules are scoped to `.hm-*` and
-`body[data-page="home"]`; the redesign keeps the shared shell (header, drawer, auth bridge, toast, cookie banner)
-and the seasonal layer untouched.
+Loaded by `home.html` and `server/gamemodes.html` (the gamemodes page uses the shared `.hm-*` primitives and the
+`.hm-footer`, plus its own `css/gamemodes.css`). Rules are scoped to `.hm-*` and `body[data-page="home"]`; the
+redesign keeps the shared shell (header, drawer, auth bridge, toast, cookie banner) and the seasonal layer
+untouched. `js/home.js` runs unchanged on both pages — every block (intro veil, live status, embers, pointer
+spotlight/parallax, feature-card glow) is skipped when its elements are absent.
 
 - **Type**: Bebas Neue (`.hm-hero-title`, `.hm-h2`, `--hm-display`), Shippori Mincho for Japanese accents
   (`--hm-jp`), Cinzel / Inter from the shared system. Local accents: `--hm-red #C8303F`, `--hm-red-hi #E0454F`,
@@ -102,6 +106,47 @@ and the seasonal layer untouched.
     throttled, fine pointers only;
   - feature-card cursor glow (`--mx`/`--my` on `.hm-feat`);
   - reveal-on-scroll via the shared `[data-reveal]` observer (homepage adds `left`/`right` variants).
+
+## Gamemodes page layer (`css/gamemodes.css`)
+
+Loaded only by `server/gamemodes.html`, after `css/home.css`. Every rule is scoped to `.gm-*` classes or
+`body[data-page="gamemodes"]`; `home.css` supplies the shared `.hm-*` primitives (buttons, eyebrow, h2, lead,
+chips, live pill, footer, scroll cue, `hmRise` keyframes). The page keeps `data-page="gamemodes"`, the shared
+header/drawer (Server group current, Gamemodes `aria-current="page"`), the shared scripts and the `.hm-footer`.
+
+- **Header**: `body[data-page="gamemodes"] .px-header` mirrors the homepage's transparent-over-hero header and
+  gains the solid `.is-scrolled` state (blurred `rgba(10, 8, 9, .88)` bar) after 10 px of scroll (`theme.js`).
+- **Hero** `#hero.gm-hero`: `gm-hero-stage` (crimson/gold radial washes, dotted grid, outlined `MODES` ghost
+  word, the shared `#hmEmbers` canvas, `#hmSpot` spotlight and vertical JP rail `ゲームディレクトリ`).
+  `.gm-hero-grid` is two columns (copy / figure) on desktop: single `<h1>` `Enter the arena.` (white, crimson
+  skew bar after the period) / `Prove your skill.` (gold gradient), lead, gold `Copy Server IP` button
+  (`[data-copy-ip]`), ghost `Explore the mode ↓` anchor to `#current`, the shared `.hm-live` status pill
+  (`#serverStatusCard` → mcstatus.io via `js/home.js`) + Discord link, honesty note, and the `kitpvp-duel`
+  figure (4:5, offset gold frame `::before`, ribbon `01 Mode · Available`, caption `キットPvP / KitPvP`, subtle
+  parallax via `--pa-x/--pa-y`). Copy children rise with `hmRise`; the figure uses `gmArtIn`.
+- **01 Current game** `#current.gm-current`: heading + rotated `gm-seal` (`1 Active mode`), the featured
+  `article.gm-mode#kitpvp` panel (body: `Available gamemode / 01`, `KitPvP` display title, description, chips
+  `Custom PvP` / `Competitive` / `Available`, `Copy play.pegasuspvp.net` + `Read the rules`; plate: grid
+  background, ring, `emblem.svg` crest, outlined `01`, `決闘`, `Available` tag) and the `gm-facts` `<dl>`
+  (Gameplay / One active gamemode / Server address with `[data-server-ip]` `code`, inline `[data-copy-ip]`
+  button and caption).
+- **02 Inside KitPvP** `#systems.gm-systems`: four `gm-pillar` cards (Custom Kits — In development; Classic PvP,
+  Quests & Progression, Unique Armor Abilities — Planned) using `.hm-feat-ico` / `.hm-feat-idx`, a `hm-chip`
+  status and a low-opacity kanji watermark (`装備 剣 試練 鎧`).
+- **03 Future modes** `#upcoming.gm-future`: `gm-future-band` with the `world-landscape` illustration under a
+  dark-left veil, eyebrow/heading/lead, then `gm-slots` (three dashed `gm-slot` cards numbered 02–04 with lock
+  icon, `Coming soon` chip, title, copy and bottom-aligned `Not playable yet` state) overlapping the band's
+  bottom edge, followed by the honesty `gm-note`.
+- **04 Connect** `#connect.gm-connect-sec`: `gm-connect` panel with `参戦` watermark, `Ready when you are.`,
+  the server-address block, `Copy Server IP` + `Opening announcement ↗` and the `hm-link-arrow` links
+  (Server rules, Hall of Fame, Support center).
+- **Status chip** `.gm-chip-open`: green-tinted `Available` marker with a glowing dot (hero ribbon, featured
+  mode tags). `prefers-reduced-motion: reduce` disables hero entrances, parallax on the figure, hover lifts and
+  transitions.
+- **Responsive**: ≤1080 pillars 2×2; ≤980 hero stacks (figure centred, max 430 px), featured panel stacks with
+  the plate as a centred horizontal strip, facts 1-col, slots 1-col max 640 px, connect stacks; ≤680 full-width
+  hero buttons, figure becomes 16:11, seal shrinks, headings step down, slots overlap −28 px; ≤400 the address
+  row wraps when the copy label shows the IP.
 
 ## Seasonal layer
 
@@ -171,3 +216,17 @@ Each run also confirmed a single `<h1>`, `#hm-intro` dismissed (`.is-done`), all
 revealed after scrolling, no broken or pending images, webfonts loaded, `[data-server-ip]` synced to
 `play.pegasuspvp.net`, copy-button `aria-label`s updated, the Copy IP button toggling `.is-copied` with toast
 feedback, and the live status pill resolving `online` ("1 / 2026 players online · Paper 26.2") from mcstatus.io.
+
+Gamemodes redesign verification (2026-12-24, headless Chrome via CDP with device emulation, real network):
+
+| Viewport | scrollWidth | Horizontal overflow | Console errors / exceptions | Reveals |
+| --- | --- | --- | --- | --- |
+| 390 × 844 (mobile, DPR 2) | 390 (height 6345) | none | none | 17/17 |
+| 768 × 1024 | 768 (height 5642) | none | none | 17/17 |
+| 1440 × 900 | 1440 (height 4525) | none | none | 17/17 |
+
+Each run also confirmed a single `<h1>` ("Enter the arena. / Prove your skill."), no broken or pending images,
+`[data-server-ip]` synced to `play.pegasuspvp.net` in 3 places (hero copy uses `[data-copy-ip]` only), copy
+`aria-label`s upgraded to "Copy server IP play.pegasuspvp.net" on all 5 buttons, and the live status pill
+resolving `online` ("1 / 2026 players online · Paper 26.2") from mcstatus.io. The hero figure and the
+future-modes band reuse the homepage illustrations (`kitpvp-duel`, `world-landscape`).

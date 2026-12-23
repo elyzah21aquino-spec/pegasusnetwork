@@ -157,6 +157,52 @@ accepts and hides; Copy IP toggles `.is-copied` + toast; `#px-year` = 2026. `css
 Not covered: physical devices; Lighthouse/axe (`TST-02` still pending); `node scripts/verify-site.js` could
 not be executed here (Node unavailable) — its rules were replicated manually and pass.
 
+## 9. Gamemodes page redesign verification (2026-12-24)
+
+Local CDP runs (headless Chrome, real network, `server/gamemodes.html` served via the same static preview server
+with clean URLs, cookie consent accepted before capture):
+
+| Viewport | scrollWidth × height | Overflow X | Console errors / exceptions | Reveals |
+| --- | --- | --- | --- | --- |
+| 390 × 844 (mobile emulation, DPR 2) | 390 × 6345 | 0 | 0 / 0 | 17/17 |
+| 768 × 1024 | 768 × 5642 | 0 | 0 / 0 | 17/17 |
+| 1440 × 900 | 1440 × 4525 | 0 | 0 / 0 | 17/17 |
+
+Each run: `h1Count: 1` (`Enter the arena. / Prove your skill.`), no broken/pending images after full scroll,
+`[data-server-ip]` synced to `play.pegasuspvp.net` in 3 places (facts row, connect panel, footer),
+5 `[data-copy-ip]` buttons all carrying `aria-label="Copy server IP play.pegasuspvp.net"`, Bebas Neue / Cinzel
+loaded, and `#serverStatusCard` → `data-state="online"` ("1 / 2026 players online · Paper 26.2", meta
+"Paper 26.2") from mcstatus.io. The only flagged bounding box is the decorative `div.gm-hero-ghost` watermark
+inside the overflow-hidden hero stage (not scrollable overflow).
+
+Functional checks (CDP evaluation):
+
+- Copy IP: clicking the hero copy button adds `.is-copied`, shows `#toast` ("Server IP: play.pegasuspvp.net" —
+  headless denies `navigator.clipboard`, so the shared `theme.js` fallback branch runs and the label shows the
+  IP; on HTTPS the same code shows "Copied!"), label reverts after 1.8 s. The facts-row copy button does the
+  same and wraps to a second line at 390 px (row 312×74 inside the 358 px card, no overflow).
+- Header: `position: fixed`; scrolling to 700 px adds `.is-scrolled` to `#px-header`.
+- Mobile drawer (390): burger sets `aria-expanded="true"`, drawer opens at 351 px wide (left 39 px), the
+  Server group is open and `Gamemodes` is the only `aria-current="page"` item; close button hides it and resets
+  `aria-expanded="false"`.
+- Cookie banner: accepting hides it (`hidden: true`, `pegasus.cookie-choice.v1 = 'accepted'`).
+
+Manual replication of `scripts/verify-site.js` rules (Node unavailable on host):
+
+- `server/gamemodes.html`: `lang="en"`, title, ≥10-char description, `theme-color` `#0A0809`, exactly one
+  `<h1>`, canonical `https://pegasusnetwork.net/server/gamemodes`; all references checked — 112 total, 98 local,
+  0 broken, 0 `.html` internal links, no duplicate ids.
+- Typo scan across the repo: `play.peasuspvp.net` → 0 real matches (only the detector regex in
+  `scripts/verify-site.js`). Secret patterns on the changed files → 0 matches.
+- `css/theme.css`, `css/legacy.css`, `js/theme.js`, `js/site-config.js`, `index.html` untouched (`git diff`).
+
+Screenshots were inspected at 1440 (hero, current, systems, future, connect + footer), 768 (hero, current,
+future) and 390 (five full-page segments). Findings fixed during QA: future-mode card footers were not aligned
+when copy length differed → `.gm-slot-state` now uses `margin-top: auto`.
+
+Implemented but NOT executed locally: `node scripts/verify-site.js` (Node unavailable — rules replicated
+manually above); physical devices; Lighthouse/axe (`TST-02` still pending).
+
 ## Reproducing
 
 ```bash

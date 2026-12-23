@@ -1,6 +1,7 @@
-/* PEGASUSPVP homepage: live server status from mcstatus.io, hero ember particles,
-   pointer spotlight + parallax and feature-card glow. Never fakes data — every
-   number shown comes from the public status API for play.pegasuspvp.net. */
+/* PEGASUSPVP anime layer (homepage + /server/gamemodes): live server status from
+   mcstatus.io, hero ember particles, pointer spotlight + parallax and feature-card
+   glow. Never fakes data — every number shown comes from the public status API for
+   play.pegasuspvp.net. Each block is skipped when its elements are absent. */
 (() => {
   'use strict';
 

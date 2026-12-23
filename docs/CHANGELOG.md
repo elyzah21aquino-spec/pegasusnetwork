@@ -1,5 +1,56 @@
 # Changelog
 
+## 2026-12-24 — Gamemodes page redesign: anime-inspired game directory
+
+### Changed
+
+- **Gamemodes page (`server/gamemodes.html`) rebuilt** in the homepage's anime-inspired identity. The legacy
+  `pg-*` glass directory and its inline `<style>` block are replaced by: a cinematic hero (`Enter the arena. /
+  Prove your skill.`) with the preloaded `kitpvp-duel` figure, ribbon, gold IP button, live status pill and
+  Discord link; **01 Current Game** – `One mode. All in.` with an active-mode seal, the featured `KitPvP` panel
+  (`Available gamemode / 01`, crest plate `決闘`, chips, copy + rules buttons) and a three-item facts row
+  (Gameplay / One active gamemode / Server address with inline copy); **02 Inside KitPvP** – four pillars on the
+  same honest roadmap wording (Custom Kits `In development`; Classic PvP, Quests & Progression, Unique Armor
+  Abilities `Planned`); **03 Future Modes** – `world-landscape` band + three locked `Coming soon` slots
+  (New Adventures, More Challenges, More to Explore) each marked `Not playable yet`, plus the honesty note;
+  **04 Connect** – `Ready when you are.` panel with address, copy button, Discord link and quick links. All
+  original copy (hero line, featured-mode description, upcoming cards, facts, note) is preserved.
+- **Shared anime layer**: `css/home.css` is now loaded by both `home.html` and `server/gamemodes.html`; the page
+  reuses the `.hm-*` primitives (buttons, eyebrow, h2, lead, chips, live pill, scroll cue) and the `.hm-footer`,
+  and loads the new **`css/gamemodes.css`** for everything `.gm-*` / `body[data-page="gamemodes"]` (hero,
+  featured panel, seal, pillars, future band/slots, connect panel, responsive + reduced-motion rules).
+- **Scripts**: the page now loads the same set as the homepage (`site-config`, `theme`, Supabase UMD +
+  `supabase-config`, `supabase-client`, `pegasus-auth-bridge`, `home.js`). The legacy `site-core.js` and
+  `pegasus-ui.js` are no longer loaded here; `js/home.js` gained only a comment update and runs unchanged
+  (hero embers/spotlight/parallax + live mcstatus.io status use the same element ids; absent blocks are skipped).
+- **Header & footer**: the server group stays current and `Gamemodes` keeps `aria-current="page"` in the desktop
+  nav and the mobile drawer (Server group open). The `.px-footer` and festive controls on this page are replaced
+  by the shared `.hm-footer` (Play / Store / Community columns, server IP copy, legal links, disclaimer).
+- **SEO/meta**: title `Gamemodes — PEGASUSPVP | Minecraft KitPvP`, brand `PEGASUSPVP` in OG/Twitter/JSON-LD, and
+  a `CollectionPage` node added to the JSON-LD graph. Canonical URL is unchanged
+  (`https://pegasusnetwork.net/server/gamemodes`).
+
+### Reused assets
+
+- `/assets/home/kitpvp-duel(.jpg|-560.jpg)` as the hero figure (preloaded) and
+  `/assets/home/world-landscape(.jpg|-860.jpg)` as the future-modes band background; `emblem.svg` for the crest
+  plate. No new artwork was added.
+
+### Not changed
+
+- `css/theme.css`, `css/legacy.css`, `js/theme.js`, `js/site-config.js`, `index.html`, the root redirect stubs,
+  navigation markup on other pages, sitemap, and every other route.
+
+### Verification (2026-12-24)
+
+Local headless Chrome via CDP (real network): 390×844 (DPR 2), 768×1024 and 1440×900 — 0 px horizontal
+overflow, 0 console errors / exceptions, single `<h1>`, 17/17 `[data-reveal]` blocks revealed after scroll, no
+broken or pending images, live status `online` ("1 / 2026 players online · Paper 26.2"), `data-server-ip` synced
+(3 places), 5 copy buttons labelled, header `.is-scrolled` on scroll, copy click sets `.is-copied` + toast,
+mobile drawer opens/closes with Server group + Gamemodes current. `scripts/verify-site.js` rules were replicated
+manually (Node unavailable on host): structure/links OK (112 refs, 98 local, 0 broken), 0 IP typos, 0 secret
+matches. Details in `TESTING.md` §9.
+
 ## 2026-12-24 — Homepage redesign: anime-inspired PEGASUSPVP identity
 
 ### Changed
