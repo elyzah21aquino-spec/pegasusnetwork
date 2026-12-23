@@ -44,10 +44,11 @@ executed here · **PENDING** = not started / blocked on owner.
 | PH2-04 | Responsive homepage verification 360 / 768 / 1280 / 1920 + link check | DONE | CDP probe + Perl linkcheck 3430 refs, 0 broken |
 | PH2-05 | `scripts/verify-site.js` + `npm run verify` | DONE (NOT TESTED) | Node unavailable on host; equivalent Perl/grep checks passed |
 | HOME-01 | Anime-inspired homepage redesign (`home.html`, `css/home.css`, `js/home.js`, `assets/home/`) | DONE | Commit `7553dcb`; local + live CDP clean at 390 / 768 / 1440 — details in `TESTING.md` §8 |
-| GAME-01 | Gamemodes page redesign (`server/gamemodes.html`, `css/gamemodes.css`, shared `css/home.css` + `js/home.js`) | DONE | Local CDP clean at 390 / 768 / 1440; verify rules replicated manually — details in `TESTING.md` §9 |
+| GAME-01 | Gamemodes page redesign (`server/gamemodes.html`, `css/gamemodes.css`, shared `css/home.css` + `js/home.js`) | DONE | Commit `d959410`; local CDP clean at 390 / 768 / 1440; verify rules replicated manually; live on pegasusnetwork.net — details in `TESTING.md` §9 |
 | TST-02 | Lighthouse / axe automated audit | PENDING (NOT TESTED) | No local Chrome extension/Lighthouse accessible in harness |
 | DC-01 | Commit and push to `main` | DONE | `1ac8dc5` (site, docs, plugin, 005) + `574732a` (exclude `api/`, `*.php` from Pages artifact), pushed 2026-12-21 |
 | DC-02 | Live verification on pegasusnetwork.net | DONE | Actions run `50764350940` on `574732a`: green (LiteBans export, build, deploy). `live.js`: 111/111 checks ok — details in `TESTING.md` §7 |
+| DC-03 | Gamemodes redesign commit, push and live verification | DONE | `d959410`; Actions run `51431777336`: green; live CDP clean at 1440 / 390 — details in `TESTING.md` §9 |
 
 ## Open owner decisions
 

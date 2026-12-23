@@ -51,6 +51,14 @@ mobile drawer opens/closes with Server group + Gamemodes current. `scripts/verif
 manually (Node unavailable on host): structure/links OK (112 refs, 98 local, 0 broken), 0 IP typos, 0 secret
 matches. Details in `TESTING.md` §9.
 
+**Live deployment:** commit `d959410` pushed to `main`; GitHub Actions run `51431777336` completed successfully.
+`https://pegasusnetwork.net/server/gamemodes` serves the new build (HTTP 200, title `Gamemodes — PEGASUSPVP |
+Minecraft KitPvP`; `css/gamemodes.css`, `css/home.css`, `js/home.js` and the homepage illustrations all HTTP
+200). Live CDP checks at 1440×900 (page height 4525 px) and 390×844 DPR 2 (6345 px): 0 px horizontal overflow,
+0 console errors / exceptions, 17/17 reveals, live status `online` ("1 / 2026 players online · Paper 26.2"),
+header `.is-scrolled`, copy IP `.is-copied` + toast, cookie accept, mobile drawer with Server group open and
+Gamemodes current. Details in `TESTING.md` §9.
+
 ## 2026-12-24 — Homepage redesign: anime-inspired PEGASUSPVP identity
 
 ### Changed

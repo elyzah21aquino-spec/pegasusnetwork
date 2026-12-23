@@ -200,6 +200,22 @@ Screenshots were inspected at 1440 (hero, current, systems, future, connect + fo
 future) and 390 (five full-page segments). Findings fixed during QA: future-mode card footers were not aligned
 when copy length differed → `.gm-slot-state` now uses `margin-top: auto`.
 
+Live (after push, 2026-12-24, `https://pegasusnetwork.net/server/gamemodes`): commit `d959410`, Actions run
+`51431777336` completed successfully (checkout, install, LiteBans export, build, deploy). HTTP 200 for the page
+(35,746 B, title `Gamemodes — PEGASUSPVP | Minecraft KitPvP`, `data-page="gamemodes"`, hero copy, `gm-connect`,
+`New Adventures`), `css/gamemodes.css` (27,941 B), `css/home.css` (42,735 B), `js/home.js` (12,032 B),
+`assets/home/kitpvp-duel.jpg` / `kitpvp-duel-560.jpg`, `assets/home/world-landscape.jpg` /
+`world-landscape-860.jpg`, and `/data/punishments.json` (7,886 B, unaffected). Live CDP runs with real network:
+1440×900 → 1440×4525 and 390×844 (mobile emulation, DPR 2) → 390×6345, 0 px overflow, 0 console errors /
+exceptions, 17/17 reveals, single `<h1>` (`Enter the arena. / Prove your skill.`), 5 copy-button `aria-label`s,
+`[data-server-ip]` → `play.pegasuspvp.net`, Bebas Neue / Cinzel loaded, `#serverStatusCard` `online`
+("1 / 2026 players online · Paper 26.2") from mcstatus.io. Functional checks on the live page: header gains
+`.is-scrolled` at 700 px; clicking the hero copy button adds `.is-copied`, swaps the label (headless Chrome
+denies the clipboard write even on HTTPS, so the shared `theme.js` fallback branch shows the IP and `#toast`
+"Server IP: play.pegasuspvp.net"); cookie banner accept hides it and stores `pegasus.cookie-choice.v1 =
+'accepted'`; `#px-year` = 2026; mobile drawer opens (`aria-expanded="true"`, 351 px wide) with only the Server
+group open and `Gamemodes` the only `aria-current="page"` item, and closes back to `aria-expanded="false"`.
+
 Implemented but NOT executed locally: `node scripts/verify-site.js` (Node unavailable — rules replicated
 manually above); physical devices; Lighthouse/axe (`TST-02` still pending).
 
