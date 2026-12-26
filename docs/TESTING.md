@@ -403,6 +403,25 @@ Executed and passed:
       with the expected request body → Audit tab (entry heading, raw action pill, order code, reason,
       metadata JSON, action filter sends `actionFilter`).
 
+### Live verification — 2026-12-26 (pegasusnetwork.net)
+
+- Commit `104bb7c` ("Rebuild the PEGASUS GUARD pages, order flow and admin dashboard") pushed to `main`;
+  Actions run **51940920091** ("Deploy website") completed with `success`.
+- `verify-p8-live.js` (outside the repo, same harness folder): **111 checks passed, 0 failed** against
+  `https://pegasusnetwork.net`:
+  - **HTTP**: `/guard`, `/guard/purchase`, `/guard/license`, `/guard/download`, `/admin/guard`, `/faq`,
+    `/client` → 200 HTML with the expected titles/markers (`$10 USD`, "One PC License", tagline, feature
+    names, `noindex` on `/admin/guard`); `/css/guard.css` and the five `js/guard-*.js` → 200;
+    `/js/guard.js` → 404; `/sitemap.xml` lists `/guard`, `/guard/purchase`, `/guard/license`,
+    `/guard/download` and not `/admin/guard`; `/robots.txt` disallows `/admin`. No old `$150` /
+    "Download Free" / "Premium licence" wording on `/guard`, `/faq`, `/client`.
+  - **Headless Chrome** at 1440×900 and 390×844 on the seven pages (14 loads, real network, the deployed
+    empty `js/supabase-config.js`): title + single `<h1>`, no horizontal overflow, zero console errors or
+    exceptions, `css/guard.css` applied on the Guard pages, tagline rendered on `/guard`, and the
+    empty-config states (purchase offline notice with hidden form; admin "not connected yet" gate with the
+    app hidden).
+- Not live-tested (config still empty): any request to the Edge Functions, admin sign-in, order creation.
+
 NOT executed / not covered:
 
 - **Live backend**: the Edge Functions in the `PegasusGuard` repository were not deployed and no Supabase

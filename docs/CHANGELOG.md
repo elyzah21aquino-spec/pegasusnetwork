@@ -50,6 +50,8 @@
   shipped empty file they show "licensing server not connected" instead of failing silently.
 - Verification: `scripts/verify-site.js` OK (49 HTML pages, 0 failures); headless Chrome harness against
   stubbed Edge Function responses 290/290 — see `TESTING.md` §11. Live backend not tested.
+- Live on pegasusnetwork.net: commit `104bb7c`, Actions run `51940920091` green; `verify-p8-live.js`
+  111/111 (HTTP markers + headless Chrome at 1440×900 and 390×844, empty-config states included).
 
 ## 2026-12-24 — Store pages redesign: anime-inspired marketplace
 
