@@ -17,7 +17,7 @@ repository root.
 | --- | --- | --- |
 | `*.html`, `store/`, `support/`, `server/`, `leaderboards/` | Pages (clean URLs: `/store/gold` → `store/gold.html`) | yes |
 | `css/`, `js/`, `assets/` | Styles, scripts, artwork | yes |
-| `downloads/` | Pegasus Guard installer | yes |
+| `downloads/` | `PegasusGuard-Update.json` release manifest read by "Check for updates" in the app; also the legacy public `PegasusGuard-1.0.0-Setup.msi` (kept until the owner confirms removal) | yes |
 | `data/` | Punishment export produced by the workflow (`punishments.json`) | yes |
 | `api/`, `punishments.php` | Optional legacy PHP API for hosts that run PHP | no (Pages cannot run PHP) |
 | `scripts/` | Node scripts run by GitHub Actions (`export-punishments.js`) | excluded |
