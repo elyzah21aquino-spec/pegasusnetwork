@@ -8,7 +8,7 @@ repository root.
 - Store: `/store` (Gold, Subscriptions, Pets, Bundles, Custom Tags, Mystery Boxes)
 - Hall of Fame: `/leaderboards`
 - Punishment Center: `/punishments` (public LiteBans export, refreshed by the workflow every 10 minutes)
-- Pegasus Guard downloads: `/guard` (Windows installer in `downloads/`)
+- Pegasus Guard: `/guard` (product, $10 USD One PC License), `/guard/purchase` (create an order), `/guard/license` (order status, server countdown, device reset request), `/guard/download` (server-issued protected installer link for verified orders). Staff dashboard: `/admin/guard` (noindex; requires Supabase Auth `app_metadata.guard_admin = true`). Guard pages call the Supabase Edge Functions in the `PegasusGuard` repository — set the public URL and anon key in `js/supabase-config.js`; the installer is delivered by the licensing server, not linked publicly.
 - Support: `/support`, `/support/appeal`, `/support/report`, `/faq`
 
 ## Folders

@@ -22,7 +22,10 @@ executed here · **PENDING** = not started / blocked on owner.
 | STORE-03 | Cart, detail dialogs, deep links, tag builder, honest checkout state | DONE | Probe `store` block |
 | PET-01 | Pet copy/constants in store catalogue and FAQ | DONE | `unit.js` |
 | PET-02 | `minecraft/pegasus-pets` plugin source + unit test source | DONE (NOT TESTED) | Not compiled; `PLUGIN.md` |
-| GUARD-01 | Guard page: free MSI download, Free vs Premium ($150), honest dialog | DONE | Probe `guard-client`; MSI 200 OK, 83.2 MB |
+| GUARD-01 | Guard page: free MSI download, Free vs Premium ($150), honest dialog | SUPERSEDED | Replaced by GUARD-02 on 2026-12-26; old `js/guard.js` removed |
+| GUARD-02 | Phase 8 website: `/guard` product page ($10 USD — One PC License), `/guard/purchase`, `/guard/license`, `/guard/download`, `/admin/guard`, `css/guard.css`, `js/guard-*.js` | DONE (NOT TESTED) | `verify-site.js` OK (49 HTML, 0 failures) + headless Chrome with stubbed Edge Function responses 290/290 — `TESTING.md` §11; **live backend not tested** (functions not deployed, `js/supabase-config.js` empty) |
+| GUARD-03 | Supabase project for Guard: migrations applied, 13 Edge Functions deployed, `GUARD_*` secrets set, `guard_admin` account (`app_metadata.guard_admin = true`), anon key in `js/supabase-config.js`, installer moved to private Storage | PENDING | Owner action — steps in the Phase 8 report / `PegasusGuard/README.md` |
+| GUARD-04 | Online payment provider for PEGASUS GUARD (directive PART 20) | PENDING | Owner must choose (Maya, GCash, PayPal, Stripe or manual bank transfer); manual admin approval works without it |
 | CLIENT-01 | Pegasus Client coming-soon page (no download, no price) | DONE | Probe `guard-client` |
 | SRV-01 | Gamemodes / Rules / Staff / Staff Applications on clean URLs | DONE | Probe matrix |
 | LB-01 | Hall of Fame leaderboards + `/leaderboards/{punished,staff}` + tab switching | DONE | Probe `leaderboards` block |
@@ -63,3 +66,6 @@ executed here · **PENDING** = not started / blocked on owner.
 8. Payment provider for checkout (GCash manual approval, PayMongo, Stripe — none configured).
 9. "Plan" integration details (no access/documentation was provided).
 10. DNS/SSL for `pegasusnetwork.net` is managed by GitHub Pages — verify in GitHub settings, not here.
+11. PEGASUS GUARD payment method (Maya / GCash / PayPal / Stripe / manual bank transfer) — PART 20 blocks
+    payment-gateway integration until chosen. Also: confirm the old public `downloads/PegasusGuard-1.0.0-Setup.msi`
+    should be removed from the repository/site once the installer is in private Supabase Storage.

@@ -339,3 +339,80 @@ Not covered by Phase 2:
 - No real-device / physical mobile browser test; Chrome emulation only.
 - Seasonal `?season=christmas` preview was not re-run after the palette change (JS gating unchanged).
 - Lighthouse/axe not run.
+
+## 11. PEGASUS GUARD website — Phase 8 verification (2026-12-26)
+
+Scope: the PEGASUS GUARD pages and staff dashboard in this repository — `guard.html` (rewritten),
+`guard/purchase.html`, `guard/license.html`, `guard/download.html`, `admin/guard.html`, `css/guard.css`,
+`js/guard-api.js`, `js/guard-purchase.js`, `js/guard-license.js`, `js/guard-download.js`, `js/guard-admin.js`;
+FAQ / Client wording; `sitemap.xml`; `README.md`; removal of the old `js/guard.js`.
+
+Host tooling: Windows 10, Git Bash, Deno 2.9.10 (used as a Node substitute), Chrome (headless, CDP over
+WebSocket). No Node/npm on PATH. The harness lives outside the repository
+(`.qoder/tmp/pg-capture/guardbuild/verify-p8-web.js`).
+
+Executed and passed:
+
+- `scripts/verify-site.js` (run with Deno): `verify-site: OK — 49 HTML pages, 96 text files, 0 failures` —
+  links/assets resolve (including `/guard/purchase`, `/guard/license`, `/guard/download`, `/admin/guard`),
+  single `<h1>`, titles/descriptions, palette, motion, secrets 0.
+- Headless-Chrome harness: **290 checks passed, 0 failed.**
+  - **Layout** at 1440×900, 768×1024 and 390×844 on `/guard`, `/guard/purchase`, `/guard/license`,
+    `/guard/download`, `/admin/guard`, `/faq`, `/client` (21 page loads; real repository config, empty):
+    exactly one `<h1>`, title + description, correct `data-page`, **no horizontal overflow**, no page errors
+    or uncaught exceptions. The five Guard pages load `/css/guard.css` and do not load the removed
+    `/js/guard.js`. `/admin/guard` carries `robots noindex`, has no `aria-current`, and with
+    `js/supabase-config.js` empty its gate says the Guard admin is not connected yet.
+  - **`/guard` product page**: tagline "PROTECT YOUR PC. UNLEASH YOUR PERFORMANCE.", `$10 USD — One PC
+    License`, 6 feature cards (FPS Booster, PC Booster, Internet Booster, Genuine antivirus integration,
+    Gaming launcher, Smart PC diagnostics), 4 how-it-works steps, purchase links; no `$150` / "Download Free"
+    / "Premium licence" wording left.
+  - **`/faq` and `/client`**: new $10 / 30-minute-waiting-period wording present, old wording gone.
+  - **Functional checks ran against stubbed Edge Function responses** (`window.fetch` replaced inside the
+    page via `Page.addScriptToEvaluateOnNewDocument`; `PEGASUS_SUPABASE_CONFIG` and
+    `PEGASUS_SUPABASE_CLIENT` stubbed). **No live Supabase project was contacted.**
+    - Purchase: invalid e-mail and unchecked terms are blocked locally with no request; a 201
+      `create-guard-order` response renders the order card (Order ID, payment/delivery pills, manual-payment
+      notice, `/guard/license?order=…` and `/support` links, ok message); the request is a POST with the
+      anon key in `apikey` and `Authorization` and body `{email}`; a 400 server error and a network failure
+      each show the message and keep the result hidden.
+    - Order status: `?order=pg-abcd-efgh` prefills uppercase; a verified/waiting response
+      (`secondsUntilEligible: 2`) shows the countdown panel (`mm:ss`, server-clock note), "Licence ready: Not
+      yet" and a ghost download link; when the countdown reaches zero the page re-queries
+      `get-guard-order-status` by itself, then shows the issued notice, the gold download link and "Licence
+      ready: Yes — download unlocked" (exactly 2 calls). Pending state shows the waiting notice, no countdown
+      and no gold download link. A 404 `order_not_found` shows the server message and hides the result.
+      Reset form sends `{email, licenseKey, reason}` to `request-guard-reset`, shows the server's generic
+      message and clears the form.
+    - Download: `available:true` renders the link (https, `rel="noopener"`,
+      `referrerpolicy="no-referrer"`, expiry copy, pills) and "Get a fresh link" re-requests;
+      `available:false` + `installer_not_configured` shows the storage-not-connected message and no link;
+      403 `payment_not_verified` shows the error message and guidance card with no link; a non-https
+      (`javascript:`) URL is refused without rendering the anchor.
+    - Admin: signed out → sign-in gate with `/login?redirect=/admin/guard` and no API call; signed in but
+      403 `admin_required` → refused gate, request carried the user's access token as `Authorization: Bearer`
+      and the anon key as `apikey`; 401 → expired-session sign-in gate; admin → overview with 9 stat cards
+      and warn classes, pending reset request → detail view (8 cards, masked key `PG-••••-••••-••••-••••`,
+      hashed fingerprint, reset summary, payment events, e-mail deliveries, audit; plaintext key absent) →
+      back → Orders tab (pills, price) → "Approve payment…" dialog (reason required locally — no request
+      without it; body `{orderId, reason, reference, provider:"manual"}`; toast; list reload) → Licences tab
+      (masked key, Resets 0/2 pill, action buttons) → "Reveal key…" dialog (plaintext shown only there,
+      `audited: yes`, body `{action:"reveal_key", licenseId, reason}`, dialog content cleared on close) →
+      "Reset device…" (toast `Device binding reset — 1 of 2 resets used in 365 days (1 remaining).`),
+      "Resend e-mail…" (toast `Licence e-mail status: queued.`), "Revoke…" (toast `Licence revoked.`) each
+      with the expected request body → Audit tab (entry heading, raw action pill, order code, reason,
+      metadata JSON, action filter sends `actionFilter`).
+
+NOT executed / not covered:
+
+- **Live backend**: the Edge Functions in the `PegasusGuard` repository were not deployed and no Supabase
+  credentials were configured, so every functional check above used stubbed responses. The real flow (real
+  order row → admin approval against the real database → cron issuing the licence → real licence e-mail →
+  signed Storage URL) is **untested from the website**. The backend logic itself is covered by the
+  `PegasusGuard` test suite (37 passed).
+- `js/supabase-config.js` still ships empty. On the deployed site `/guard/purchase` will show the
+  "licensing server is not connected to this website yet" notice and `/admin/guard` the not-connected gate
+  until the project URL and public anon key are added.
+- Real clipboard writes (Copy buttons), real file download of the installer, and other browsers were not
+  exercised.
+- Lighthouse / axe not run.

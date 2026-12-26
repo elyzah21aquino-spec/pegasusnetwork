@@ -1,5 +1,56 @@
 # Changelog
 
+## 2026-12-26 — PEGASUS GUARD website (Phase 8)
+
+### Added
+
+- **`guard/purchase.html`, `guard/license.html`, `guard/download.html`, `admin/guard.html`** — customer pages
+  and the staff dashboard for PEGASUS GUARD, built on the shared header/drawer/footer shell with the Guard
+  sub-navigation (Overview / Buy licence / Order status & reset / Download). `/admin/guard` is `noindex`.
+- **`css/guard.css`** — Guard layer (`.gd-*`): sub-navigation, product feature cards, forms, notices, result
+  panels, the server-controlled countdown, admin stats/cards/lists and the wide admin dialog. Colours, fonts
+  and buttons come from `css/theme.css` tokens.
+- **`js/guard-api.js`** — client for the Supabase Edge Functions: public calls use the public anon key,
+  admin calls use the signed-in administrator's Supabase Auth access token; shared labels, countdown
+  formatting, toasts and copy helper.
+- **`js/guard-purchase.js`** — creates a server-side order from the customer's Gmail address
+  (`create-guard-order`) and shows the honest "payment is verified manually" state; no client-side payment
+  success is ever assumed.
+- **`js/guard-license.js`** — order status (`get-guard-order-status`) with the server-anchored waiting-period
+  countdown that re-checks the server at zero and every 30 s, plus the device-reset request form
+  (`request-guard-reset`).
+- **`js/guard-download.js`** — asks `get-guard-download` for a time-limited link for verified orders; the
+  installer is never linked directly and non-https links are refused.
+- **`js/guard-admin.js`** — staff dashboard: overview counts and pending reset requests, orders (search +
+  status filters, approve payment), licences (search, reveal key with reason, resend e-mail, reset device,
+  revoke), detail view (order, licence, activations, resets, e-mail deliveries, payment events, reset
+  requests, audit) and the audit log with action filter. Every action asks for a reason and re-checks the
+  server; the plaintext key only ever appears in the audited reveal dialog.
+
+### Changed
+
+- **`guard.html` rewritten** as the PEGASUS GUARD product page: tagline "PROTECT YOUR PC. UNLEASH YOUR
+  PERFORMANCE.", the six features (FPS Booster, PC Booster, Internet Booster, Genuine antivirus integration,
+  Gaming launcher, Smart PC diagnostics), price **$10 USD — One PC License**, how it works (order → server
+  payment verification → 30-minute waiting period → licence e-mail + protected download), licence terms and
+  purchase buttons. The earlier Free download / $150 Premium page and its dialog are retired; the
+  now-unreferenced `js/guard.js` was deleted. `downloads/PegasusGuard-1.0.0-Setup.msi` is still in the
+  repository until the owner moves it to private storage.
+- **`faq.html`** (PEGASUS GUARD & Licensing answers) and **`client.html`** now describe the $10 one-PC
+  licence, server-verified payment, the 30-minute waiting period, the licence e-mail and the protected
+  download.
+- **`sitemap.xml`**: added `/guard/purchase`, `/guard/license`, `/guard/download`. **`README.md`**: Guard
+  routes and the Supabase config note.
+
+### Notes
+
+- Online payment provider is **not connected** (owner has not selected one — directive PART 20). Orders stay
+  "pending payment verification" until an administrator approves them from `/admin/guard`.
+- The Guard pages need the Supabase project URL + public anon key in `js/supabase-config.js`; with the
+  shipped empty file they show "licensing server not connected" instead of failing silently.
+- Verification: `scripts/verify-site.js` OK (49 HTML pages, 0 failures); headless Chrome harness against
+  stubbed Edge Function responses 290/290 — see `TESTING.md` §11. Live backend not tested.
+
 ## 2026-12-24 — Store pages redesign: anime-inspired marketplace
 
 ### Changed
