@@ -83,8 +83,8 @@
     notice.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5m0 3.5h.01"/><circle cx="12" cy="12" r="9"/></svg>';
     const noticeBody = api.el('div');
     noticeBody.append(
-      api.el('strong', '', 'Payment is not connected online yet. '),
-      document.createTextNode('Your order is waiting for an administrator to verify payment manually. Contact Support and quote Order ID ' + code + ' — payment status is only ever changed on the server.')
+      api.el('strong', '', 'Payment is verified manually. '),
+      document.createTextNode('Your order is waiting for an administrator to verify your payment. Pay $10 USD by GCash, Maya or bank transfer, then send Support your Order ID ' + code + ' and your payment reference (the receipt number) — payment status is only ever changed on the server.')
     );
     notice.append(noticeBody);
     result.append(notice);
@@ -92,9 +92,9 @@
     const steps = api.el('ol', 'gd-list');
     const s1 = api.el('li');
     s1.append(
-      document.createTextNode('Payment — contact '),
+      document.createTextNode('Payment — pay $10 USD by GCash, Maya or bank transfer and contact '),
       link('/support', 'Support'),
-      document.createTextNode(' with your Order ID; an administrator verifies it against the payment record.')
+      document.createTextNode(' with your Order ID and payment reference (the receipt number); an administrator verifies it against the payment record and approves the order.')
     );
     const s2 = api.el('li', '', 'After verification the server sets a 30-minute waiting period. Track it on the order status page — the countdown is anchored to the server clock, never to this browser.');
     const s3 = api.el('li', '', 'When the waiting period ends, the backend generates your licence key, e-mails it to your Gmail address ("Your PEGASUS GUARD License Is Ready") and unlocks the protected installer download for this order.');
@@ -116,7 +116,7 @@
     ));
 
     result.hidden = false;
-    setMsg('Order ' + code + ' created. Contact Support with this Order ID so payment can be verified.', 'ok');
+    setMsg('Order ' + code + ' created. Pay $10 USD, then send Support your Order ID and payment reference so an administrator can verify your payment.', 'ok');
     if (typeof result.scrollIntoView === 'function') {
       result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }

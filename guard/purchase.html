@@ -136,7 +136,7 @@
       <section class="px-panel px-panel-pad" aria-labelledby="purchaseHowTitle">
         <h2 id="purchaseHowTitle">What happens after you create an order</h2>
         <ul>
-          <li><strong>Server-side verification only.</strong> Payment status changes only through an administrator or a signed payment webhook. A browser redirect, a JavaScript variable or a success message can never mark an order as paid.</li>
+          <li><strong>Server-side verification only.</strong> Payment status changes only when an administrator approves the order on the server. A browser redirect, a JavaScript variable or a success message can never mark an order as paid.</li>
           <li><strong>30-minute waiting period.</strong> After verification the server stores <code>delivery_not_before</code>; the <a href="/guard/license">order status page</a> shows the remaining time from the server clock.</li>
           <li><strong>Licence e-mail.</strong> When the waiting period ends, your licence key is e-mailed with the subject "Your PEGASUS GUARD License Is Ready".</li>
           <li><strong>Protected download.</strong> The <a href="/guard/download">download page</a> unlocks the official installer only for a verified order — there are no public download links.</li>
@@ -144,7 +144,7 @@
       </section>
       <div class="gd-notice">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5m0 3.5h.01"/><circle cx="12" cy="12" r="9"/></svg>
-        <div><strong>No online payment provider yet.</strong> On this page you create the order only. After that, contact <a href="/support">Support</a> with your Order ID so an administrator can verify your payment manually. Support never asks for your licence key.</div>
+        <div><strong>Payments are verified manually.</strong> On this page you create the order only — no payment is taken here. Pay $10 USD by GCash, Maya or bank transfer, then send <a href="/support">Support</a> your Order ID and payment reference (the receipt number) so an administrator can verify your payment and approve the order. Support never asks for your licence key.</div>
       </div>
       <section class="px-panel px-panel-pad" aria-labelledby="purchasePriceTitle">
         <h2 id="purchasePriceTitle">Price</h2>

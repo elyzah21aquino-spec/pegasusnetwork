@@ -435,3 +435,43 @@ NOT executed / not covered:
 - Real clipboard writes (Copy buttons), real file download of the installer, and other browsers were not
   exercised.
 - Lighthouse / axe not run.
+
+## 12. PEGASUS GUARD manual-approval wording — Phase 9 verification (2026-12-26)
+
+Scope: copy changes in this repository after the owner chose **manual approval only** as the PEGASUS
+GUARD payment method (directive PART 20) — `guard.html` (how-it-works step 2 + payment notice),
+`guard/purchase.html` (server-side-verification note + notice), `js/guard-purchase.js` (created-order
+notice, payment step, ok message) and `faq.html` (activation answer). No script logic changed.
+
+Host tooling: Windows 10, Git Bash, Deno 2.9.10 (used as a Node substitute), Chrome (headless, CDP over
+WebSocket). No Node/npm on PATH. The harness lives outside the repository
+(`.qoder/tmp/pg-capture/guardbuild/verify-p8-web.js`).
+
+Executed and passed:
+
+- `scripts/verify-site.js` (run with Deno): `verify-site: OK — 49 HTML pages, 96 text files, 0 failures`.
+- Headless-Chrome harness: **296 checks passed, 0 failed** (up from 290: new manual-approval copy checks
+  and the three created-order wording checks). New/updated assertions:
+  - `/guard` (1440×900, 768×1024, 390×844): body contains "Payments are verified by manual approval" and
+    "GCash, Maya or bank transfer"; the old `$150` / "Download Free" / "Premium licence" wording is still
+    absent.
+  - `/guard/purchase` (same three viewports, empty config): body contains "Payments are verified manually",
+    "GCash, Maya or bank transfer" and "payment reference (the receipt number)".
+  - Purchase happy path (stubbed 201 `create-guard-order`): the result panel shows "Payment is verified
+    manually", "GCash, Maya or bank transfer", "payment reference (the receipt number)" and "order is
+    waiting for an administrator to verify your payment"; pills `Pending payment verification` / `Delivery
+    not started`, `/guard/license?order=PG-ABCD-EFGH` and `/support` links, ok message "Order PG-ABCD-EFGH
+    created" unchanged.
+  - Unchanged and still passing: layout/no-overflow/no-page-errors on the seven pages at three viewports,
+    order status, download, admin dashboard (stubbed), server-error and network-failure paths.
+- The harness dialog-close check (E6) now waits for the empty dialog instead of a fixed 150 ms delay (the
+  fixed delay flaked once under load; the app behaviour was unchanged).
+
+NOT executed / not covered:
+
+- **Live backend**: the Edge Functions in the `PegasusGuard` repository are still not deployed and
+  `js/supabase-config.js` ships empty, so every functional check used stubbed responses. Backend Phase 9
+  changes (licence e-mail template/sending, retry pass, `admin-approve-payment` duplicate-reference
+  guard) are covered by the `PegasusGuard` Deno suite (56 passed) only.
+- A real manual-approval cycle on a deployed backend (order → admin approves with receipt reference →
+  30-minute wait → licence e-mail → download) has not been exercised from the live site.

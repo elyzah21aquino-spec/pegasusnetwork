@@ -1,5 +1,39 @@
 # Changelog
 
+## 2026-12-26 — PEGASUS GUARD manual-approval wording (Phase 9)
+
+### Changed
+
+- **`guard.html`** — how-it-works step 2 and the payment notice now describe the payment method chosen by
+  the owner (directive PART 20: manual approval only): payments are verified on the server; pay $10 USD by
+  GCash, Maya or bank transfer, then contact Support with the Order ID and payment reference (the receipt
+  number) so an administrator can verify it against the payment record. A browser redirect or success
+  message is never trusted.
+- **`guard/purchase.html`** — the server-side-verification note and the notice now say payments are verified
+  manually: the page creates the order only (no payment is taken here); pay $10 USD by GCash, Maya or bank
+  transfer, then send Support the Order ID and payment reference (the receipt number). Support never asks
+  for the licence key.
+- **`js/guard-purchase.js`** — after `create-guard-order` succeeds, the result panel and status message now
+  tell the buyer the order is waiting for an administrator to verify the payment, with the same GCash / Maya
+  / bank-transfer and payment-reference instructions.
+- **`faq.html`** — the "How do I activate PEGASUS GUARD after buying?" answer now describes manual
+  approval (pay $10 USD by GCash, Maya or bank transfer, then send Support the Order ID and payment
+  reference / receipt number).
+
+### Notes
+
+- **Payment method decided:** the owner selected **manual approval only** for PEGASUS GUARD; no payment
+  gateway adapter exists and live payment processing stays disabled. `verify-guard-payment` remains the
+  provider-agnostic HMAC webhook core for a later provider. Backend (PegasusGuard repository): licence
+  e-mail delivery, automatic retry pass (15 min → 2 h backoff, 6 attempts), `admin-approve-payment`
+  `409 duplicate_reference` / `400 invalid_provider`, `admin-resend-license` marks the order `delivered`;
+  56 Deno tests pass.
+- Verification: `scripts/verify-site.js` OK (49 HTML pages, 0 failures); headless Chrome harness against
+  stubbed Edge Function responses **296/296** (manual-approval copy on `/guard`, `/guard/purchase` static
+  and created-order panel, `/faq`) — see `TESTING.md` §12. Live backend not tested.
+- Not changed: the Store FAQ "Online checkout is not connected yet" answer (unrelated store checkout), the
+  Guard admin dashboard and its approve dialog (already sends `reference` + `provider`).
+
 ## 2026-12-26 — PEGASUS GUARD website (Phase 8)
 
 ### Added
