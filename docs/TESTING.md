@@ -475,3 +475,22 @@ NOT executed / not covered:
   guard) are covered by the `PegasusGuard` Deno suite (56 passed) only.
 - A real manual-approval cycle on a deployed backend (order → admin approves with receipt reference →
   30-minute wait → licence e-mail → download) has not been exercised from the live site.
+
+### Live verification — 2026-12-26 (pegasusnetwork.net)
+
+- Commit `1b3616b` ("Describe manual-approval payment flow on PEGASUS GUARD pages") pushed to `main`;
+  Actions run **51960500503** ("Deploy website") completed with `success`.
+- `verify-p8-live.js` (outside the repo, same harness folder): **121 checks passed, 0 failed** against
+  `https://pegasusnetwork.net`:
+  - **HTTP** — new markers: `/guard` contains "Payments are verified by manual approval" and "GCash, Maya
+    or bank transfer"; `/guard/purchase` contains "Payments are verified manually", "GCash, Maya or bank
+    transfer", "payment reference (the receipt number)" and "no payment is taken here"; `/faq` contains
+    "Payments are verified by manual approval", "GCash, Maya or bank transfer" and "payment reference (the
+    receipt number)"; `/js/guard-purchase.js` contains "Payment is verified manually" and "receipt
+    number" and no longer contains "Payment is not connected online yet". Existing markers unchanged
+    (`$10 USD`, "One PC License", tagline, feature names, noindex on `/admin/guard`, `js/guard.js` 404,
+    sitemap and robots).
+  - **Headless Chrome** at 1440×900 and 390×844 on the seven pages (14 loads, real network, deployed empty
+    `js/supabase-config.js`): title + single `<h1>`, no horizontal overflow, zero console errors or
+    exceptions, empty-config states unchanged.
+- Not live-tested (config still empty): any request to the Edge Functions, admin sign-in, order creation.

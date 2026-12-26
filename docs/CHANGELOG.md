@@ -31,6 +31,9 @@
 - Verification: `scripts/verify-site.js` OK (49 HTML pages, 0 failures); headless Chrome harness against
   stubbed Edge Function responses **296/296** (manual-approval copy on `/guard`, `/guard/purchase` static
   and created-order panel, `/faq`) — see `TESTING.md` §12. Live backend not tested.
+- Live on pegasusnetwork.net: commit `1b3616b`, Actions run `51960500503` green; `verify-p8-live.js`
+  **121/121** (new manual-approval markers on `/guard`, `/guard/purchase`, `/faq` and `/js/guard-purchase.js`
+  + headless Chrome at 1440×900 and 390×844, empty-config states included).
 - Not changed: the Store FAQ "Online checkout is not connected yet" answer (unrelated store checkout), the
   Guard admin dashboard and its approve dialog (already sends `reference` + `provider`).
 
