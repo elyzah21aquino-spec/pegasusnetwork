@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-28 — Supabase CLI 3.8.0 flag check; deploy script corrected for CLI v3
+
+### Changed
+
+- **`docs/TESTING.md`** — §14 follow-up records the Supabase CLI 3.8.0 check: the first version of
+  `deploy-guard.ps1` used CLI v2 syntax (plain `db push` would target a local stack in v3; `secrets set` /
+  `functions deploy` now document `--remote=<ref>`). The script in the PegasusGuard workspace was corrected
+  to `db push --remote`, `secrets set --env-file <tmp> --remote=<ref>` and `functions deploy
+  --remote=<ref> --use-api` (no Docker needed), with the results of the unauthenticated real-CLI runs and
+  the re-run shim scenarios.
+- **`docs/OWNER-GUIDE.md`** — step 1 notes where the Supabase CLI 3.8.0 is on this PC, how to put it on
+  `PATH` for the session, and that CLI v3 asks to confirm each remote change (run it in a normal PowerShell
+  window).
+- **`docs/PROGRESS.md`** — GUARD-07 evidence updated; new DC-08 row.
+
+### Notes
+
+- Still nothing ran against a logged-in CLI or a live Supabase project (GUARD-03 remains an owner action).
+- Documentation only in this repository; the script changes are in the PegasusGuard workspace.
+
 ## 2026-12-28 — Scripted PEGASUS GUARD backend deployment and live smoke test
 
 ### Changed

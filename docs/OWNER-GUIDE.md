@@ -1,7 +1,7 @@
 # Owner's guide (plain language)
 
 This is what is live on the website, what works today, and the short list of things only you can do next.
-Last updated 2026-12-27 (after PEGASUS GUARD Phase 10).
+Last updated 2026-12-28 (after the Supabase CLI 3.8.0 flag check).
 
 ## What is live after the push
 
@@ -61,19 +61,28 @@ licensing server pieces wait for step 1 below.
 Full commands and the Edge Function contracts are in `PegasusGuard/supabase/README.md` (in the PegasusGuard
 project folder). In order:
 
-1. **Deploy the Guard backend (GUARD-03).** The short way, on a machine with the Supabase CLI installed and
-   logged in (`supabase login`), from the PegasusGuard project folder:
-   `powershell -ExecutionPolicy Bypass -File supabase\scripts\deploy-guard.ps1 -ProjectRef <your-project-ref>`
-   — it links the project, runs `supabase db push` (creates only the `guard_*` tables/functions), sets the
-   function secrets and deploys all 13 functions. It generates `GUARD_KEY_ENCRYPTION_KEY`, `GUARD_CRON_SECRET`,
+1. **Deploy the Guard backend (GUARD-03).** The Supabase CLI 3.8.0 is already downloaded on this PC at
+   `%USERPROFILE%\.qoder\tmp\pg-tools\supabase\supabase.exe`. In a normal PowerShell window (not a
+   redirection — the CLI asks you to confirm each remote change) run:
+
+   ```powershell
+   $env:Path = "$env:USERPROFILE\.qoder\tmp\pg-tools\supabase;$env:Path"
+   supabase login
+   cd <PegasusGuard project folder>
+   powershell -ExecutionPolicy Bypass -File supabase\scripts\deploy-guard.ps1 -ProjectRef <your-project-ref>
+   ```
+
+   It links the project (the CLI asks for your database password), runs `supabase db push --remote`
+   (creates only the `guard_*` tables/functions), sets the function secrets and deploys all 13 functions
+   (server-side bundling, no Docker needed). It generates `GUARD_KEY_ENCRYPTION_KEY`, `GUARD_CRON_SECRET`,
    `GUARD_CUSTOMER_PEPPER` and `GUARD_IP_PEPPER` once and keeps them outside both repositories; the signing key
    is read from its separate file (`GUARD_SIGNING_PRIVATE_JWK`, key id `pg-2026-01`) and never printed. Then
    create your administrator by flagging your Supabase Auth user with `app_metadata.guard_admin = true` (SQL
    in the README) and paste the generated `scheduling.local.sql` into the SQL editor so
    `process-guard-delivery` runs every few minutes. The equivalent manual commands (`supabase link` →
-   `supabase db push` → `supabase secrets set ...` → `supabase functions deploy`) are in
-   `PegasusGuard/supabase/README.md`. Afterwards
-   `supabase\scripts\verify-guard-live.ps1 -ProjectRef <ref> -AnonKey "<anon key>"` runs 15 harmless checks
+   `supabase db push --remote` → `supabase secrets set ... --remote=<ref>` → `supabase functions deploy
+   --remote=<ref> --use-api`) are in `PegasusGuard/supabase/README.md`. Afterwards, in the same PowerShell
+   window, `supabase\scripts\verify-guard-live.ps1 -ProjectRef <ref> -AnonKey "<anon key>"` runs 15 harmless checks
    against the live backend (no order is created, no licence changed). **Never put the signing private key,
    the encryption key or the service-role key into any repository, `js/` file or the desktop app.**
 2. **Connect the website to the backend.** Put your project's **URL and public anon key** into

@@ -563,8 +563,9 @@ repository) so the remaining go-live step (GUARD-03) is one command plus a smoke
   reuses, `GUARD_KEY_ENCRYPTION_KEY`, `GUARD_CRON_SECRET`, `GUARD_CUSTOMER_PEPPER` and `GUARD_IP_PEPPER` in
   `%USERPROFILE%\.qoder\tmp\pg-capture\guard-secrets.env` (outside both repositories); writes
   `scheduling.local.sql` (the cron SQL with project ref and cron secret filled in); then runs
-  `supabase link --project-ref`, `supabase db push`, `supabase secrets set --env-file <temp file, deleted
-  right after>` and `supabase functions deploy --project-ref`. Optional `-EmailApiKey` (+ `-EmailApiUrl`,
+  `supabase link --project-ref`, `supabase db push --remote`, `supabase secrets set --env-file <temp file,
+  deleted right after> --remote=<ref>` and `supabase functions deploy --remote=<ref> --use-api` (CLI v3
+  syntax — see the follow-up below). Optional `-EmailApiKey` (+ `-EmailApiUrl`,
   `-EmailFrom`, `-EmailProvider`), `-InstallerBucket` + `-InstallerPath`, `-Skip link|db|secrets|functions`.
 - **`verify-guard-live.ps1`** — 15 non-destructive probes with the public anon key only: T1 gateway 401
   without `apikey`; T2 CORS preflight for `https://pegasusnetwork.net`; T3/T3b `get-guard-download` 400
@@ -585,8 +586,9 @@ Executed (Windows PowerShell 5.1 on the build PC):
 - `deploy-guard.ps1` against a fake `supabase` CLI shim (no network, dummy JWK): invalid ref → exit 1;
   unknown `-Skip` → exit 1; `-SecretsFile` inside the workspace refused and no file created; missing
   signing key → exit 1; kid mismatch → exit 1; happy path → exit 0 with calls `link --project-ref
-  abcdefghijklmnopqrst`, `db push`, `secrets set --env-file <tmp> --project-ref abcdefghijklmnopqrst`,
-  `functions deploy --project-ref abcdefghijklmnopqrst`; the env file existed at the secrets call with
+  abcdefghijklmnopqrst`, `db push --remote`, `secrets set --env-file <tmp> --remote=abcdefghijklmnopqrst`,
+  `functions deploy --remote=abcdefghijklmnopqrst --use-api` (the first run used the v2-style calls listed
+  in the follow-up below); the env file existed at the secrets call with
   exactly `GUARD_SIGNING_KEY_ID`, `GUARD_SIGNING_PRIVATE_JWK`, `GUARD_KEY_ENCRYPTION_KEY`,
   `GUARD_CRON_SECRET`, `GUARD_CUSTOMER_PEPPER`, `GUARD_IP_PEPPER` and was deleted afterwards. Second run
   with `-Skip db,functions -EmailApiKey … -InstallerBucket … -InstallerPath …`: local secrets file
@@ -609,10 +611,49 @@ Executed (Windows PowerShell 5.1 on the build PC):
   all four named arguments.
 - `scripts/verify-site.js`: `verify-site: OK — 49 HTML pages, 96 text files, 0 failures`.
 
-NOT executed:
+### Follow-up (same day) — Supabase CLI 3.8.0 flag check and deploy-script fix
 
-- **Nothing ran against a real Supabase project.** The Supabase CLI is not installed on the build PC and
-  no project credentials exist here. Still untested until GUARD-03 is done: the real CLI's acceptance of
-  `secrets set --env-file`, the database-password prompt of `supabase link`, `functions deploy` bundling,
-  the real gateway responses (the mock followed the Edge Function source), attempt-row inserts, and the
-  complete purchase → approval → waiting period → licence e-mail → download → activation flow.
+The Supabase CLI was downloaded to `%USERPROFILE%\.qoder\tmp\pg-tools\supabase\supabase.exe`
+(`supabase --version` → `3.8.0`). Its `--help` output showed that `deploy-guard.ps1` as first written
+matched CLI v2, not v3: plain `db push` is now **local by default** ("TARGET: Local by default. Pass
+`--remote` for the linked project"), and `secrets set` / `functions deploy` document `--remote[=<ref>]`
+instead of `--project-ref` (`--project-ref` still works in 3.8.0 but prints "deprecated and will be removed
+in v4"). The script was corrected to:
+
+- `supabase link --project-ref <ref>` (unchanged);
+- `supabase db push --remote` (the linked project — the old plain `db push` would have tried the local
+  stack at `127.0.0.1:54322` and failed with "Make sure Docker is running");
+- `supabase secrets set --env-file <tmp> --remote=<ref>`;
+- `supabase functions deploy --remote=<ref> --use-api` (`--use-api` bundles server-side, so Docker is not
+  needed; the owner PC has no Docker);
+- plus a printed `supabase --version` line at start.
+
+Executed against the real `supabase.exe` 3.8.0 (no login, nothing changed):
+
+- `deploy-guard.ps1` with the real CLI on `PATH` (dummy JWK and scratch secrets file): prints
+  `Supabase CLI: 3.8.0`; `supabase link` fails with "Access token not provided. Supply an access token by
+  running `supabase login`…"; the script prints `ERROR: 'supabase link' failed (exit code 1). If you are
+  not logged in, run 'supabase login' first.` and exits 1; no `.temp` or other file left in `supabase/`.
+- With a format-valid but fake `SUPABASE_ACCESS_TOKEN` (stops before any real API call): `secrets set
+  --env-file <file> --remote=abcdefghijklmnopqrst` → `Target: project abcdefghijklmnopqrst` and CLI v3's
+  confirmation prompt ("Set 1 secret … Re-run with --yes to confirm", nothing changed); `functions deploy
+  --remote=abcdefghijklmnopqrst --use-api` → `Target: project abcdefghijklmnopqrst` and "Deploy 13
+  Functions" (confirmation prompt, nothing changed); `db push --remote` with no link → "Cannot find project
+  ref. Have you run supabase link?"; old `--project-ref` → deprecation warning; old plain `db push` →
+  `Target: local stack (127.0.0.1:54322)` + connection refused. This confirms the flags parse, the target
+  project is selected and the CLI sees all 13 functions in `supabase/functions`.
+- Fake-CLI shim scenarios re-run after the edit: 7/7 as before, with the new call sequence logged.
+- PowerShell 5.1 parser check: clean.
+
+Still NOT executed: anything against a logged-in CLI / live project (link password prompt, real migration
+apply, the interactive confirmations, real secret writes, real bundling/upload of the 13 functions, real
+gateway responses and the complete purchase → activation flow). CLI v3 asks for confirmation on remote
+changes and refuses to proceed when it cannot prompt — run the script in a normal PowerShell window.
+
+NOT executed (from the first pass):
+
+- **Nothing ran against a real Supabase project.** No project credentials exist on the build PC. Still
+  untested until GUARD-03 is done: the real CLI's acceptance of `secrets set --env-file`, the
+  database-password prompt of `supabase link`, `functions deploy` bundling, the real gateway responses (the
+  mock followed the Edge Function source), attempt-row inserts, and the complete purchase → approval →
+  waiting period → licence e-mail → download → activation flow.
