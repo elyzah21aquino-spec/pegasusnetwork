@@ -1,0 +1,10 @@
+# Local environment files (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Dependencies and local tooling
+node_modules/
+.DS_Store
+npm-debug.log*
+coverage/

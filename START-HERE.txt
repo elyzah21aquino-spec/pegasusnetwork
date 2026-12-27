@@ -1,0 +1,63 @@
+PEGASUSPVP — COMPLETE WEBSITE
+==============================
+
+START WITH HOME
+---------------
+The homepage is: public/index.html
+The navigation links connect to the other pages in this package. The shared masthead uses the landscape artwork, the gold Pegasus crest (`public/assets/pegasus-crest.svg`), a PLAY NOW button that copies the server IP, and a separate gold navigation bar.
+
+PAGES INCLUDED
+--------------
+Home          /
+Store         /store (50 armor sets, rarity filters, individual Gold prices)
+Punishments   /punishments
+Leaderboard   /leaderboard
+Guard         /guard
+Client        /client
+Rules         /rules.html
+Login         /login
+Register      /register
+Support       /support (Supabase-backed private tickets and staff replies)
+
+LEGENDARY ARMORY
+----------------
+Open /armory to explore all 50 named armor sets across five tiers with individual SVG placeholder artwork, tier filters, ability-type filters, search, sorting, and complete set detail panels. The ability descriptions preserve the supplied values and cooldowns. Replace the 50 files in public/assets/armor/ with final in-game renders when those are ready.
+
+STORE
+-----
+The Store lists 50 armor sets across Common through Divine rarity. Prices start at 150 Gold per Common set and scale by rarity. Search and rarity filters are available. Checkout and in-game item delivery are not connected yet.
+
+GUARD AND CLIENT
+----------------
+GUARD PAGE (PEGASUS BOOSTER)
+---------------------------
+The Guard navigation opens PEGASUS BOOSTER: an upcoming Windows PC optimization and antivirus utility developed by Rai.
+The page explains the planned performance, FPS, network, threat-scanning, PC diagnostics, cleanup, restore, and gaming-profile features.
+The up-to-5x figure is described as a development goal, not a guaranteed FPS result.
+The page is marked COMING SOON; no installer or released antivirus protection is offered.
+
+CLIENT PAGE
+-----------
+The Client page is marked COMING SOON and explains the planned Minecraft Java 1.8.9 PvP client.
+Neither product page offers an installer or claims that the product has been released.
+
+RUN THE COMPLETE WEBSITE
+------------------------
+Requirements: Node.js 20.11 or newer.
+
+1. Open a terminal in this folder (the folder containing package.json).
+2. Run: npm install
+3. Copy .env.example to .env.
+4. Add your newly rotated MySQL password and Supabase keys to the private .env file.
+5. Run: npm run check
+6. Run: npm test
+7. Run: npm start
+8. Open the local URL printed by the server (normally http://localhost:3000).
+
+SECURITY
+--------
+Never place MySQL passwords or Supabase secret keys in public HTML, browser JavaScript,
+or a public Git repository. Use a separate MySQL account with SELECT-only permissions
+for the website. The .env file is intentionally not included in this ZIP.
+
+Run sql/supabase-migration.sql in the Supabase SQL Editor to create the report, appeal, and threaded support ticket tables/policies. See README.md for the full integration and deployment guide.

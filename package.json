@@ -1,8 +1,28 @@
 {
-  "name": "pegasuspvp-website",
+  "name": "pegasuspvp-punishment-center",
+  "version": "1.1.0",
   "private": true,
-  "version": "1.0.0",
-  "engines": { "node": ">=18" },
-  "scripts": { "verify": "node scripts/verify-site.js" },
-  "dependencies": { "mysql2": "^3.11.0" }
+  "type": "module",
+  "description": "PEGASUSPVP website with LiteBans punishment records, Plan leaderboards, Supabase reports, appeals, and private support tickets.",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "inspect:litebans": "node scripts/inspect-litebans.js",
+    "inspect:plan": "node scripts/inspect-plan.js",
+    "test": "node --test",
+    "check": "node --check src/server.js && node --check src/plan-analytics.js && node --check src/plan-metrics.js && node --check src/litebans.js && node --check src/auth.js && node --check src/routes.js && node --check src/config.js && node --check src/cache.js && node --check src/mysql.js && node --check src/punishment-status.js && node --check src/support-validation.js && node --check scripts/inspect-litebans.js && node --check scripts/inspect-plan.js && node --check public/assets/pegasus-unified.js && node --check public/assets/pegasus-store.js && node --check public/assets/pegasus-store-catalog.js && node --check public/assets/pegasus-armory.js && node --check public/assets/pegasus-armory-data.js && node --check scripts/build-check.js",
+    "build": "node scripts/build-check.js"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.90.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "mysql2": "^3.15.3",
+    "zod": "^4.1.12"
+  }
 }
