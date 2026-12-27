@@ -25,7 +25,64 @@ const asyncRoute = (handler) => (req, res, next) => Promise.resolve(handler(req,
 const publicRepository = (req) => req.app.locals.litebans;
 const planRepository = (req) => req.app.locals.planAnalytics;
 
+const SERVER_ADDRESS = 'play.pegasuspvp.net';
+const SERVER_STATUS_TTL_MS = 60_000;
+let cachedServerStatus = null;
+let cachedServerStatusAt = 0;
+
 router.get('/config', (_req, res) => res.json(publicConfig()));
+
+// Public Java server status is fetched from the same real status provider already
+// used by the homepage. Results are cached server-side to avoid a request per page.
+router.get('/server-status', readLimiter, asyncRoute(async (_req, res) => {
+  if (cachedServerStatus && Date.now() - cachedServerStatusAt < SERVER_STATUS_TTL_MS) {
+    res.set('Cache-Control', 'public, max-age=20, stale-while-revalidate=40');
+    return res.json(cachedServerStatus);
+  }
+
+  try {
+    const response = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(SERVER_ADDRESS)}`, {
+      headers: { Accept: 'application/json', 'User-Agent': 'PEGASUSPVP-Website/1.0' },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) throw new Error('STATUS_PROVIDER_UNAVAILABLE');
+    const payload = await response.json();
+    if (payload.online === true) {
+      const online = Number(payload.players?.online);
+      const maximum = Number(payload.players?.max);
+      cachedServerStatus = {
+        state: 'online',
+        online: true,
+        players: {
+          online: Number.isFinite(online) && online >= 0 ? online : null,
+          max: Number.isFinite(maximum) && maximum > 0 ? maximum : null,
+        },
+        checkedAt: new Date().toISOString(),
+      };
+    } else if (payload.online === false) {
+      cachedServerStatus = {
+        state: 'offline',
+        online: false,
+        players: { online: 0, max: null },
+        checkedAt: new Date().toISOString(),
+      };
+    } else {
+      throw new Error('STATUS_PROVIDER_INVALID_RESPONSE');
+    }
+    cachedServerStatusAt = Date.now();
+    res.set('Cache-Control', 'public, max-age=20, stale-while-revalidate=40');
+    return res.json(cachedServerStatus);
+  } catch {
+    const unavailable = {
+      state: 'unavailable',
+      online: null,
+      players: { online: null, max: null },
+      checkedAt: new Date().toISOString(),
+    };
+    res.set('Cache-Control', 'no-store');
+    return res.json(unavailable);
+  }
+}));
 
 router.get('/health', readLimiter, asyncRoute(async (req, res) => {
   const status = {
@@ -193,11 +250,16 @@ router.get('/appeals/mine', requireUser, readLimiter, asyncRoute(async (req, res
 }));
 
 router.get('/staff/me', requireUser, asyncRoute(async (req, res) => {
-  // Do not reveal the roster or roles; the server only confirms whether this user may see staff tools.
+  // Return only navigation capability flags, never the staff roster or raw role.
   const admin = req.app.locals.getSupabaseAdmin();
   const { data, error } = await admin.from('staff_members').select('role').eq('user_id', req.user.id).maybeSingle();
   if (error) throw error;
-  res.json({ isStaff: Boolean(data && ['owner', 'admin', 'manager', 'moderator', 'staff'].includes(String(data.role).toLowerCase())) });
+  const role = String(data?.role || '').toLowerCase();
+  res.set('Cache-Control', 'no-store');
+  res.json({
+    isStaff: ['owner', 'admin', 'manager', 'moderator', 'staff'].includes(role),
+    isAdmin: ['owner', 'admin'].includes(role),
+  });
 }));
 
 router.get('/staff/reports', requireUser, requireStaff, staffLimiter, asyncRoute(async (req, res) => {

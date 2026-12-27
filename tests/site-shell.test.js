@@ -39,7 +39,8 @@ test('shared header renderer and server IP copy behavior are present', () => {
   assert.match(js, /function renderSharedHeader/);
   assert.match(js, /data-unified-copy-ip/);
   assert.match(js, /pegasus-crest\.svg/);
-  assert.match(js, /PLAY NOW/);
+  assert.match(js, /SERVER PORTAL/);
+  assert.match(js, /COPY IP/);
 });
 
 
@@ -55,7 +56,11 @@ test('support portal uses the shared header, theme and dedicated responsive styl
 test('shared navigation exposes the support portal across the shipped site', () => {
   const js = fs.readFileSync(path.join(root, 'public/assets/pegasus-unified.js'), 'utf8');
   const css = fs.readFileSync(path.join(root, 'public/assets/pegasus-unified.css'), 'utf8');
-  assert.match(js, /supportLink\.href = '\/support'/);
+  assert.match(js, /Create Support Ticket/);
+  assert.match(js, /My Tickets/);
+  assert.match(js, /Report Player/);
+  assert.match(js, /Punishment Appeal/);
+  assert.match(js, /Coming Soon/);
   assert.match(css, /repeat\(8, minmax\(0, 1fr\)\)/);
 });
 
@@ -114,4 +119,39 @@ test('store route serves the new 50-set Gold catalog and shared PEGASUSPVP shell
   assert.match(css, /\.dialog-abilities/);
   assert.equal(STORE_PRICE_TIERS.reduce((sum, tier) => sum + tier.names.length, 0), 50);
   assert.match(html, /Online checkout, Gold balance deductions, and automatic in-game delivery are not connected/);
+});
+
+
+test('Ascension navigation preserves the eight requested labels and real destinations only', () => {
+  const js = fs.readFileSync(path.join(root, 'public/assets/pegasus-unified.js'), 'utf8');
+  for (const label of ['Home', 'Games', 'Leaderboards', 'Community', 'Punishments', 'Support', 'Store', 'Client']) {
+    assert.match(js, new RegExp(`label: '${label}'`), `${label} should be in the primary navigation`);
+  }
+  assert.match(js, /href: '\/support#create-ticket'/);
+  assert.match(js, /href: '\/support#my-ticket-list'/);
+  assert.match(js, /href: '\/punishments#report'/);
+  assert.match(js, /href: '\/punishments#appeal'/);
+  assert.match(js, /href: '\/store#store-collections'/);
+  assert.match(js, /No public staff directory is available yet/);
+  assert.match(js, /FAQ page has not been added yet/);
+});
+
+test('browser pages share one persistent Supabase client and subscribe to auth changes', () => {
+  const shared = fs.readFileSync(path.join(root, 'public/assets/pegasus-unified.js'), 'utf8');
+  assert.equal((shared.match(/createClient\(/g) || []).length, 1, 'shared shell should initialize one browser client');
+  assert.match(shared, /persistSession: true/);
+  assert.match(shared, /autoRefreshToken: true/);
+  assert.match(shared, /onAuthStateChange/);
+  for (const page of ['login.html', 'register.html', 'support.html', 'punishments.html']) {
+    const html = fs.readFileSync(path.join(root, 'public', page), 'utf8');
+    assert.doesNotMatch(html, /createClient\(/, `${page} should reuse the shared client`);
+  }
+});
+
+test('server status and staff capabilities come from server-side endpoints', () => {
+  const routes = fs.readFileSync(path.join(root, 'src/routes.js'), 'utf8');
+  assert.match(routes, /router\.get\('\/server-status'/);
+  assert.match(routes, /api\.mcsrvstat\.us\/3/);
+  assert.match(routes, /isAdmin: \['owner', 'admin'\]\.includes\(role\)/);
+  assert.match(routes, /isStaff: \['owner', 'admin', 'manager', 'moderator', 'staff'\]\.includes\(role\)/);
 });

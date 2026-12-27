@@ -745,7 +745,7 @@
       const serverStatusText = document.getElementById('server-status-text');
       const serverStatusDot = document.getElementById('server-status-dot');
       const serverLiveNote = document.getElementById('server-live-note');
-      const statusEndpoint = `https://api.mcsrvstat.us/3/${encodeURIComponent(address)}`;
+      const statusEndpoint = '/api/server-status';
       const statusRefreshMs = 5 * 60 * 1000;
 
       function updateStatusDisplay(state, label, note) {

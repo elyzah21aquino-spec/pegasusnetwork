@@ -567,11 +567,9 @@
 
     async function bootAuth() {
       try {
-        const configResponse = await fetch('/api/config', { cache: 'no-store' });
-        const publicConfig = await configResponse.json();
-        if (!publicConfig.supabaseConfigured) throw new Error('Supabase is not configured on the server.');
-        const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
-        state.supabase = createClient(publicConfig.supabaseUrl, publicConfig.supabasePublishableKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+        if (!window.PegasusSupabase) await new Promise(resolve => window.addEventListener('pegasus-supabase-ready', resolve, { once: true }));
+        state.supabase = await window.PegasusSupabase.getClient();
+        if (!state.supabase) throw new Error('Supabase is not configured on the server.');
         const { data } = await state.supabase.auth.getSession();
         state.session = data.session;
         state.user = data.session?.user || null;

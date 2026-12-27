@@ -386,13 +386,9 @@
 
     async function boot() {
       try {
-        const configResponse = await fetch('/api/config', { cache: 'no-store' });
-        const publicConfig = await configResponse.json();
-        if (!configResponse.ok || !publicConfig.supabaseConfigured) throw new Error('Supabase has not been configured by the site administrator yet.');
-        const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
-        state.supabase = createClient(publicConfig.supabaseUrl, publicConfig.supabasePublishableKey, {
-          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
-        });
+        if (!window.PegasusSupabase) await new Promise(resolve => window.addEventListener('pegasus-supabase-ready', resolve, { once: true }));
+        state.supabase = await window.PegasusSupabase.getClient();
+        if (!state.supabase) throw new Error('Supabase has not been configured by the site administrator yet.');
         const { data, error } = await state.supabase.auth.getSession();
         if (error) throw error;
         state.session = data.session;
@@ -433,7 +429,10 @@
         const staffCheck = await api('/api/staff/me');
         state.staff = Boolean(staffCheck.isStaff);
         $('staff-desk').hidden = !state.staff;
-        if (state.staff) await loadStaffQueue();
+        if (state.staff) {
+          await loadStaffQueue();
+          if (window.location.hash === '#staff-desk') requestAnimationFrame(() => $('staff-desk').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        }
       } catch {
         state.staff = false;
         $('staff-desk').hidden = true;
