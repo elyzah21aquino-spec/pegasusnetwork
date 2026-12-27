@@ -46,6 +46,7 @@ executed here · **PENDING** = not started / blocked on owner.
 | BR-01 | Website ↔ server delivery bridge (checkout → delivery_jobs → plugin) | PENDING | Not built; `BRIDGE.md` |
 | WF-01 | Workflow: exclude `docs` and `minecraft` from rsync | DONE | `.github/workflows/static.yml` |
 | DOC-01 | `docs/` set (22 files) + root `README.md` | DONE | This folder |
+| DOC-02 | Owner's guide refreshed for the PEGASUS GUARD final state (live flow, "not switched on yet", 8-step go-live checklist incl. GUARD-03, anon key, e-mail secrets, private Storage installer, app rebuild, legacy MSI decision, code signing) | DONE | `docs/OWNER-GUIDE.md`; `scripts/verify-site.js` OK (49 HTML, 0 failures) — `TESTING.md` §13 |
 | TST-01 | Unit, link check, secret scan, headless-Chrome probe | DONE | `TESTING.md` (original `_scratch` scripts not in this snapshot) |
 | PH2-01 | Single-source server IP (`PEGASUS_SITE_CONFIG.serverIp`) + typo fix across 33 pages | DONE | `TESTING.md` Phase 2; scan 0 typos / 47 correct |
 | PH2-02 | Official brand palette in `css/theme.css` + `theme-color` `#0A0809` in 33 pages/manifest | DONE | 405 literals remapped; CDP computed-style check |

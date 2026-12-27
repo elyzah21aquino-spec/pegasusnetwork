@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-27 — Owner's guide refreshed for the PEGASUS GUARD release
+
+### Changed
+
+- **`docs/OWNER-GUIDE.md`** — rewritten to the final state (it still described the old $150 "Pegasus Guard"
+  page with a free MSI link). It now lists the live PEGASUS GUARD flow (`/guard`, `/guard/purchase` with
+  manual-approval payment, `/admin/guard` staff dashboard, `/guard/license`, `/guard/download`,
+  `downloads/PegasusGuard-Update.json`), an explicit "what is not switched on yet" section (backend not
+  deployed, `js/supabase-config.js` empty), and an ordered go-live checklist: deploy the backend (GUARD-03),
+  put the public URL + anon key in `js/supabase-config.js`, set the `GUARD_EMAIL_*` secrets, host the MSI in
+  a private Storage bucket (`GUARD_INSTALLER_BUCKET` / `GUARD_INSTALLER_PATH`), add `apiBaseUrl` +
+  `supabaseAnonKey` to the app's `guard.client.json` and rebuild the installer, decide on the old public
+  `downloads/PegasusGuard-1.0.0-Setup.msi`, buy/apply a code-signing certificate (the installer and exe are
+  **unsigned** today), then run one complete test sale. Store / Supabase / legal / plugin steps kept.
+- **`docs/PROGRESS.md`** — new row DOC-02 (owner guide refresh), open owner decisions 11–12 cross-referenced.
+
+### Notes
+
+- The matching backend deployment notes (private Storage installer steps and the `updateManifestUrl` field
+  in the `guard.client.json` example) are in the PegasusGuard project folder: `supabase/README.md`.
+- No page, stylesheet or script changed; `scripts/verify-site.js` still reports 49 HTML pages, 96 text files,
+  0 failures.
+
 ## 2026-12-27 — PEGASUS GUARD release manifest for in-app update checks (Phase 10)
 
 ### Added
