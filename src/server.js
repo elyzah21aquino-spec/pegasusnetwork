@@ -34,7 +34,7 @@ app.use(helmet({
       styleSrc: ["'self'", "'unsafe-inline'"],
       imgSrc: ["'self'", 'data:', 'https:'],
       fontSrc: ["'self'", 'data:'],
-      connectSrc: ["'self'", 'https://*.supabase.co', 'wss://*.supabase.co'],
+      connectSrc: ["'self'", 'https://*.supabase.co', 'wss://*.supabase.co', 'https://discord.com'],
     },
   },
   crossOriginEmbedderPolicy: false,

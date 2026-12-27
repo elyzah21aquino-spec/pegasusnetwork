@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#100b0a">
   <meta name="description" content="PEGASUSPVP player leaderboards powered by Plan Player Analytics.">
   <title>PEGASUSPVP — Leaderboards</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/pegasus-crest.svg">
   <style>
     :root{--night:#0c0b0a;--night2:#171210;--panel:#1b1411;--panel2:#241a15;--paper:#fffaf0;--ink:#2b2118;--muted:#a99a84;--gold:#d9ad62;--gold2:#f4d99b;--golddeep:#815a2b;--red:#7d2721;--red2:#a63a2d;--line:rgba(217,173,98,.26);--white:#f8f0df}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--white);background:radial-gradient(ellipse at 50% -15%,rgba(135,63,37,.23),transparent 42%),linear-gradient(180deg,#19110e 0,#090807 620px,#100c0a 100%);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
@@ -166,7 +167,7 @@
   let searchTimer; $('search').addEventListener('input', (event) => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { state.query = event.target.value.trim(); state.page = 1; loadLeaderboard(); }, 250); });
   $('prev-page').addEventListener('click', () => { if (state.page > 1) { state.page--; loadLeaderboard(); } });
   $('next-page').addEventListener('click', () => { if (state.page < state.pages) { state.page++; loadLeaderboard(); } });
-  $('copy-ip').addEventListener('click', async () => { try { await navigator.clipboard.writeText('play.pegasuspvp.net'); $('copy-ip').textContent = 'IP COPIED'; setTimeout(() => { $('copy-ip').textContent = 'PLAY NOW'; }, 1400); } catch { $('copy-ip').textContent = 'play.pegasuspvp.net'; } });
+  const copyIpButton = $('copy-ip'); copyIpButton?.addEventListener('click', async () => { try { await navigator.clipboard.writeText('play.pegasuspvp.net'); copyIpButton.textContent = 'IP COPIED'; setTimeout(() => { copyIpButton.textContent = 'PLAY NOW'; }, 1400); } catch { copyIpButton.textContent = 'play.pegasuspvp.net'; } });
   const emberLayer = $('embers');
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     for (let i = 0; i < 24; i++) { const ember = document.createElement('span'); ember.className = 'ember'; ember.style.setProperty('--left', `${Math.random() * 100}%`); ember.style.setProperty('--size', `${2 + Math.random() * 3}px`); ember.style.setProperty('--opacity', `${.15 + Math.random() * .35}`); ember.style.setProperty('--duration', `${10 + Math.random() * 14}s`); ember.style.setProperty('--delay', `${-Math.random() * 20}s`); ember.style.setProperty('--drift', `${-50 + Math.random() * 100}px`); emberLayer.append(ember); }

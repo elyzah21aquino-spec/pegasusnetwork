@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#10100f">
   <meta name="description" content="PEGASUSPVP — an anime-inspired Minecraft PvP community featuring custom KitPvP.">
   <title>PEGASUSPVP — Home</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/pegasus-crest.svg">
   <style>
     :root {
       --night: #0c0c0b;
@@ -624,7 +625,7 @@
       <div class="content-paper">
         <div class="content-grid">
           <section aria-labelledby="welcome-heading">
-            <h2 class="section-heading" id="welcome-heading">Welcome to PEGASUSPVP</h2>
+            <h1 class="section-heading" id="welcome-heading">Welcome to PEGASUSPVP</h1>
             <article class="welcome-card">
               <div class="welcome-title">
                 <span>PEGASUSPVP — ANIME-INSPIRED CUSTOM PVP</span>
@@ -737,7 +738,7 @@
         }
       }
       copyButton.addEventListener('click', copyServerAddress);
-      playButton.addEventListener('click', copyServerAddress);
+      playButton?.addEventListener('click', copyServerAddress);
 
       // Public Java Edition status lookup for the actual server address.
       // The provider caches results for five minutes, so refresh on that cadence.
