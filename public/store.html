@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100c0b">
+  <meta name="description" content="Browse the PEGASUSPVP armor set vault. Compare 50 custom sets across seven rarities and view each Gold price.">
+  <title>PEGASUSPVP — Store · Legendary Armor Collection</title>
+  <link rel="preconnect" href="https://esm.sh">
+  <link rel="stylesheet" href="/assets/pegasus-unified.css">
+  <link rel="stylesheet" href="/assets/pegasus-store.css">
+  <script src="/assets/pegasus-unified.js" defer></script>
+  <script type="module" src="/assets/pegasus-store.js"></script>
+</head>
+<body>
+  <div class="ambient-stars" aria-hidden="true"></div>
+  <div class="shell store-shell">
+    <div class="site-header-mount" data-site-header data-header-section="GOLD STORE · ARMOR SET VAULT"></div>
+    <div class="navigation-frame">
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/store" aria-current="page">Store</a>
+        <a href="/punishments">Punishments</a>
+        <a href="/support">Support</a>
+        <a href="/leaderboard">Leaderboard</a>
+        <a href="/guard">Guard</a>
+        <a href="/client">Client</a>
+        <a href="/rules.html">Rules</a>
+      </nav>
+    </div>
+
+    <main class="store-main">
+      <section class="store-hero" aria-labelledby="store-title">
+        <div class="store-hero-copy">
+          <p class="store-eyebrow"><span></span> THE PEGASUSPVP COLLECTION</p>
+          <h1 id="store-title">THE <em>SET VAULT</em></h1>
+          <p class="store-lead">Browse all 50 legendary armor sets, inspect their exact abilities, and choose your next battlefield identity.</p>
+          <div class="store-hero-stats" aria-label="Store collection summary">
+            <div><strong>50</strong><span>ARMOR SETS</span></div>
+            <div><strong>07</strong><span>RARITY TIERS</span></div>
+            <div><strong>G</strong><span>GOLD CURRENCY</span></div>
+          </div>
+          <a class="store-armory-link" href="#store-collections">BROWSE THE LEGENDARY ARMORY <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="store-hero-art-wrap">
+          <div class="store-art-halo" aria-hidden="true"></div>
+          <img class="store-hero-art" src="/assets/pegasus-armor-set.webp" alt="Turquoise enchanted Minecraft-style chestplate with spread wings" fetchpriority="high">
+          <span class="store-art-caption">THE ARMORY · PEGASUSPVP</span>
+        </div>
+        <div class="store-hero-corner" aria-hidden="true">✦</div>
+      </section>
+
+      <section class="store-toolbar" aria-label="Filter armor sets">
+        <div class="store-toolbar-top">
+          <div>
+            <p class="store-eyebrow">BROWSE THE COLLECTION</p>
+            <h2>Armor sets <span id="visible-count">50</span></h2>
+          </div>
+          <label class="store-search">
+            <span class="visually-hidden">Search armor sets</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="store-search" type="search" placeholder="Search set names or abilities..." autocomplete="off" maxlength="40">
+          </label>
+        </div>
+        <div class="store-filter-label">PROGRESSION</div>
+        <div class="progression-filters" id="progression-filters" role="group" aria-label="Filter by progression tier">
+          <button type="button" class="progression-filter active" data-progression-filter="all" aria-pressed="true">All tiers <span>50</span></button>
+          <button type="button" class="progression-filter" data-progression-filter="1" aria-pressed="false">Common Legendary <span>10</span></button>
+          <button type="button" class="progression-filter" data-progression-filter="2" aria-pressed="false">Advanced <span>10</span></button>
+          <button type="button" class="progression-filter" data-progression-filter="3" aria-pressed="false">Elite <span>10</span></button>
+          <button type="button" class="progression-filter" data-progression-filter="4" aria-pressed="false">Mythical <span>10</span></button>
+          <button type="button" class="progression-filter" data-progression-filter="5" aria-pressed="false">Divine <span>10</span></button>
+        </div>
+        <div class="store-filter-label store-rarity-label">PRICE RARITY</div>
+        <div class="rarity-filters" id="rarity-filters" role="group" aria-label="Filter by Gold price rarity">
+          <button type="button" class="rarity-filter active" data-filter="all" aria-pressed="true">All sets <span>50</span></button>
+          <button type="button" class="rarity-filter" data-filter="Common" aria-pressed="false">Common <span>5</span></button>
+          <button type="button" class="rarity-filter" data-filter="Uncommon" aria-pressed="false">Uncommon <span>6</span></button>
+          <button type="button" class="rarity-filter" data-filter="Rare" aria-pressed="false">Rare <span>7</span></button>
+          <button type="button" class="rarity-filter" data-filter="Epic" aria-pressed="false">Epic <span>8</span></button>
+          <button type="button" class="rarity-filter" data-filter="Legendary" aria-pressed="false">Legendary <span>8</span></button>
+          <button type="button" class="rarity-filter" data-filter="Mythic" aria-pressed="false">Mythic <span>8</span></button>
+          <button type="button" class="rarity-filter" data-filter="Divine" aria-pressed="false">Divine <span>8</span></button>
+        </div>
+        <label class="store-ability-filter"><span>ABILITY</span>
+          <select id="store-ability-filter">
+            <option value="all">All ability types</option>
+            <option value="Passive">Passive abilities</option>
+            <option value="Active">Active abilities</option>
+          </select>
+        </label>
+      </section>
+
+      <aside class="store-notice" role="note">
+        <span class="notice-mark" aria-hidden="true">!</span>
+        <p><strong>Catalog preview.</strong> Prices below are Gold prices per set. Online checkout, Gold balance deductions, and automatic in-game delivery are not connected in this website build yet.</p>
+        <a href="/support">Store support <span aria-hidden="true">↗</span></a>
+      </aside>
+
+      <div id="store-collections" class="store-collections" aria-live="polite">
+        <section class="rarity-section" data-rarity-section="Common" aria-labelledby="tier-common">
+          <header class="rarity-heading"><div><p>THE FOUNDATION</p><h2 id="tier-common">Common</h2></div><span class="tier-price">150 <small>GOLD / SET</small></span></header>
+          <div class="set-grid" data-set-grid="Common"></div>
+        </section>
+        <section class="rarity-section" data-rarity-section="Uncommon" aria-labelledby="tier-uncommon">
+          <header class="rarity-heading"><div><p>THE FIELD COLLECTION</p><h2 id="tier-uncommon">Uncommon</h2></div><span class="tier-price">300 <small>GOLD / SET</small></span></header>
+          <div class="set-grid" data-set-grid="Uncommon"></div>
+        </section>
+        <section class="rarity-section" data-rarity-section="Rare" aria-labelledby="tier-rare">
+          <header class="rarity-heading"><div><p>THE VETERAN COLLECTION</p><h2 id="tier-rare">Rare</h2></div><span class="tier-price">500 <small>GOLD / SET</small></span></header>
+          <div class="set-grid" data-set-grid="Rare"></div>
+        </section>
+        <section class="rarity-section" data-rarity-section="Epic" aria-labelledby="tier-epic">
+          <header class="rarity-heading"><div><p>THE CHAMPION COLLECTION</p><h2 id="tier-epic">Epic</h2></div><span class="tier-price">750 <small>GOLD / SET</small></span></header>
+          <div class="set-grid" data-set-grid="Epic"></div>
+        </section>
+        <section class="rarity-section" data-rarity-section="Legendary" aria-labelledby="tier-legendary">
+          <header class="rarity-heading"><div><p>THE HEROIC COLLECTION</p><h2 id="tier-legendary">Legendary</h2></div><span class="tier-price">1,000 <small>GOLD / SET</small></span></header>
+          <div class="set-grid" data-set-grid="Legendary"></div>
+        </section>
+        <section class="rarity-section" data-rarity-section="Mythic" aria-labelledby="tier-mythic">
+          <header class="rarity-heading"><div><p>THE MYTHIC COLLECTION</p><h2 id="tier-mythic">Mythic</h2></div><span class="tier-price">1,500 <small>GOLD / SET</small></span></header>
+          <div class="set-grid" data-set-grid="Mythic"></div>
+        </section>
+        <section class="rarity-section" data-rarity-section="Divine" aria-labelledby="tier-divine">
+          <header class="rarity-heading"><div><p>THE ASCENDED COLLECTION</p><h2 id="tier-divine">Divine</h2></div><span class="tier-price">2,000 <small>GOLD / SET</small></span></header>
+          <div class="set-grid" data-set-grid="Divine"></div>
+        </section>
+        <div class="store-empty" id="store-empty" hidden>No armor sets match your search. Try another name or rarity.</div>
+      </div>
+
+      <section class="store-bottom-panel">
+        <div class="bottom-seal" aria-hidden="true">✦</div>
+        <div><p class="store-eyebrow">NEED HELP?</p><h2>Questions about a set?</h2><p>Open a private support ticket and our team can help with store-related questions.</p></div>
+        <a class="store-support-button" href="/support">CONTACT SUPPORT <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+    <footer class="store-footer"><span>© PEGASUSPVP</span><span>NOT AN OFFICIAL MINECRAFT PRODUCT · NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT</span></footer>
+  </div>
+
+  <dialog class="set-dialog" id="set-dialog" aria-labelledby="dialog-set-name">
+    <form method="dialog"><button class="dialog-close" aria-label="Close set details">×</button></form>
+    <div class="set-dialog-layout">
+      <aside class="set-dialog-art-panel">
+        <img id="dialog-set-art" src="/assets/pegasus-armor-set.webp" alt="Armor artwork">
+        <span id="dialog-set-number" class="dialog-set-number"></span>
+      </aside>
+      <div class="set-dialog-content">
+        <p class="store-eyebrow" id="dialog-set-rarity">SET DETAILS</p>
+        <h2 id="dialog-set-name">Set name</h2>
+        <p class="dialog-lore" id="dialog-set-lore"></p>
+        <div class="dialog-ability-types" id="dialog-set-types"></div>
+        <div class="dialog-set-meta" id="dialog-set-meta"></div>
+        <div class="dialog-abilities-heading"><span>COMPLETE ABILITIES</span><i></i></div>
+        <ul class="dialog-abilities" id="dialog-set-abilities"></ul>
+        <div class="dialog-price"><span>SET PRICE</span><strong id="dialog-set-price">150 GOLD</strong></div>
+        <p class="dialog-note">Catalog price only. Online checkout, Gold balance deductions, and automatic in-game delivery are not connected yet.</p>
+        <a class="store-support-button dialog-support" href="/support">ASK SUPPORT ABOUT THIS SET <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

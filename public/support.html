@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100c0b">
+  <meta name="description" content="Open a private PEGASUSPVP support ticket, chat with the team, and track every response in one place.">
+  <title>PEGASUSPVP — Player Support</title>
+  <link rel="preconnect" href="https://esm.sh">
+  <link rel="stylesheet" href="/assets/pegasus-unified.css">
+  <link rel="stylesheet" href="/assets/pegasus-support.css">
+</head>
+<body>
+  <div class="ambient-stars" aria-hidden="true"></div>
+  <div class="shell support-shell">
+    <div class="site-header-mount" data-site-header data-header-section="PLAYER CARE · SUPPORT PORTAL"></div>
+    <div class="navigation-frame">
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/store">Store</a>
+        <a href="/punishments">Punishments</a>
+        <a href="/support" aria-current="page">Support</a>
+        <a href="/leaderboard">Leaderboard</a>
+        <a href="/guard">Guard</a>
+        <a href="/client">Client</a>
+        <a href="/rules.html">Rules</a>
+      </nav>
+    </div>
+
+    <main class="support-main">
+      <section class="support-hero">
+        <div class="support-hero-orbit orbit-one" aria-hidden="true"></div>
+        <div class="support-hero-orbit orbit-two" aria-hidden="true"></div>
+        <div class="support-hero-copy">
+          <p class="support-eyebrow"><span class="eyebrow-mark"></span> PEGASUSPVP · PLAYER CARE DIVISION</p>
+          <h1>How can we <em>help?</em></h1>
+          <p>Open a private support case, keep the conversation in one place, and follow every update from the PEGASUSPVP team.</p>
+          <div class="support-hero-actions">
+            <a class="support-button primary" href="#create-ticket">Create a ticket <span aria-hidden="true">↗</span></a>
+            <a class="support-button ghost" href="/punishments#report">Report or appeal</a>
+          </div>
+        </div>
+        <div class="support-hero-seal" aria-hidden="true">
+          <span class="seal-ring"></span>
+          <span class="seal-star">✦</span>
+          <span class="seal-word">PEGASUS<br>SUPPORT</span>
+        </div>
+      </section>
+
+      <section class="support-metrics" aria-label="Your support overview">
+        <article class="support-metric"><span class="metric-symbol">✉</span><div><small>YOUR CASES</small><strong id="metric-total">—</strong><span>Tickets in your account</span></div></article>
+        <article class="support-metric"><span class="metric-symbol">◷</span><div><small>NEEDS ATTENTION</small><strong id="metric-open">—</strong><span>Open or in progress</span></div></article>
+        <article class="support-metric"><span class="metric-symbol">✧</span><div><small>LAST ACTIVITY</small><strong id="metric-activity">—</strong><span>Latest ticket update</span></div></article>
+      </section>
+
+      <section class="support-auth panel" id="support-auth-gate">
+        <div class="auth-emblem" aria-hidden="true">♜</div>
+        <div class="auth-copy">
+          <p class="support-eyebrow">ACCOUNT REQUIRED</p>
+          <h2>Sign in to reach the support team</h2>
+          <p>Your tickets are private and connected to your PEGASUSPVP account. Sign in to create a case and view replies.</p>
+          <div class="support-hero-actions">
+            <a class="support-button primary" href="/login?next=%2Fsupport">Sign in</a>
+            <a class="support-button ghost" href="/register?next=%2Fsupport">Create account</a>
+          </div>
+          <p class="auth-config-note" id="support-auth-note" role="status" aria-live="polite">Your support inbox will appear after sign-in.</p>
+        </div>
+      </section>
+
+      <div id="support-workspace" hidden>
+        <div class="support-userbar"><span>ACCOUNT LINKED · <strong id="support-user-name">PLAYER</strong></span><button class="text-button" id="support-sign-out" type="button">Sign out</button></div>
+        <div class="support-grid">
+          <section class="panel support-panel create-panel" id="create-ticket">
+            <div class="panel-heading">
+              <div><p class="support-eyebrow">START A CONVERSATION</p><h2>Open a support case</h2><p>Tell us what happened. Keep sensitive account details out of the message.</p></div>
+              <span class="panel-icon" aria-hidden="true">＋</span>
+            </div>
+            <form id="create-ticket-form" class="support-form">
+              <div class="field-row">
+                <label class="support-field"><span>SUBJECT</span><input name="subject" required minlength="5" maxlength="100" placeholder="Example: My purchase has not arrived"></label>
+                <label class="support-field"><span>CASE CATEGORY</span><select name="category" required>
+                  <option value="Account & Login">Account &amp; Login</option>
+                  <option value="Store & Payments">Store &amp; Payments</option>
+                  <option value="Website / Technical Issue">Website / Technical Issue</option>
+                  <option value="Server Gameplay">Server Gameplay</option>
+                  <option value="Purchase Delivery">Purchase Delivery</option>
+                  <option value="Other">Other</option>
+                </select></label>
+              </div>
+              <label class="support-field"><span>HOW CAN WE HELP?</span><textarea name="message" rows="5" required minlength="20" maxlength="4000" placeholder="Describe the issue, what you expected to happen, and what happened instead..."></textarea></label>
+              <div class="form-foot"><span><i></i> Private to you and authorized support staff</span><button class="support-button primary" type="submit" id="create-ticket-submit">Create ticket <span aria-hidden="true">↗</span></button></div>
+              <div class="support-notice" id="create-ticket-notice" role="status" aria-live="polite"></div>
+            </form>
+          </section>
+
+          <section class="panel support-panel inbox-panel">
+            <div class="panel-heading">
+              <div><p class="support-eyebrow">YOUR PRIVATE INBOX</p><h2>My support tickets</h2><p>Select a case to read its conversation.</p></div>
+              <button class="icon-button" id="refresh-my-tickets" type="button" aria-label="Refresh ticket list" title="Refresh">↻</button>
+            </div>
+            <div class="ticket-list" id="my-ticket-list"><div class="ticket-empty">Your tickets will appear here.</div></div>
+            <div class="inbox-foot"><span class="online-dot"></span> Account-linked ticket history</div>
+          </section>
+        </div>
+
+        <section class="panel support-panel conversation-panel" id="ticket-conversation">
+          <div class="conversation-heading">
+            <div><p class="support-eyebrow">CASE CONVERSATION</p><h2 id="conversation-title">Choose a ticket</h2><p id="conversation-subtitle">Your messages and staff replies stay together here.</p></div>
+            <div class="conversation-badges" id="conversation-badges"><span class="status-badge neutral">No ticket selected</span></div>
+          </div>
+          <div class="conversation-body" id="player-conversation-body"><div class="conversation-empty"><span>✧</span><strong>Your support conversation</strong><p>Choose a ticket from your inbox or create a new one to begin.</p></div></div>
+          <form class="reply-form" id="player-reply-form" hidden>
+            <label class="support-field"><span>YOUR REPLY</span><textarea name="message" rows="3" maxlength="4000" required placeholder="Add details or reply to the support team..."></textarea></label>
+            <div class="reply-foot"><span>Do not share your password or private access codes.</span><button class="support-button primary" type="submit" id="player-reply-submit">Send reply <span aria-hidden="true">➤</span></button></div>
+            <div class="support-notice" id="player-reply-notice" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+      </div>
+
+      <section class="panel support-panel staff-desk" id="staff-desk" hidden>
+        <div class="panel-heading staff-heading">
+          <div><p class="support-eyebrow">RESTRICTED · PEGASUSPVP STAFF</p><h2>Support operations desk</h2><p>Review incoming player cases, update their workflow, and reply from the staff queue.</p></div>
+          <span class="staff-seal">STAFF ONLY</span>
+        </div>
+        <div class="staff-toolbar">
+          <label class="support-field"><span>QUEUE STATUS</span><select id="staff-ticket-filter"><option value="all">All statuses</option><option>Open</option><option>In Progress</option><option>Waiting on Player</option><option>Resolved</option><option>Closed</option></select></label>
+          <label class="support-field"><span>FIND TICKET</span><input id="staff-ticket-search" type="search" maxlength="60" placeholder="Subject or ticket number"></label>
+          <button class="support-button ghost" type="button" id="staff-ticket-refresh">Refresh queue</button>
+        </div>
+        <div class="staff-layout">
+          <div class="staff-queue" id="staff-ticket-list"><div class="ticket-empty">The support queue has not been loaded.</div></div>
+          <div class="staff-detail" id="staff-ticket-detail">
+            <div class="conversation-empty"><span>♜</span><strong>Staff case review</strong><p>Select a ticket from the queue to inspect its conversation.</p></div>
+          </div>
+        </div>
+        <div class="support-notice" id="staff-ticket-notice" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="support-shortcuts" aria-label="Other help options">
+        <a href="/punishments#report"><span>01</span><div><strong>Report a player</strong><small>Send evidence to the moderation team.</small></div><b>↗</b></a>
+        <a href="/punishments#appeal"><span>02</span><div><strong>Appeal a punishment</strong><small>Request a review of a LiteBans record.</small></div><b>↗</b></a>
+        <a href="/rules.html"><span>03</span><div><strong>Read the server rules</strong><small>Check the official PEGASUSPVP guidelines.</small></div><b>↗</b></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="legal-disclaimer">PEGASUSPVP is an independent Minecraft server and is not affiliated with, endorsed by, or associated with Mojang Studios or Microsoft.</p>
+      <nav class="footer-links" aria-label="Footer links"><a href="/">Home</a><a href="/punishments">Punishment Center</a><a href="/support">Support</a><a href="https://discord.gg/eZhw6eMF7N" target="_blank" rel="noopener noreferrer">Discord</a></nav>
+    </footer>
+  </div>
+
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const state = { supabase: null, session: null, user: null, tickets: [], currentTicketId: null, staff: false, staffTicketId: null };
+    const statusClass = (value) => String(value || 'neutral').toLowerCase().replace(/[^a-z]+/g, '-');
+    const dateTime = (value) => value ? new Date(value).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+    const relativeTime = (value) => {
+      if (!value) return '—';
+      const seconds = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 1000));
+      if (seconds < 60) return 'Just now';
+      if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
+      if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
+      return `${Math.floor(seconds / 86400)}d ago`;
+    };
+    const notice = (element, message, kind = '') => {
+      element.textContent = message;
+      element.className = `support-notice show${kind ? ` ${kind}` : ''}`;
+    };
+    const hideNotice = (element) => { element.textContent = ''; element.className = 'support-notice'; };
+    const api = async (url, options = {}) => {
+      const headers = { ...(options.headers || {}) };
+      if (state.session?.access_token) headers.Authorization = `Bearer ${state.session.access_token}`;
+      if (options.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+      const response = await fetch(url, { ...options, headers, cache: 'no-store' });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || `Request failed (${response.status})`);
+      return payload;
+    };
+    const makeElement = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+    const empty = (message) => makeElement('div', 'ticket-empty', message);
+
+    function renderMetrics() {
+      const open = state.tickets.filter((ticket) => ['Open', 'In Progress', 'Waiting on Player'].includes(ticket.status)).length;
+      $('metric-total').textContent = state.tickets.length.toLocaleString();
+      $('metric-open').textContent = open.toLocaleString();
+      $('metric-activity').textContent = state.tickets.length ? relativeTime(state.tickets[0].last_message_at || state.tickets[0].updated_at) : 'None yet';
+    }
+
+    function renderTicketList() {
+      const list = $('my-ticket-list');
+      if (!state.tickets.length) {
+        list.replaceChildren(empty('No support tickets yet. Create a case and it will appear here.'));
+        return;
+      }
+      const fragment = document.createDocumentFragment();
+      for (const ticket of state.tickets) {
+        const button = makeElement('button', `ticket-row${ticket.id === state.currentTicketId ? ' active' : ''}`);
+        button.type = 'button';
+        const top = makeElement('span', 'ticket-row-top');
+        top.append(makeElement('small', 'ticket-number', `#${ticket.ticket_number}`), makeElement('small', `status-badge ${statusClass(ticket.status)}`, ticket.status));
+        const subject = makeElement('strong', 'ticket-subject', ticket.subject);
+        const meta = makeElement('span', 'ticket-row-meta', `${ticket.category} · Updated ${relativeTime(ticket.last_message_at || ticket.updated_at)}`);
+        button.append(top, subject, meta);
+        button.addEventListener('click', () => loadPlayerTicket(ticket.id));
+        fragment.append(button);
+      }
+      list.replaceChildren(fragment);
+    }
+
+    function renderMessages(container, messages, currentUserId) {
+      if (!messages.length) {
+        container.replaceChildren(empty('No messages in this case yet.'));
+        return;
+      }
+      const fragment = document.createDocumentFragment();
+      for (const item of messages) {
+        const own = item.sender_id === currentUserId;
+        const staff = item.sender_role === 'staff';
+        const row = makeElement('article', `message-row${own ? ' own' : ''}${staff ? ' staff-message' : ''}`);
+        const avatar = makeElement('span', `message-avatar${staff ? ' staff-avatar' : ''}`, staff ? '✦' : (own ? 'P' : 'U'));
+        const bubble = makeElement('div', 'message-bubble');
+        const meta = makeElement('div', 'message-meta');
+        meta.append(makeElement('strong', '', staff ? 'PEGASUSPVP SUPPORT' : (own ? 'YOU' : 'PLAYER')),
+          makeElement('time', '', dateTime(item.created_at)));
+        bubble.append(meta, makeElement('p', 'message-copy', item.body));
+        row.append(avatar, bubble);
+        fragment.append(row);
+      }
+      container.replaceChildren(fragment);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    async function loadMyTickets(selectId = null) {
+      const result = await api('/api/tickets/mine');
+      state.tickets = result.tickets || [];
+      renderMetrics();
+      renderTicketList();
+      const chosen = selectId || state.currentTicketId;
+      if (chosen && state.tickets.some((ticket) => ticket.id === chosen)) await loadPlayerTicket(chosen, false);
+      else if (state.tickets.length && !state.currentTicketId) await loadPlayerTicket(state.tickets[0].id, false);
+    }
+
+    async function loadPlayerTicket(id, scroll = true) {
+      try {
+        const result = await api(`/api/tickets/${encodeURIComponent(id)}`);
+        state.currentTicketId = id;
+        renderTicketList();
+        $('conversation-title').textContent = `#${result.ticket.ticket_number} · ${result.ticket.subject}`;
+        $('conversation-subtitle').textContent = `${result.ticket.category} · Opened ${dateTime(result.ticket.created_at)}`;
+        $('conversation-badges').replaceChildren(
+          makeElement('span', `status-badge ${statusClass(result.ticket.status)}`, result.ticket.status),
+          makeElement('span', `priority-badge ${statusClass(result.ticket.priority)}`, `${result.ticket.priority} priority`),
+        );
+        renderMessages($('player-conversation-body'), result.messages || [], state.user.id);
+        const canReply = result.ticket.status !== 'Closed';
+        $('player-reply-form').hidden = !canReply;
+        if (!canReply) $('player-conversation-body').append(makeElement('p', 'closed-note', 'This ticket is closed. Create a new ticket for any further assistance.'));
+        if (scroll) $('ticket-conversation').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (error) {
+        notice($('player-reply-notice'), error.message, 'error');
+      }
+    }
+
+    $('create-ticket-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = $('create-ticket-submit');
+      button.disabled = true;
+      hideNotice($('create-ticket-notice'));
+      try {
+        const body = Object.fromEntries(new FormData(event.currentTarget).entries());
+        const result = await api('/api/tickets', { method: 'POST', body: JSON.stringify(body) });
+        event.currentTarget.reset();
+        notice($('create-ticket-notice'), `Ticket #${result.ticket.ticket_number} created. Your conversation is ready.`, 'success');
+        await loadMyTickets(result.ticket.id);
+        $('ticket-conversation').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (error) {
+        notice($('create-ticket-notice'), error.message, 'error');
+      } finally { button.disabled = false; }
+    });
+
+    $('player-reply-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!state.currentTicketId) return;
+      const button = $('player-reply-submit');
+      button.disabled = true;
+      hideNotice($('player-reply-notice'));
+      try {
+        const body = Object.fromEntries(new FormData(event.currentTarget).entries());
+        await api(`/api/tickets/${encodeURIComponent(state.currentTicketId)}/messages`, { method: 'POST', body: JSON.stringify(body) });
+        event.currentTarget.reset();
+        notice($('player-reply-notice'), 'Reply sent to PEGASUSPVP Support.', 'success');
+        await loadMyTickets(state.currentTicketId);
+      } catch (error) { notice($('player-reply-notice'), error.message, 'error'); }
+      finally { button.disabled = false; }
+    });
+
+    $('refresh-my-tickets').addEventListener('click', async () => {
+      try { await loadMyTickets(state.currentTicketId); }
+      catch (error) { notice($('create-ticket-notice'), error.message, 'error'); }
+    });
+
+    function renderStaffQueue(tickets) {
+      const list = $('staff-ticket-list');
+      if (!tickets.length) { list.replaceChildren(empty('No tickets match this queue filter.')); return; }
+      const fragment = document.createDocumentFragment();
+      for (const ticket of tickets) {
+        const button = makeElement('button', `staff-ticket-row${ticket.id === state.staffTicketId ? ' active' : ''}`);
+        button.type = 'button';
+        button.append(makeElement('span', 'staff-row-meta', `#${ticket.ticket_number} · ${ticket.category}`),
+          makeElement('strong', '', ticket.subject),
+          makeElement('span', 'staff-row-bottom', `${ticket.status} · ${ticket.priority} · ${relativeTime(ticket.updated_at)}`));
+        button.addEventListener('click', () => loadStaffTicket(ticket.id));
+        fragment.append(button);
+      }
+      list.replaceChildren(fragment);
+    }
+
+    async function loadStaffQueue() {
+      const params = new URLSearchParams({ page: '1', limit: '30' });
+      if ($('staff-ticket-filter').value !== 'all') params.set('status', $('staff-ticket-filter').value);
+      if ($('staff-ticket-search').value.trim()) params.set('q', $('staff-ticket-search').value.trim());
+      try {
+        const result = await api(`/api/staff/tickets?${params}`);
+        renderStaffQueue(result.tickets || []);
+      } catch (error) { $('staff-ticket-list').replaceChildren(empty(error.message)); }
+    }
+
+    async function loadStaffTicket(id) {
+      try {
+        const result = await api(`/api/staff/tickets/${encodeURIComponent(id)}`);
+        state.staffTicketId = id;
+        await loadStaffQueue();
+        const root = $('staff-ticket-detail');
+        root.replaceChildren();
+        const heading = makeElement('div', 'staff-case-heading');
+        const title = makeElement('div');
+        title.append(makeElement('p', 'support-eyebrow', `TICKET #${result.ticket.ticket_number}`), makeElement('h3', '', result.ticket.subject), makeElement('p', 'staff-case-subtitle', `${result.ticket.category} · Account ${result.ticket.user_id}`));
+        heading.append(title, makeElement('span', `status-badge ${statusClass(result.ticket.status)}`, result.ticket.status));
+        const thread = makeElement('div', 'staff-thread');
+        renderMessages(thread, result.messages || [], state.user.id);
+        const workflow = makeElement('div', 'staff-workflow');
+        const statusLabel = makeElement('label', 'support-field'); statusLabel.append(makeElement('span', '', 'STATUS'));
+        const status = document.createElement('select'); status.id = 'staff-selected-status';
+        for (const value of ['Open', 'In Progress', 'Waiting on Player', 'Resolved', 'Closed']) { const option = document.createElement('option'); option.value = value; option.textContent = value; option.selected = value === result.ticket.status; status.append(option); }
+        statusLabel.append(status);
+        const priorityLabel = makeElement('label', 'support-field'); priorityLabel.append(makeElement('span', '', 'PRIORITY'));
+        const priority = document.createElement('select'); priority.id = 'staff-selected-priority';
+        for (const value of ['Low', 'Normal', 'High', 'Urgent']) { const option = document.createElement('option'); option.value = value; option.textContent = value; option.selected = value === result.ticket.priority; priority.append(option); }
+        priorityLabel.append(priority);
+        const save = makeElement('button', 'support-button ghost', 'Save workflow'); save.type = 'button';
+        save.addEventListener('click', async () => {
+          save.disabled = true;
+          try {
+            await api(`/api/staff/tickets/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ status: status.value, priority: priority.value }) });
+            notice($('staff-ticket-notice'), 'Ticket workflow updated.', 'success');
+            await loadStaffTicket(id);
+          } catch (error) { notice($('staff-ticket-notice'), error.message, 'error'); }
+          finally { save.disabled = false; }
+        });
+        workflow.append(statusLabel, priorityLabel, save);
+        const replyForm = makeElement('form', 'staff-reply-form');
+        const replyLabel = makeElement('label', 'support-field'); replyLabel.append(makeElement('span', '', 'REPLY TO PLAYER'));
+        const reply = document.createElement('textarea'); reply.name = 'message'; reply.rows = 3; reply.maxLength = 4000; reply.required = true; reply.placeholder = 'Write a clear, helpful response...'; replyLabel.append(reply);
+        const replyFoot = makeElement('div', 'reply-foot');
+        replyFoot.append(makeElement('span', '', 'Sent as PEGASUSPVP Support'), (() => { const send = makeElement('button', 'support-button primary', 'Send reply ➤'); send.type = 'submit'; return send; })());
+        replyForm.append(replyLabel, replyFoot);
+        replyForm.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const send = replyForm.querySelector('button[type="submit"]'); send.disabled = true;
+          try {
+            const body = Object.fromEntries(new FormData(replyForm).entries());
+            await api(`/api/staff/tickets/${encodeURIComponent(id)}/messages`, { method: 'POST', body: JSON.stringify(body) });
+            notice($('staff-ticket-notice'), 'Reply sent to the player.', 'success');
+            await loadStaffTicket(id);
+          } catch (error) { notice($('staff-ticket-notice'), error.message, 'error'); }
+          finally { send.disabled = false; }
+        });
+        root.append(heading, thread, workflow, replyForm);
+      } catch (error) { $('staff-ticket-detail').replaceChildren(empty(error.message)); }
+    }
+
+    async function boot() {
+      try {
+        const configResponse = await fetch('/api/config', { cache: 'no-store' });
+        const publicConfig = await configResponse.json();
+        if (!configResponse.ok || !publicConfig.supabaseConfigured) throw new Error('Supabase has not been configured by the site administrator yet.');
+        const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+        state.supabase = createClient(publicConfig.supabaseUrl, publicConfig.supabasePublishableKey, {
+          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+        });
+        const { data, error } = await state.supabase.auth.getSession();
+        if (error) throw error;
+        state.session = data.session;
+        state.user = data.session?.user || null;
+        await updateWorkspace();
+        state.supabase.auth.onAuthStateChange((_event, session) => {
+          state.session = session;
+          state.user = session?.user || null;
+          window.setTimeout(() => updateWorkspace(), 0);
+        });
+      } catch (error) {
+        $('support-auth-note').textContent = error.message;
+      }
+    }
+
+    async function updateWorkspace() {
+      const signedIn = Boolean(state.session?.access_token && state.user);
+      $('support-auth-gate').hidden = signedIn;
+      $('support-workspace').hidden = !signedIn;
+      $('support-user-name').textContent = state.user?.user_metadata?.minecraft_username || state.user?.email || 'PLAYER';
+      if (!signedIn) {
+        $('support-auth-note').textContent = 'Sign in to open a private ticket and access your support history.';
+        state.tickets = [];
+        state.currentTicketId = null;
+        state.staffTicketId = null;
+        state.staff = false;
+        $('staff-desk').hidden = true;
+        renderMetrics();
+        return;
+      }
+      try {
+        await loadMyTickets();
+      } catch (error) {
+        notice($('create-ticket-notice'), error.message, 'error');
+        return;
+      }
+      try {
+        const staffCheck = await api('/api/staff/me');
+        state.staff = Boolean(staffCheck.isStaff);
+        $('staff-desk').hidden = !state.staff;
+        if (state.staff) await loadStaffQueue();
+      } catch {
+        state.staff = false;
+        $('staff-desk').hidden = true;
+      }
+    }
+
+    $('support-sign-out').addEventListener('click', async () => {
+      if (state.supabase) await state.supabase.auth.signOut();
+      window.location.href = '/';
+    });
+
+    $('staff-ticket-refresh').addEventListener('click', loadStaffQueue);
+    $('staff-ticket-filter').addEventListener('change', loadStaffQueue);
+    $('staff-ticket-search').addEventListener('keydown', (event) => { if (event.key === 'Enter') loadStaffQueue(); });
+    $('staff-ticket-search').addEventListener('search', loadStaffQueue);
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const layer = document.querySelector('.ambient-stars');
+      for (let index = 0; index < 20; index += 1) {
+        const star = document.createElement('span');
+        star.style.setProperty('--x', `${Math.random() * 100}%`);
+        star.style.setProperty('--y', `${Math.random() * 100}%`);
+        star.style.setProperty('--size', `${1 + Math.random() * 2.5}px`);
+        star.style.setProperty('--delay', `${Math.random() * -9}s`);
+        layer.append(star);
+      }
+    }
+    await boot();
+    window.setInterval(() => {
+      if (state.session?.access_token) {
+        loadMyTickets(state.currentTicketId).catch(() => {});
+        if (state.staff) loadStaffQueue().catch(() => {});
+      }
+    }, 20000);
+  </script>
+  <script src="/assets/pegasus-unified.js" defer></script>
+</body>
+</html>

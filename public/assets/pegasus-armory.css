@@ -1,0 +1,131 @@
+.armory-shell { padding-bottom: 28px; }
+.armory-main { color: #eadfc9; }
+.armory-hero {
+  --armory-accent: #c9a24b;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(250px, .8fr);
+  align-items: center;
+  min-height: 320px;
+  margin: 0 7px 26px;
+  padding: 31px 39px 28px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(218,179,106,.62);
+  background:
+    radial-gradient(ellipse at 76% 48%, rgba(75,177,185,.19), transparent 37%),
+    linear-gradient(128deg, rgba(33,22,16,.98), rgba(14,12,11,.97) 55%, rgba(16,19,20,.97));
+  box-shadow: inset 0 1px rgba(255,255,255,.07), 0 14px 34px rgba(0,0,0,.32);
+}
+.armory-hero::before, .armory-hero::after { content:""; position:absolute; pointer-events:none; }
+.armory-hero::before { inset:10px; border:1px solid rgba(218,179,106,.17); }
+.armory-hero::after { z-index:-1; width:390px; height:390px; right:5%; top:50%; border:1px solid rgba(201,162,75,.12); border-radius:50%; transform:translateY(-50%); box-shadow:0 0 0 24px rgba(201,162,75,.025),0 0 0 51px rgba(201,162,75,.018); }
+.armory-hero-copy { position:relative; z-index:2; max-width:650px; }
+.armory-eyebrow { display:flex; align-items:center; gap:9px; margin:0 0 10px; color:#c9a45e; font:800 9px/1.4 Arial,Helvetica,sans-serif; letter-spacing:.23em; text-transform:uppercase; }
+.armory-eyebrow > span { display:inline-block; width:22px; height:1px; background:#c9a45e; box-shadow:0 0 8px rgba(201,162,75,.5); }
+.armory-hero h1 { margin:0; color:#f6e5c3; font:700 clamp(35px,5.2vw,61px)/.94 Georgia,"Times New Roman",serif; letter-spacing:.015em; text-shadow:0 3px 15px rgba(0,0,0,.65); }
+.armory-hero h1 em { color:#f0d78c; font-style:normal; text-shadow:0 0 22px rgba(240,215,140,.18); }
+.armory-subtitle { margin:13px 0 7px; color:#d9b96e; font:800 10px Arial,sans-serif; letter-spacing:.19em; }
+.armory-intro { max-width:520px; margin:0; color:#b7a990; font:12px/1.7 Arial,sans-serif; }
+.armory-stats { display:flex; gap:0; margin-top:22px; }
+.armory-stats div { display:grid; gap:3px; min-width:93px; padding:0 17px; border-right:1px solid rgba(210,169,92,.26); }
+.armory-stats div:first-child { padding-left:0; }
+.armory-stats div:last-child { border:0; }
+.armory-stats strong { color:#f3d68f; font:700 25px/1 Georgia,serif; }
+.armory-stats span { color:#92836d; font:700 7px Arial,sans-serif; letter-spacing:.12em; }
+.armory-hero-art-wrap { position:relative; z-index:1; display:grid; place-items:center; min-height:248px; }
+.armory-hero-art { position:relative; z-index:2; width:min(100%,270px); max-height:260px; object-fit:contain; filter:drop-shadow(0 13px 24px rgba(0,0,0,.45)) drop-shadow(0 0 22px rgba(42,203,216,.15)); animation:armoryFloat 6s ease-in-out infinite; }
+@keyframes armoryFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+.armory-art-orbit { position:absolute; width:220px; height:220px; border:1px solid rgba(75,208,220,.15); border-radius:50%; }
+.armory-orbit-one { transform:rotateX(63deg) rotateZ(-28deg); box-shadow:0 0 0 17px rgba(75,208,220,.025); }
+.armory-orbit-two { width:178px; height:178px; transform:rotateY(62deg) rotateZ(22deg); border-color:rgba(240,215,140,.2); }
+.armory-art-label { position:absolute; z-index:3; bottom:8px; color:#bba774; font:700 7px Arial,sans-serif; letter-spacing:.2em; }
+.armory-hero-seal { position:absolute; top:18px; right:23px; color:rgba(240,215,140,.42); font-size:19px; }
+.armory-tier-navigation { margin:0 7px 18px; }
+.armory-section-heading { display:flex; justify-content:space-between; align-items:end; gap:15px; margin:0 0 13px; }
+.armory-section-heading .armory-eyebrow { margin-bottom:5px; }
+.armory-section-heading h2 { margin:0; color:#f0e1c5; font:700 23px Georgia,serif; }
+.armory-counter { padding:7px 10px; border:1px solid rgba(201,162,75,.25); color:#97886f; background:rgba(201,162,75,.045); font:700 8px Arial,sans-serif; letter-spacing:.12em; }
+.armory-counter b { color:#f0d78c; font-size:12px; }
+.armory-tier-tabs { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px; padding:5px; border:1px solid rgba(201,162,75,.38); background:linear-gradient(180deg,rgba(115,80,39,.38),rgba(20,16,13,.9)); box-shadow:inset 0 1px rgba(255,255,255,.04),0 5px 14px rgba(0,0,0,.24); }
+.armory-tier-tab { position:relative; min-height:47px; padding:8px 7px; border:1px solid rgba(203,165,99,.17); color:#b8a98d; background:linear-gradient(180deg,rgba(58,43,29,.72),rgba(25,19,14,.96)); font:800 9px Arial,sans-serif; letter-spacing:.11em; cursor:pointer; transition:color .17s ease,background .17s ease,border-color .17s ease,transform .17s ease; }
+.armory-tier-tab small { display:block; margin-top:4px; color:#8b7b63; font:700 8px Arial,sans-serif; letter-spacing:.05em; }
+.armory-tier-tab:hover,.armory-tier-tab.is-active { color:#35230f; border-color:#f4dda0; background:linear-gradient(180deg,#fff0bd,#d7a657); box-shadow:inset 0 1px rgba(255,255,255,.8),0 0 14px rgba(225,185,99,.2); transform:translateY(-1px); }
+.armory-tier-tab.is-active small,.armory-tier-tab:hover small { color:#77501f; }
+.armory-toolbar { display:grid; grid-template-columns:minmax(220px,1.4fr) minmax(150px,.7fr) minmax(210px,.9fr); gap:10px; align-items:end; margin:0 7px 25px; padding:13px; border:1px solid rgba(194,151,76,.24); background:linear-gradient(135deg,rgba(48,34,22,.58),rgba(17,14,12,.94)); }
+.armory-search { display:flex; align-items:center; gap:9px; min-height:41px; padding:0 12px; border:1px solid rgba(205,169,105,.25); color:#e2c27d; background:rgba(0,0,0,.25); }
+.armory-search > span:first-child { font:25px Georgia,serif; line-height:1; }
+.armory-search input { width:100%; min-width:0; border:0; outline:0; color:#f2e4ca; background:transparent; font:11px Arial,sans-serif; }
+.armory-search input::placeholder { color:#796e5e; }
+.armory-control { display:grid; gap:5px; color:#8f8068; font:800 7px Arial,sans-serif; letter-spacing:.14em; }
+.armory-control select { width:100%; min-height:41px; padding:0 10px; border:1px solid rgba(205,169,105,.25); border-radius:0; color:#e4d2ae; background:#17120e; font:10px Arial,sans-serif; }
+.armory-tier-sections { display:grid; gap:32px; }
+.armory-tier-section { margin:0 7px; }
+.armory-tier-section[hidden] { display:none; }
+.armory-tier-heading { display:grid; grid-template-columns:52px minmax(0,1fr) auto; align-items:center; gap:13px; margin-bottom:13px; padding:0 3px 11px; border-bottom:1px solid color-mix(in srgb,var(--tier-color) 42%,transparent); }
+.armory-tier-emblem { display:grid; place-items:center; width:46px; height:46px; border:1px solid color-mix(in srgb,var(--tier-color) 62%,transparent); color:var(--tier-color); background:color-mix(in srgb,var(--tier-color) 10%,#0b0a09); box-shadow:inset 0 0 15px color-mix(in srgb,var(--tier-color) 8%,transparent),0 0 16px color-mix(in srgb,var(--tier-color) 7%,transparent); font:700 18px Georgia,serif; }
+.armory-tier-heading p { margin:0 0 3px; color:color-mix(in srgb,var(--tier-color) 74%,#8e806a); font:800 7px Arial,sans-serif; letter-spacing:.18em; }
+.armory-tier-heading h2 { margin:0; color:#f0e2c8; font:700 21px/1.1 Georgia,serif; }
+.armory-tier-heading span { display:block; margin-top:4px; color:#897e6c; font:10px/1.4 Arial,sans-serif; }
+.armory-tier-heading > b { color:var(--tier-color); font:700 10px Arial,sans-serif; letter-spacing:.13em; }
+.tier-common { --tier-color:#aeb9c1; --tier-rgb:174,185,193; }
+.tier-advanced { --tier-color:#63c7a1; --tier-rgb:99,199,161; }
+.tier-elite { --tier-color:#a98af0; --tier-rgb:169,138,240; }
+.tier-mythical { --tier-color:#ed7784; --tier-rgb:237,119,132; }
+.tier-divine { --tier-color:#f0d78c; --tier-rgb:240,215,140; }
+.armory-card-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:11px; }
+.armory-card { position:relative; display:grid; grid-template-columns:106px minmax(0,1fr); align-items:center; gap:11px; min-height:202px; padding:12px; overflow:hidden; border:1px solid color-mix(in srgb,var(--tier-color) 29%,transparent); background:linear-gradient(138deg,color-mix(in srgb,var(--tier-color) 9%,#201812),rgba(16,14,12,.98) 57%); box-shadow:inset 0 1px rgba(255,255,255,.035),0 7px 16px rgba(0,0,0,.18); transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+.armory-card::after { content:""; position:absolute; width:132px; height:132px; right:-69px; top:-69px; border:1px solid color-mix(in srgb,var(--tier-color) 14%,transparent); border-radius:50%; box-shadow:0 0 0 13px color-mix(in srgb,var(--tier-color) 3%,transparent); pointer-events:none; }
+.armory-card:hover { transform:translateY(-3px); border-color:color-mix(in srgb,var(--tier-color) 65%,transparent); box-shadow:inset 0 1px rgba(255,255,255,.06),0 13px 25px rgba(0,0,0,.32),0 0 19px color-mix(in srgb,var(--tier-color) 11%,transparent); }
+.armory-card-art { grid-row:1 / span 2; width:106px; height:145px; object-fit:contain; padding:4px; border:1px solid color-mix(in srgb,var(--tier-color) 39%,transparent); background:radial-gradient(ellipse at center,color-mix(in srgb,var(--tier-color) 13%,transparent),rgba(2,5,7,.9) 72%); }
+.armory-card-topline { position:absolute; top:8px; left:9px; right:9px; display:flex; justify-content:space-between; align-items:center; pointer-events:none; }
+.armory-card-number { color:#80725d; font:800 7px Arial,sans-serif; letter-spacing:.11em; }
+.armory-card-tier { color:var(--tier-color); font:800 7px Arial,sans-serif; letter-spacing:.12em; }
+.armory-card-details { min-width:0; padding-top:12px; }
+.armory-card-identity h3 { margin:0; color:#f6e8cb; font:700 clamp(15px,1.4vw,19px)/1.05 Georgia,serif; overflow-wrap:anywhere; }
+.armory-card-identity p { margin:5px 0 0; color:var(--tier-color); font:800 7px Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+.armory-card-lore { display:-webkit-box; min-height:39px; margin:8px 0 6px; overflow:hidden; color:#a39782; font:9px/1.45 Arial,sans-serif; -webkit-line-clamp:3; -webkit-box-orient:vertical; }
+.armory-card-preview { display:-webkit-box; min-height:28px; margin:0 0 7px; overflow:hidden; color:#d9c9a9; font:9px/1.45 Georgia,serif; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.armory-card-types { display:flex; flex-wrap:wrap; gap:4px; min-height:17px; margin-bottom:8px; }
+.armory-type-badge { display:inline-flex; align-items:center; min-height:18px; padding:3px 6px; border:1px solid rgba(201,162,75,.25); color:#d8c395; background:rgba(201,162,75,.07); font:800 7px Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+.armory-type-badge.type-active { border-color:rgba(226,124,89,.3); color:#e8a78e; background:rgba(173,76,49,.08); }
+.armory-view-details { min-height:29px; width:100%; padding:6px 8px; border:1px solid color-mix(in srgb,var(--tier-color) 42%,transparent); color:var(--tier-color); background:linear-gradient(180deg,color-mix(in srgb,var(--tier-color) 10%,transparent),rgba(0,0,0,.2)); font:800 7px Arial,sans-serif; letter-spacing:.12em; cursor:pointer; transition:background .15s ease,color .15s ease,border-color .15s ease; }
+.armory-view-details:hover { color:#251a0d; border-color:#ffe5a8; background:linear-gradient(180deg,#fff0bd,#d6a654); }
+.armory-empty { padding:48px 15px; border:1px dashed rgba(201,162,75,.3); color:#aa9a7c; text-align:center; font:12px Arial,sans-serif; }
+.armory-bottom { display:flex; align-items:center; gap:17px; margin:35px 7px 0; padding:21px 24px; border:1px solid rgba(203,163,90,.34); background:linear-gradient(110deg,rgba(84,42,28,.27),rgba(21,17,14,.96) 60%); }
+.armory-bottom-sigil { display:grid; place-items:center; flex:0 0 48px; width:48px; height:48px; border:1px solid rgba(224,188,119,.45); border-radius:50%; color:#edce8a; font-size:21px; box-shadow:0 0 20px rgba(210,165,80,.1); }
+.armory-bottom > div { flex:1; }
+.armory-bottom .armory-eyebrow { margin-bottom:4px; }
+.armory-bottom h2 { margin:0 0 5px; color:#f1dfbd; font:700 20px Georgia,serif; }
+.armory-bottom p:not(.armory-eyebrow) { margin:0; color:#a99b85; font:10px/1.6 Arial,sans-serif; }
+.armory-gold-link { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:39px; padding:0 14px; border:1px solid #e7c779; color:#38240e; background:linear-gradient(180deg,#fff0bd,#d4a04c); box-shadow:inset 0 1px rgba(255,255,255,.7),0 3px 0 #593c1d; font:800 8px Arial,sans-serif; letter-spacing:.11em; text-decoration:none; white-space:nowrap; }
+.armory-gold-link:hover { filter:brightness(1.08); transform:translateY(-1px); }
+.armory-footer { display:flex; justify-content:space-between; gap:12px; margin:20px 7px 0; padding:12px 4px 0; border-top:1px solid rgba(198,158,90,.18); color:#6e6354; font:700 7px/1.5 Arial,sans-serif; letter-spacing:.09em; }
+.armory-dialog { position:relative; width:min(870px,calc(100% - 26px)); max-width:870px; max-height:min(88vh,850px); padding:30px; overflow:auto; border:1px solid #caa153; color:#eee1ca; background:linear-gradient(145deg,#291d16,#100e0c 60%,#171716); box-shadow:0 25px 80px rgba(0,0,0,.82),inset 0 1px rgba(255,255,255,.07); }
+.armory-dialog::backdrop { background:rgba(0,0,0,.82); backdrop-filter:blur(6px); }
+.armory-dialog-close-form { position:absolute; top:9px; right:10px; z-index:4; margin:0; }
+.armory-dialog-close { display:grid; place-items:center; width:34px; height:34px; border:1px solid rgba(222,187,119,.38); color:#e5c98e; background:rgba(0,0,0,.35); font:25px Georgia,serif; cursor:pointer; }
+.armory-dialog-layout { display:grid; grid-template-columns:minmax(210px,.72fr) minmax(0,1.5fr); gap:27px; }
+.armory-dialog-art-frame { position:relative; display:grid; place-items:center; min-height:300px; border:1px solid rgba(205,163,91,.3); background:radial-gradient(ellipse at center,rgba(201,162,75,.12),rgba(0,0,0,.32) 70%); }
+.armory-dialog-art-frame img { width:100%; max-height:320px; object-fit:contain; padding:15px; }
+.armory-dialog-number { position:absolute; bottom:10px; color:#a88b56; font:800 8px Arial,sans-serif; letter-spacing:.16em; }
+.armory-dialog-content { padding:12px 7px 5px 0; }
+.armory-dialog-content .armory-eyebrow { display:block; padding-right:25px; }
+.armory-dialog-content h2 { margin:0 0 9px; color:#f4dfb4; font:700 clamp(28px,4vw,39px)/1 Georgia,serif; }
+.armory-dialog-lore { margin:0 0 13px; color:#b3a58d; font:11px/1.65 Arial,sans-serif; }
+.armory-ability-types { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.armory-ability-types .armory-type-badge { min-height:24px; padding:5px 9px; font-size:8px; }
+.armory-dialog-meta { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.armory-meta-chip { display:grid; gap:4px; min-width:100px; padding:8px 10px; border:1px solid rgba(201,162,75,.25); background:rgba(201,162,75,.06); }
+.armory-meta-chip span { color:#928269; font:800 7px Arial,sans-serif; letter-spacing:.14em; }
+.armory-meta-chip strong { color:#f0d78c; font:700 13px Georgia,serif; }
+.armory-ability-heading { display:flex; align-items:center; gap:10px; margin:13px 0 8px; color:#d8b96f; font:800 8px Arial,sans-serif; letter-spacing:.17em; }
+.armory-ability-heading i { flex:1; height:1px; background:linear-gradient(90deg,rgba(201,162,75,.42),transparent); }
+.armory-ability-list { display:grid; gap:7px; margin:0; padding:0; list-style:none; }
+.armory-ability-list li { position:relative; padding:9px 11px 9px 27px; border:1px solid rgba(204,167,103,.13); color:#e4d6bb; background:rgba(255,255,255,.025); font:11px/1.5 Arial,sans-serif; }
+.armory-ability-list li::before { content:"✦"; position:absolute; left:10px; top:9px; color:#d8b66e; font-size:10px; }
+@media (max-width:1100px) { .armory-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.armory-hero{padding:26px 28px}.armory-card{grid-template-columns:91px minmax(0,1fr);min-height:196px}.armory-card-art{width:91px;height:134px} }
+@media (max-width:800px) { .armory-toolbar{grid-template-columns:1fr 1fr}.armory-search{grid-column:1/-1}.armory-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.armory-tier-tabs{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:620px) { .armory-hero{grid-template-columns:minmax(0,1fr) 125px;min-height:248px;padding:22px 14px}.armory-hero-art-wrap{min-height:170px}.armory-hero-art{max-height:165px}.armory-art-orbit{width:144px;height:144px}.armory-orbit-two{width:120px;height:120px}.armory-hero h1{font-size:clamp(28px,7vw,39px)}.armory-intro{font-size:10px}.armory-stats{margin-top:15px}.armory-stats div{min-width:0;padding:0 8px}.armory-stats strong{font-size:19px}.armory-stats span{font-size:6px;letter-spacing:.06em}.armory-section-heading h2{font-size:19px}.armory-tier-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.armory-toolbar{grid-template-columns:1fr;padding:10px}.armory-search{grid-column:auto}.armory-card-grid{grid-template-columns:1fr}.armory-card{grid-template-columns:100px minmax(0,1fr);min-height:181px}.armory-card-art{width:100px;height:139px}.armory-card-lore{min-height:0}.armory-tier-heading{grid-template-columns:42px minmax(0,1fr) auto;gap:9px}.armory-tier-emblem{width:38px;height:38px}.armory-tier-heading h2{font-size:17px}.armory-tier-heading span{font-size:8px}.armory-tier-heading > b{font-size:8px}.armory-bottom{align-items:flex-start;flex-wrap:wrap;padding:15px}.armory-bottom > div{min-width:calc(100% - 70px)}.armory-gold-link{margin-left:64px}.armory-footer{flex-direction:column}.armory-footer span:last-child{max-width:100%}.armory-dialog{padding:37px 17px 18px}.armory-dialog-layout{grid-template-columns:1fr;gap:15px}.armory-dialog-art-frame{min-height:185px;max-height:210px}.armory-dialog-art-frame img{max-height:190px;width:auto}.armory-dialog-content{padding:0}.armory-dialog-content h2{font-size:28px} }
+@media (max-width:380px) { .armory-hero{grid-template-columns:minmax(0,1fr) 92px;padding-inline:11px}.armory-hero-art{max-height:135px}.armory-stats div{padding:0 5px}.armory-stats strong{font-size:17px}.armory-stats span{font-size:5px}.armory-card{grid-template-columns:86px minmax(0,1fr);gap:8px;padding:9px}.armory-card-art{width:86px;height:128px}.armory-card-identity h3{font-size:16px} }
+@media (prefers-reduced-motion:reduce) { .armory-hero-art{animation:none}.armory-card,.armory-tier-tab,.armory-gold-link{transition:none} }

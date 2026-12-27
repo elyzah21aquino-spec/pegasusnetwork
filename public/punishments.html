@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100c0b">
+  <meta name="description" content="Search real PEGASUSPVP LiteBans punishment records, review player history, submit reports, and appeal punishments.">
+  <title>PEGASUSPVP — Punishment Center</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090909;
+      --panel: rgba(24, 18, 17, .92);
+      --panel-2: #1b1412;
+      --line: rgba(205, 160, 83, .26);
+      --line-strong: rgba(224, 174, 91, .58);
+      --text: #f4ead9;
+      --muted: #ad9e8d;
+      --gold: #e5b95f;
+      --gold-light: #ffdf96;
+      --gold-dark: #8b5a25;
+      --red: #a62d27;
+      --red-bright: #e35a45;
+      --green: #83b98a;
+      --blue: #9bb9d6;
+      --radius: 12px;
+      --shadow: 0 18px 50px rgba(0,0,0,.38);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text); overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(138,35,29,.28), transparent 47%),
+        radial-gradient(ellipse at 90% 28%, rgba(153,93,40,.12), transparent 42%),
+        linear-gradient(180deg, #17100f 0, #090909 520px, #0d0a09 100%);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    .shell { width: min(1180px, calc(100% - 30px)); margin: 0 auto; }
+    .site-header {
+      min-height: 166px; position: relative; overflow: hidden; isolation: isolate;
+      border: 1px solid rgba(255,220,151,.14); border-bottom: 0;
+      background: #24110f url('/assets/pegasus-hero.webp') center 43% / cover no-repeat;
+      box-shadow: 0 16px 45px rgba(0,0,0,.45);
+    }
+    .site-header::before { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(10,5,5,.9),rgba(14,7,6,.48) 53%,rgba(10,5,5,.78)),linear-gradient(0deg,rgba(8,7,6,.76),transparent 65%); }
+    .header-inner { min-height:166px; padding:52px 30px 22px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .account-actions { position:absolute; z-index:2; top:12px; right:16px; display:flex; gap:8px; }
+    .account-link { min-height:35px; display:inline-flex; align-items:center; justify-content:center; padding:8px 14px; color:#fff0cc; background:rgba(16,11,10,.76); border:1px solid rgba(255,222,151,.55); border-radius:4px; text-decoration:none; font:700 10px Arial,sans-serif; letter-spacing:.12em; transition:.18s ease; }
+    .account-link.register { color:#2e1a0b; background:linear-gradient(#ffedba,#d49a41); border-color:#ffe4a2; }
+    .account-link:hover { transform:translateY(-1px); filter:brightness(1.12); box-shadow:0 0 14px rgba(232,180,89,.2); }
+    .brand { text-decoration:none; display:inline-block; min-width:0; }
+    .brand strong { display:block; max-width:100%; color:transparent; font-size:clamp(25px,4vw,45px); letter-spacing:.055em; line-height:1; text-transform:uppercase; -webkit-text-stroke:.4px #43180f; background:linear-gradient(180deg,#fff1c4 0%,#f6c55c 34%,#f17a36 63%,#b82b20 100%); -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 3px 4px #000) drop-shadow(0 0 13px rgba(229,70,35,.34)); animation:brandBurn 2.8s ease-in-out infinite; }
+    @keyframes brandBurn { 0%,100% { filter:drop-shadow(0 3px 4px #000) drop-shadow(0 0 8px rgba(229,70,35,.3)); background-position:50% 0; } 48% { filter:drop-shadow(0 3px 4px #000) drop-shadow(0 0 15px rgba(244,105,40,.52)); background-position:50% 18%; } }
+    .header-note { color:#ead7b6; font:11px Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; text-align:right; }
+    .header-note b { display:block; color:var(--gold-light); font-size:13px; margin-bottom:5px; }
+    .nav-frame { margin:0 7px 23px; padding:6px; background:linear-gradient(180deg,#e6c477,#76501f 13%,#2b1d16 52%,#9a7132 90%,#f1d58f); border:1px solid #1b1710; box-shadow:0 5px 0 #050505,0 9px 18px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.24); }
+    .main-nav { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; border:1px solid #5e3c12; background:linear-gradient(#774b16,#b27b2c); }
+    .main-nav a { min-width:0; min-height:53px; display:flex; align-items:center; justify-content:center; padding:10px 6px; color:#2b1a08; background:linear-gradient(180deg,#fff0b9,#f4d47f 28%,#dba342 76%,#b87927); border:1px solid #fff0bd; outline:1px solid rgba(105,66,19,.78); outline-offset:-4px; text-decoration:none; font-size:14px; font-weight:800; white-space:nowrap; text-shadow:0 1px 0 rgba(255,255,255,.65); transition:.16s ease; }
+    .main-nav a:hover,.main-nav a[aria-current="page"] { background:linear-gradient(180deg,#fff9dc,#ffe69a 34%,#edbc56 76%,#c88a30); transform:translateY(-1px); filter:brightness(1.06); }
+    .main-nav a:focus-visible,.account-link:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible { outline:2px solid var(--gold-light); outline-offset:3px; }
+    main { padding-bottom:42px; }
+    .hero { position:relative; overflow:hidden; isolation:isolate; padding:clamp(24px,4vw,44px); margin-bottom:20px; border:1px solid rgba(200,70,52,.52); background:linear-gradient(105deg,rgba(12,8,8,.98),rgba(58,13,12,.95) 48%,rgba(17,11,9,.98)); box-shadow:inset 0 0 0 2px rgba(229,185,95,.12),var(--shadow); }
+    .hero::before { content:""; position:absolute; z-index:-1; inset:-40%; opacity:.48; background:repeating-linear-gradient(164deg,transparent 0 33px,rgba(255,193,95,.14) 34px,transparent 36px,transparent 70px); transform:translateX(-12%); animation:speedSweep 16s linear infinite; }
+    .hero::after { content:""; position:absolute; z-index:-1; width:35%; height:150%; top:-20%; right:-7%; transform:skewX(-24deg); border-left:1px solid rgba(255,213,130,.2); border-right:1px solid rgba(255,213,130,.1); background:linear-gradient(90deg,rgba(171,42,24,.14),rgba(255,181,70,.07),transparent); }
+    @keyframes speedSweep { to { transform:translateX(12%); } }
+    .eyebrow { margin:0 0 9px; color:#d9a954; font:700 10px Arial,sans-serif; letter-spacing:.25em; text-transform:uppercase; }
+    h1 { margin:0; color:#ffe4a4; font-size:clamp(32px,5vw,54px); line-height:1; letter-spacing:.045em; text-transform:uppercase; text-shadow:0 3px 0 #411510,0 8px 23px #000; }
+    .hero p { max-width:720px; margin:12px 0 0; color:#d7c4ae; font-size:15px; line-height:1.65; }
+    .hero-rule { position:absolute; right:28px; bottom:24px; width:130px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),var(--red-bright),transparent); transform:rotate(-22deg); opacity:.7; }
+    .section-title { margin:0 0 13px; display:flex; align-items:center; justify-content:space-between; gap:12px; color:#f5d99c; font-size:18px; letter-spacing:.04em; }
+    .section-title small { color:#a99780; font:10px Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+    .stats-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:18px; }
+    .stat-card,.panel { border:1px solid var(--line); background:linear-gradient(145deg,rgba(35,24,21,.94),rgba(15,13,12,.96)); box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.035); }
+    .stat-card { padding:17px 18px; position:relative; overflow:hidden; }
+    .stat-card::after { content:""; position:absolute; inset:auto 0 0; height:2px; background:linear-gradient(90deg,transparent,var(--red),var(--gold),transparent); opacity:.75; }
+    .stat-label { color:#bba990; font:10px Arial,sans-serif; letter-spacing:.14em; text-transform:uppercase; }
+    .stat-value { display:block; margin-top:9px; color:#ffe1a0; font:700 29px Georgia,serif; }
+    .stat-foot { display:block; margin-top:3px; color:#877b70; font:10px Arial,sans-serif; }
+    .panel { padding:18px; margin-bottom:17px; border-radius:var(--radius); }
+    .panel-head { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:14px; }
+    .panel-head h2 { margin:0; color:#f4d99c; font-size:18px; }
+    .panel-head p { margin:5px 0 0; color:#a79682; font:11px/1.4 Arial,sans-serif; }
+    .chip { padding:5px 8px; border:1px solid rgba(224,174,91,.25); border-radius:3px; color:#d6b56e; font:9px Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; }
+    .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .field { display:flex; flex-direction:column; gap:6px; min-width:0; }
+    .field.full { grid-column:1/-1; }
+    .field label { color:#d5c4ac; font:700 10px Arial,sans-serif; letter-spacing:.11em; text-transform:uppercase; }
+    .field input,.field select,.field textarea,.filter-select,.search-input { width:100%; min-width:0; color:#f4ead9; background:#0c0b0a; border:1px solid rgba(209,166,91,.32); border-radius:5px; padding:11px 12px; outline:none; transition:border-color .16s,box-shadow .16s; }
+    .field input:focus,.field select:focus,.field textarea:focus,.filter-select:focus,.search-input:focus { border-color:#dcb45f; box-shadow:0 0 0 3px rgba(214,165,77,.12); }
+    .field textarea { min-height:100px; resize:vertical; line-height:1.5; }
+    .field input::placeholder,.field textarea::placeholder,.search-input::placeholder { color:#766b60; }
+    .field select option,.filter-select option { background:#171210; }
+    .form-note { margin:8px 0 0; color:#948779; font:10px/1.5 Arial,sans-serif; }
+    .actions { display:flex; align-items:center; flex-wrap:wrap; gap:9px; margin-top:13px; }
+    .btn { min-height:39px; border:1px solid #9d682e; border-radius:4px; padding:10px 15px; color:#2c1b0c; background:linear-gradient(180deg,#ffe8a8,#d49a41); box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #4d2e15; cursor:pointer; font:700 10px Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; transition:transform .15s,filter .15s; }
+    .btn:hover { transform:translateY(-1px); filter:brightness(1.08); }
+    .btn:active { transform:translateY(1px); }
+    .btn.secondary { color:#f2d8b5; background:linear-gradient(180deg,#39201c,#211311); border-color:#854036; box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 3px 0 #100807; }
+    .btn:disabled { cursor:not-allowed; opacity:.55; transform:none; }
+    .notice { display:none; margin:11px 0 0; padding:10px 12px; border-left:2px solid var(--gold); background:rgba(226,178,83,.08); color:#e6d1a5; font:11px/1.5 Arial,sans-serif; }
+    .notice.show { display:block; }
+    .notice.error { border-color:#d95748; background:rgba(164,43,35,.1); color:#f0b2a7; }
+    .notice.success { border-color:#79ac7d; color:#b5d9b5; background:rgba(75,128,81,.1); }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 12px; }
+    .search-input { flex:1 1 250px; }
+    .filter-select { flex:0 1 150px; padding:10px; }
+    .table-wrap { width:100%; overflow:auto; border:1px solid rgba(205,160,83,.16); border-radius:6px; }
+    table { width:100%; min-width:730px; border-collapse:collapse; text-align:left; }
+    th { padding:11px 12px; color:#bfa271; background:#100d0c; border-bottom:1px solid var(--line); font:700 9px Arial,sans-serif; letter-spacing:.14em; text-transform:uppercase; }
+    td { padding:11px 12px; color:#d4c8b8; border-bottom:1px solid rgba(205,160,83,.1); font:12px/1.4 Arial,sans-serif; vertical-align:middle; }
+    tbody tr:last-child td { border-bottom:0; }
+    tbody tr:hover { background:rgba(155,50,39,.1); }
+    .player-cell strong { display:block; color:#f5e2c2; font:700 13px Georgia,serif; }
+    .player-cell small { display:block; margin-top:4px; color:#867b6f; font:10px Arial,sans-serif; }
+    .type-pill,.status-pill { display:inline-flex; align-items:center; padding:4px 7px; border-radius:3px; border:1px solid rgba(213,172,102,.28); color:#e5c27b; background:rgba(194,145,68,.08); font:700 9px Arial,sans-serif; letter-spacing:.06em; text-transform:uppercase; }
+    .status-pill.active { color:#9bd1a0; border-color:rgba(105,171,113,.32); background:rgba(58,121,66,.13); }
+    .status-pill.expired,.status-pill.revoked { color:#e99a8d; border-color:rgba(205,77,63,.32); background:rgba(133,37,29,.13); }
+    .status-pill.permanent { color:#f1c77c; border-color:rgba(221,163,67,.4); }
+    .status-pill.recorded { color:#a9b6c8; border-color:rgba(134,157,181,.3); }
+    .detail-button { border:1px solid rgba(218,172,91,.35); border-radius:3px; padding:6px 8px; color:#e5c27b; background:rgba(170,93,40,.08); cursor:pointer; font:700 9px Arial,sans-serif; letter-spacing:.08em; }
+    .detail-button:hover { background:rgba(170,93,40,.2); }
+    .pagination { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:12px; color:#9d8e7d; font:11px Arial,sans-serif; }
+    .pagination div { display:flex; gap:7px; }
+    .empty-state { padding:24px 12px; color:#a79888; text-align:center; font:12px/1.6 Arial,sans-serif; }
+    .detail-box { display:none; margin-top:14px; padding:15px; border:1px solid rgba(213,167,89,.26); background:linear-gradient(125deg,rgba(58,23,18,.55),rgba(13,12,11,.92)); border-radius:7px; }
+    .detail-box.show { display:block; }
+    .detail-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .detail-item span { display:block; color:#9c8c7a; font:9px Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+    .detail-item strong { display:block; margin-top:5px; color:#f4e4c7; font:12px/1.4 Arial,sans-serif; overflow-wrap:anywhere; }
+    .detail-reason { margin:14px 0 0; padding:12px; color:#d9cbb9; background:rgba(0,0,0,.23); border-left:2px solid var(--red); font:12px/1.6 Arial,sans-serif; white-space:pre-wrap; }
+    .auth-gate { padding:16px; border:1px dashed rgba(213,167,89,.3); color:#c8b59b; background:rgba(0,0,0,.2); text-align:center; font:12px/1.6 Arial,sans-serif; }
+    .auth-gate a { color:#f4d38e; text-decoration-thickness:1px; text-underline-offset:3px; }
+    .auth-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; padding:10px 12px; border:1px solid var(--line); background:rgba(0,0,0,.24); color:#bdaa91; font:11px Arial,sans-serif; }
+    .auth-bar strong { color:#f3d89e; }
+    .cases-list { display:grid; gap:9px; }
+    .recent-list { display:grid; gap:8px; }
+    .recent-item { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) auto; align-items:center; gap:12px; padding:10px 12px; border:1px solid rgba(205,160,83,.14); background:rgba(0,0,0,.2); }
+    .recent-player { color:#f2dfbd; font:700 13px Georgia,serif; overflow-wrap:anywhere; }
+    .recent-reason { color:#aa9b89; font:11px/1.45 Arial,sans-serif; overflow-wrap:anywhere; }
+    .recent-meta { display:block; margin-top:4px; color:#827668; font:9px Arial,sans-serif; }
+    .case-card { padding:12px; border:1px solid rgba(205,160,83,.17); border-radius:6px; background:rgba(0,0,0,.22); }
+    .case-top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+    .case-top strong { color:#f1ddb6; font-size:13px; }
+    .case-meta { margin-top:6px; color:#998a78; font:10px/1.5 Arial,sans-serif; }
+    .case-response { margin:9px 0 0; padding:8px 10px; border-left:2px solid var(--gold-dark); background:rgba(218,168,83,.06); color:#d2c2aa; font:11px/1.5 Arial,sans-serif; }
+    .staff-card { border-color:rgba(180,70,51,.38); }
+    .staff-review { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px 0; border-top:1px solid rgba(205,160,83,.12); }
+    .staff-review:first-child { border-top:0; }
+    .staff-review h3 { margin:0 0 5px; color:#edcea0; font-size:13px; }
+    .staff-review p { margin:0; color:#a99987; font:11px/1.55 Arial,sans-serif; overflow-wrap:anywhere; }
+    .staff-controls { display:grid; gap:7px; margin-top:10px; }
+    .staff-controls select,.staff-controls input,.staff-controls textarea { width:100%; padding:8px; color:#f3eadc; background:#0a0908; border:1px solid rgba(213,167,89,.3); border-radius:4px; font:11px Arial,sans-serif; }
+    .staff-controls textarea { min-height:55px; }
+    .footer { padding:14px 12px 26px; border-top:1px solid rgba(226,195,135,.15); color:#948879; font:10px/1.6 Arial,sans-serif; }
+    .footer a { color:#cfab6d; }
+    .particle-layer { position:fixed; z-index:0; inset:0; overflow:hidden; pointer-events:none; }
+    .ember { position:absolute; bottom:-10px; left:var(--x); width:var(--size); height:var(--size); border-radius:50%; opacity:var(--opacity); background:#e6a35a; box-shadow:0 0 10px rgba(205,67,36,.7); animation:rise var(--duration) linear var(--delay) infinite; }
+    @keyframes rise { to { transform:translate3d(var(--drift),-110vh,0); opacity:0; } }
+    .shell { position:relative; z-index:1; }
+    @media (max-width:900px) { .main-nav { grid-template-columns:repeat(4,minmax(0,1fr)); } .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:620px) {
+      .shell { width:calc(100% - 16px); }
+      .site-header,.header-inner { min-height:230px; }
+      .header-inner { align-items:flex-end; padding:62px 14px 18px; }
+      .header-note { max-width:110px; font-size:9px; line-height:1.5; }
+      .brand strong { font-size:clamp(22px,6.1vw,31px); letter-spacing:.015em; }
+      .account-actions { top:8px; right:8px; }
+      .account-link { min-height:32px; padding:7px 10px; font-size:9px; }
+      .nav-frame { margin:0 2px 15px; padding:4px; }
+      .main-nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .main-nav a { min-height:42px; padding:8px 4px; font-size:13px; }
+      .hero { padding:23px 17px; }
+      .hero-rule { display:none; }
+      .stats-grid { gap:8px; }
+      .stat-card { padding:13px 12px; }
+      .stat-value { font-size:24px; }
+      .panel { padding:13px; }
+      .form-grid { grid-template-columns:1fr; }
+      .field.full { grid-column:auto; }
+      .detail-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .staff-review { grid-template-columns:1fr; }
+      .recent-item { grid-template-columns:1fr auto; }
+      .recent-reason { grid-column:1/-1; grid-row:2; }
+      .pagination { align-items:flex-start; flex-direction:column; }
+      .auth-bar { align-items:flex-start; flex-direction:column; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+    }
+
+    /* Punishment archive layout: compact, table-led, crimson and antique gold. */
+    .visually-hidden { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
+    .punishment-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:22px; padding:10px 4px 21px; margin-bottom:13px; border-bottom:1px solid rgba(213,165,91,.2); }
+    .heading-copy { min-width:0; max-width:690px; }
+    .punishment-heading .eyebrow { margin-bottom:8px; }
+    .punishment-heading h1 { font-size:clamp(31px,4vw,43px); letter-spacing:.02em; }
+    .punishment-heading .heading-copy > p:last-child { max-width:670px; margin:9px 0 0; color:#b9aa98; font:12px/1.55 Arial,sans-serif; }
+    .punishment-actions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; flex:0 0 auto; }
+    .punishment-actions .btn { min-height:42px; padding:11px 15px; text-align:center; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+    .punishment-actions .action-report { color:#fff1d4; border-color:#9f3e31; background:linear-gradient(180deg,#9e3028,#671d1a); box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 3px 0 #310d0b,0 0 18px rgba(173,46,35,.16); }
+    .punishment-actions .action-appeal { color:#f6d99e; border-color:#80532a; }
+    .punishment-actions .action-rules { color:#31200d; border-color:#d3ad64; background:linear-gradient(180deg,#f4d997,#bd8738); }
+    .archive-summary { margin:0 0 15px; }
+    .archive-summary .stats-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:0; }
+    .archive-summary .stat-card { padding:10px 13px; border-radius:5px; background:linear-gradient(135deg,rgba(39,24,21,.9),rgba(17,13,12,.96)); }
+    .archive-summary .stat-value { margin-top:4px; font-size:22px; }
+    .archive-summary .stat-foot { margin-top:1px; font-size:9px; }
+    .summary-meta { display:flex; align-items:center; gap:8px; margin:7px 2px 0; color:#847667; font:9px Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+    .summary-dot { width:5px; height:5px; border-radius:50%; background:#9d4938; box-shadow:0 0 8px rgba(200,74,49,.6); }
+    .archive-panel { padding:0; overflow:hidden; border-color:rgba(207,159,83,.32); border-radius:7px; background:linear-gradient(160deg,rgba(26,19,17,.98),rgba(10,9,8,.98)); }
+    .archive-heading { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:18px 19px 14px; border-bottom:1px solid rgba(205,160,83,.16); }
+    .archive-heading .eyebrow { margin-bottom:5px; font-size:9px; }
+    .archive-heading h2 { margin:0; color:#f1dba9; font:700 20px Georgia,serif; letter-spacing:.02em; }
+    .archive-description { margin:5px 0 0; color:#998b7c; font:11px/1.45 Arial,sans-serif; }
+    .archive-toolbar { display:grid; grid-template-columns:auto minmax(260px,1fr); gap:12px; align-items:stretch; padding:12px 14px; background:linear-gradient(90deg,rgba(96,28,23,.32),rgba(20,14,12,.5)); border-bottom:1px solid rgba(208,163,91,.19); }
+    .archive-tabs { display:flex; flex-wrap:wrap; align-items:stretch; gap:4px; padding:3px; border:1px solid rgba(213,167,89,.22); border-radius:5px; background:rgba(5,5,5,.4); }
+    .archive-tab { min-width:78px; min-height:38px; padding:9px 13px; border:1px solid transparent; border-radius:3px; color:#c2b19c; background:transparent; cursor:pointer; font:700 10px Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; transition:background .16s,border-color .16s,color .16s,transform .16s; }
+    .archive-tab:hover { color:#ffedc9; background:rgba(143,46,35,.16); }
+    .archive-tab.active,.archive-tab[aria-selected="true"] { color:#fff0cf; border-color:rgba(224,171,88,.65); background:linear-gradient(180deg,#96382d,#5d1c19); box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 2px 8px rgba(0,0,0,.25); }
+    .archive-search { display:flex; align-items:stretch; gap:6px; min-width:0; }
+    .archive-search .search-input { min-width:100px; padding:10px 12px; border-radius:4px; background:#0a0908; }
+    .archive-search .btn { min-height:40px; padding:9px 13px; }
+    .archive-subtoolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 15px; }
+    .archive-caption { color:#9a8976; font:9px Arial,sans-serif; letter-spacing:.13em; text-transform:uppercase; }
+    .archive-controls { display:flex; align-items:center; gap:7px; }
+    .archive-controls .filter-select { flex:0 1 160px; padding:8px 10px; font-size:10px; }
+    .archive-controls .btn { min-height:34px; padding:7px 11px; font-size:9px; }
+    .archive-table-wrap { border:0; border-top:1px solid rgba(206,160,87,.2); border-radius:0; }
+    .archive-table { min-width:720px; table-layout:fixed; }
+    .archive-table th { padding:12px 13px; color:#e6c98d; background:linear-gradient(90deg,#3b1714,#211411); border-bottom:1px solid rgba(212,164,87,.44); font-size:9px; }
+    .archive-table th:nth-child(1) { width:19%; }
+    .archive-table th:nth-child(2) { width:15%; }
+    .archive-table th:nth-child(3) { width:34%; }
+    .archive-table th:nth-child(4) { width:16%; }
+    .archive-table th:nth-child(5) { width:16%; }
+    .archive-table td { padding:12px 13px; color:#cbbda9; border-bottom:1px solid rgba(199,160,104,.1); font:11px/1.45 Arial,sans-serif; overflow-wrap:anywhere; }
+    .archive-table tbody tr:nth-child(even) { background:rgba(255,255,255,.018); }
+    .archive-table tbody tr:hover { background:rgba(154,44,34,.13); }
+    .player-cell { min-width:0; }
+    .player-open { display:block; max-width:100%; padding:0; border:0; color:#f0d59b; background:none; cursor:pointer; text-align:left; font:700 12px Georgia,serif; overflow-wrap:anywhere; }
+    .player-open:hover { color:#fff0c9; text-decoration:underline; text-decoration-color:#a74b39; text-underline-offset:3px; }
+    .player-cell small { font-size:9px; }
+    .expiry-cell strong { display:block; color:#e5d3b5; font:600 10px/1.4 Arial,sans-serif; }
+    .expiry-cell .status-pill { margin-top:5px; font-size:8px; }
+    .pagination { padding:12px 15px; border-top:1px solid rgba(205,160,83,.13); }
+    .pagination .btn { min-height:34px; padding:7px 11px; font-size:9px; }
+    .recent-disclosure { padding:0; overflow:hidden; }
+    .recent-disclosure > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; color:#e8d2a5; cursor:pointer; list-style:none; font:700 12px Arial,sans-serif; }
+    .recent-disclosure > summary::-webkit-details-marker { display:none; }
+    .recent-disclosure > summary::after { content:'+'; color:#dfb867; font:18px Georgia,serif; }
+    .recent-disclosure[open] > summary::after { content:'−'; }
+    .recent-disclosure > summary small { margin-left:auto; color:#887968; font:9px Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+    .recent-disclosure .recent-list { padding:0 14px 14px; }
+    .ticket-panel { scroll-margin-top:20px; }
+    .ticket-panel:target { border-color:rgba(221,169,86,.72); box-shadow:0 0 0 3px rgba(207,151,64,.1),var(--shadow); }
+    @media (max-width:900px) {
+      .punishment-heading { align-items:flex-start; flex-direction:column; }
+      .punishment-actions { justify-content:flex-start; }
+      .archive-toolbar { grid-template-columns:1fr; }
+      .archive-tabs { width:100%; }
+      .archive-tab { flex:1 1 75px; }
+    }
+    @media (max-width:620px) {
+      .punishment-heading { padding:8px 2px 15px; }
+      .punishment-heading h1 { font-size:35px; }
+      .punishment-actions { width:100%; display:grid; grid-template-columns:1fr 1fr; }
+      .punishment-actions .action-rules { grid-column:1/-1; }
+      .archive-summary .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .archive-heading { padding:15px 13px 12px; }
+      .archive-toolbar { padding:10px; }
+      .archive-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px; }
+      .archive-tab { min-width:0; padding:8px 4px; font-size:9px; letter-spacing:.04em; }
+      .archive-search { display:grid; grid-template-columns:minmax(0,1fr) auto; }
+      .archive-search .search-input { grid-column:1/-1; }
+      .archive-search .search-clear { min-width:70px; }
+      .archive-subtoolbar { align-items:flex-start; flex-direction:column; padding:10px; }
+      .archive-controls { width:100%; }
+      .archive-controls .filter-select { flex:1; }
+      .archive-table { min-width:680px; }
+      .archive-table td { padding:10px; }
+      .recent-disclosure > summary { padding:13px; }
+      .recent-disclosure > summary small { display:none; }
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/pegasus-unified.css">
+</head>
+<body>
+  <div class="particle-layer" id="particles" aria-hidden="true"></div>
+  <div class="shell">
+    <div class="site-header-mount" data-site-header data-header-section="FAIR PLAY · PUNISHMENT CENTER"></div>
+    <div class="nav-frame">
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/">Home</a><a href="/store">Store</a><a href="/punishments" aria-current="page">Punishments</a><a href="/leaderboard">Leaderboard</a><a href="/guard">Guard</a><a href="/client">Client</a><a href="/rules.html">Rules</a>
+      </nav>
+    </div>
+
+    <main>
+      <section class="punishment-heading" aria-labelledby="page-title">
+        <div class="heading-copy">
+          <p class="eyebrow">PEGASUSPVP · OFFICIAL MODERATION RECORDS</p>
+          <h1 id="page-title">Punishments</h1>
+          <p>Search the official LiteBans archive and review recorded actions. All public entries are read-only and retrieved from the server database.</p>
+        </div>
+        <nav class="punishment-actions" aria-label="Punishment actions">
+          <a class="btn action-report" href="#report">Report Player</a>
+          <a class="btn secondary action-appeal" href="#appeal">Appeal Ticket</a>
+          <a class="btn action-rules" href="/rules.html">Read Rules</a>
+          <a class="btn secondary" href="/support">Contact Support</a>
+        </nav>
+      </section>
+
+      <section class="archive-summary" aria-label="Punishment overview">
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-label">Total bans</span><strong class="stat-value" id="stat-total-bans">—</strong><span class="stat-foot">LiteBans records</span></article>
+          <article class="stat-card"><span class="stat-label">Active bans</span><strong class="stat-value" id="stat-active-bans">—</strong><span class="stat-foot">Current restrictions</span></article>
+          <article class="stat-card"><span class="stat-label">Active mutes</span><strong class="stat-value" id="stat-active-mutes">—</strong><span class="stat-foot">Chat restrictions</span></article>
+          <article class="stat-card"><span class="stat-label">Active warnings</span><strong class="stat-value" id="stat-active-warnings">—</strong><span class="stat-foot">Recorded warnings</span></article>
+        </div>
+        <div class="summary-meta"><span id="overview-updated">Waiting for database</span><span class="summary-dot" aria-hidden="true"></span><span>Live LiteBans archive</span></div>
+        <div class="notice" id="database-notice" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel archive-panel" aria-labelledby="history-title">
+        <div class="archive-heading">
+          <div>
+            <p class="eyebrow">PLAYER DATABASE</p>
+            <h2 id="history-title">Punishment History</h2>
+            <p class="archive-description">Select a record type or search a Minecraft username or UUID.</p>
+          </div>
+          <span class="chip" id="history-count">0 records</span>
+        </div>
+
+        <div class="archive-toolbar">
+          <div class="archive-tabs" role="tablist" aria-label="Punishment type">
+            <button class="archive-tab active" type="button" role="tab" aria-selected="true" data-type="ban">Bans</button>
+            <button class="archive-tab" type="button" role="tab" aria-selected="false" data-type="kick">Kicks</button>
+            <button class="archive-tab" type="button" role="tab" aria-selected="false" data-type="mute">Mutes</button>
+            <button class="archive-tab" type="button" role="tab" aria-selected="false" data-type="warning">Warnings</button>
+          </div>
+          <form class="archive-search" id="archive-search-form" role="search">
+            <label class="visually-hidden" for="player-search">Search Minecraft username or UUID</label>
+            <input class="search-input" id="player-search" type="search" maxlength="64" placeholder="Enter a Minecraft username or UUID…" autocomplete="off">
+            <button class="btn search-submit" id="search-button" type="submit">Search</button>
+            <button class="btn secondary search-clear" id="clear-search" type="button">Clear</button>
+          </form>
+        </div>
+
+        <div class="archive-subtoolbar">
+          <span class="archive-caption">Official punishment records</span>
+          <div class="archive-controls">
+            <label class="visually-hidden" for="status-filter">Filter by status</label>
+            <select class="filter-select" id="status-filter" aria-label="Filter punishment status">
+              <option value="all">All statuses</option><option value="active">Active</option><option value="expired">Expired</option><option value="permanent">Permanent</option><option value="revoked">Revoked</option><option value="recorded">Recorded</option><option value="unknown">Unknown</option>
+            </select>
+            <button class="btn secondary refresh-button" id="refresh-history" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <div class="table-wrap archive-table-wrap">
+          <table class="archive-table">
+            <thead><tr><th>Player</th><th>Staff</th><th>Reason</th><th>Date</th><th>Expires</th></tr></thead>
+            <tbody id="punishment-rows"><tr><td colspan="5" class="empty-state">Connecting to LiteBans…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="pagination"><span id="page-label">Page 1</span><div><button class="btn secondary" id="previous-page" type="button" disabled>Previous</button><button class="btn secondary" id="next-page" type="button" disabled>Next</button></div></div>
+        <div class="detail-box" id="punishment-detail" aria-live="polite"></div>
+      </section>
+
+      <details class="panel recent-disclosure">
+        <summary><span>Recent punishment activity</span><small>Latest LiteBans entries</small></summary>
+        <div class="recent-list" id="recent-records"><div class="empty-state">Waiting for LiteBans records…</div></div>
+      </details>
+
+      <section class="panel ticket-panel" id="report" aria-labelledby="report-title">
+        <div class="panel-head"><div><h2 id="report-title">Report Player</h2><p>Send a report to the moderation team. A report never applies a punishment automatically.</p></div><span class="chip">Player reports</span></div>
+        <div class="auth-gate" id="report-auth-gate">Sign in to submit a player report. <a href="/login">Login</a> or <a href="/register">create an account</a>.</div>
+        <form id="report-form" hidden>
+          <div class="form-grid">
+            <div class="field"><label for="reporter-name">Your Minecraft username</label><input id="reporter-name" name="reporter_minecraft_username" required maxlength="16" pattern="[A-Za-z0-9_]{3,16}" placeholder="Your in-game name"></div>
+            <div class="field"><label for="target-name">Reported player's username</label><input id="target-name" name="target_minecraft_username" required maxlength="16" pattern="[A-Za-z0-9_]{3,16}" placeholder="Player to report"></div>
+            <div class="field"><label for="report-category">Violation category</label><select id="report-category" name="category" required><option value="">Choose a category</option><option>Hacking / Cheats</option><option>Kill Aura</option><option>Fly Hacks</option><option>Speed Hacks</option><option>Auto Clicker</option><option>Exploiting</option><option>Abusing Bugs</option><option>Chat Abuse</option><option>Harassment</option><option>Scamming</option><option>Teaming / Cross-Teaming</option><option>Other</option></select></div>
+            <div class="field"><label for="incident-date">Date and approximate time</label><input id="incident-date" name="incident_at" type="datetime-local" required></div>
+            <div class="field full"><label for="report-explanation">What happened?</label><textarea id="report-explanation" name="explanation" required minlength="20" maxlength="2500" placeholder="Describe what happened, where it happened, and what staff should review."></textarea></div>
+            <div class="field full"><label for="report-evidence">Evidence URL</label><input id="report-evidence" name="evidence_url" type="url" placeholder="https://…"><span class="form-note">Use a shareable HTTPS link. Do not post passwords, private information, or harmful downloads.</span></div>
+          </div>
+          <div class="actions"><button class="btn" type="submit">Submit report</button></div>
+        </form>
+        <div class="notice" id="report-notice" role="status" aria-live="polite"></div>
+        <p class="form-note support-prompt">Need help with a report or account issue? <a href="/support">Open a private support ticket</a>.</p>
+      </section>
+
+      <section class="panel ticket-panel" id="appeal" aria-labelledby="appeal-title">
+        <div class="panel-head"><div><h2 id="appeal-title">Punishment Appeal</h2><p>Request a staff review of a LiteBans punishment. Appeals do not remove or change punishments automatically.</p></div><span class="chip">Appeal desk</span></div>
+        <div class="auth-gate" id="appeal-auth-gate">Sign in to submit an appeal. <a href="/login">Login</a> or <a href="/register">create an account</a>.</div>
+        <form id="appeal-form" hidden>
+          <div class="form-grid">
+            <div class="field"><label for="appeal-name">Minecraft username</label><input id="appeal-name" name="minecraft_username" required maxlength="16" pattern="[A-Za-z0-9_]{3,16}" placeholder="Your in-game name"></div>
+            <div class="field"><label for="appeal-id">Punishment ID</label><input id="appeal-id" name="punishment_id" required placeholder="ban:123" pattern="(ban|mute|warning|kick):[0-9]{1,20}"><span class="form-note">Open a punishment's details to see its type and ID.</span></div>
+            <div class="field full"><label for="appeal-explanation">Why should this punishment be reviewed?</label><textarea id="appeal-explanation" name="explanation" required minlength="30" maxlength="3000" placeholder="Explain the situation clearly and respectfully."></textarea></div>
+            <div class="field full"><label for="appeal-evidence">Supporting evidence URL</label><input id="appeal-evidence" name="evidence_url" type="url" placeholder="https://…"></div>
+          </div>
+          <p class="form-note">Minecraft account ownership is marked verified only when a UUID is linked to your account. Otherwise staff will verify the account manually.</p>
+          <div class="actions"><button class="btn" type="submit">Submit appeal</button></div>
+        </form>
+        <div class="notice" id="appeal-notice" role="status" aria-live="polite"></div>
+        <p class="form-note support-prompt">Questions about the appeal process? <a href="/support">Contact PEGASUSPVP Support</a>.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="my-cases-title">
+        <div class="panel-head"><div><h2 id="my-cases-title">My Reports & Appeals</h2><p>Track your submissions and read staff responses.</p></div><span class="chip">Private to your account</span></div>
+        <div class="auth-gate" id="cases-auth-gate">Sign in to view your reports and appeals.</div>
+        <div id="my-cases" hidden>
+          <div class="auth-bar"><span>Signed in as <strong id="signed-in-user">Player</strong></span><button class="btn secondary" id="sign-out" type="button">Sign out</button></div>
+          <h3 class="section-title">My reports <small id="my-report-count">0</small></h3>
+          <div class="cases-list" id="my-reports-list"><div class="empty-state">No reports submitted yet.</div></div>
+          <h3 class="section-title" style="margin-top:18px">My appeals <small id="my-appeal-count">0</small></h3>
+          <div class="cases-list" id="my-appeals-list"><div class="empty-state">No appeals submitted yet.</div></div>
+        </div>
+      </section>
+
+      <section class="panel staff-card" id="staff-panel" hidden aria-labelledby="staff-title">
+        <div class="panel-head"><div><h2 id="staff-title">Staff Review Desk</h2><p>Restricted moderation tools. Changes are recorded in Supabase and do not write to LiteBans.</p></div><span class="chip">Staff only</span></div>
+        <div class="toolbar">
+          <input class="search-input" id="staff-search" type="search" placeholder="Search report ID or player username" aria-label="Search staff reports">
+          <select class="filter-select" id="staff-category" aria-label="Filter report category"><option value="all">All categories</option><option>Hacking / Cheats</option><option>Kill Aura</option><option>Fly Hacks</option><option>Speed Hacks</option><option>Auto Clicker</option><option>Exploiting</option><option>Abusing Bugs</option><option>Chat Abuse</option><option>Harassment</option><option>Scamming</option><option>Teaming / Cross-Teaming</option><option>Other</option></select>
+          <select class="filter-select" id="staff-status"><option value="all">All report statuses</option><option>Pending</option><option>Under Review</option><option>Accepted</option><option>Rejected</option><option>Resolved</option></select>
+          <button class="btn secondary" id="staff-load" type="button">Load reports</button>
+        </div>
+        <div id="staff-reports"><div class="empty-state">Select Load reports to review the queue.</div></div>
+        <h3 class="section-title" style="margin-top:20px">Appeal queue <small>staff view</small></h3>
+        <div class="toolbar"><select class="filter-select" id="staff-appeal-status"><option value="all">All appeal statuses</option><option>Pending</option><option>Under Review</option><option>Accepted</option><option>Denied</option></select><button class="btn secondary" id="staff-load-appeals" type="button">Load appeals</button></div>
+        <div id="staff-appeals"><div class="empty-state">Select Load appeals to review the queue.</div></div>
+        <div class="notice" id="staff-notice" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="footer">Public punishment history is read-only. Reports and appeals are reviewed by authorized staff. <a href="/">Return to PEGASUSPVP home</a>.</footer>
+  </div>
+
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const initialSearch = new URLSearchParams(window.location.search).get('q')?.slice(0, 64) || '';
+    const initialType = ['ban','kick','mute','warning'].includes(new URLSearchParams(window.location.search).get('type')) ? new URLSearchParams(window.location.search).get('type') : 'ban';
+    const state = { page: 1, pages: 0, query: initialSearch, type: initialType, status: 'all', supabase: null, session: null, user: null, staff: false };
+    const fmt = (value) => Number(value || 0).toLocaleString();
+    const safeDate = (value) => value ? new Date(value).toLocaleString() : '—';
+    const setNotice = (el, message, kind = '') => { el.textContent = message; el.className = `notice show${kind ? ` ${kind}` : ''}`; };
+    const api = async (path, options = {}) => {
+      const headers = { ...(options.headers || {}) };
+      if (state.session?.access_token) headers.Authorization = `Bearer ${state.session.access_token}`;
+      if (options.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+      const response = await fetch(path, { ...options, headers, cache: 'no-store' });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+      return data;
+    };
+    const makePill = (value, type = 'status') => {
+      const span = document.createElement('span');
+      span.className = type === 'type' ? 'type-pill' : `status-pill ${String(value).toLowerCase()}`;
+      span.textContent = value;
+      return span;
+    };
+    const textCell = (value) => { const node = document.createElement('td'); node.textContent = value || '—'; return node; };
+
+    async function refreshStats() {
+      try {
+        const stats = await api('/api/punishments/stats');
+        const available = new Set(stats.availableTypes || []);
+        $('stat-total-bans').textContent = available.has('ban') ? fmt(stats.totalBans) : '—';
+        $('stat-active-bans').textContent = available.has('ban') ? fmt(stats.activeBans) : '—';
+        $('stat-active-mutes').textContent = available.has('mute') ? fmt(stats.activeMutes) : '—';
+        $('stat-active-warnings').textContent = available.has('warning') ? fmt(stats.activeWarnings) : '—';
+        $('overview-updated').textContent = `updated ${new Date().toLocaleTimeString()}`;
+        $('database-notice').className = 'notice';
+      } catch (error) {
+        ['stat-total-bans','stat-active-bans','stat-active-mutes','stat-active-warnings'].forEach((id) => $(id).textContent = '—');
+        setNotice($('database-notice'), `${error.message} No placeholder statistics are displayed.`, 'error');
+        $('overview-updated').textContent = 'database unavailable';
+      }
+    }
+
+    function showEmpty(message) {
+      const row = document.createElement('tr');
+      const cell = document.createElement('td'); cell.colSpan = 5; cell.className = 'empty-state'; cell.textContent = message;
+      row.append(cell); $('punishment-rows').replaceChildren(row);
+    }
+
+    async function refreshRecent() {
+      const container = $('recent-records');
+      try {
+        const result = await api('/api/punishments/recent?limit=5');
+        if (!result.records.length) { container.replaceChildren(emptyDiv('No LiteBans punishment records were found.')); return; }
+        const fragment = document.createDocumentFragment();
+        for (const record of result.records) {
+          const item = document.createElement('article'); item.className = 'recent-item';
+          const player = document.createElement('div');
+          const name = document.createElement('strong'); name.className = 'recent-player'; name.textContent = record.playerName;
+          const meta = document.createElement('small'); meta.className = 'recent-meta'; meta.textContent = `${record.type.toUpperCase()} · ${safeDate(record.issuedAt)}`;
+          player.append(name, meta);
+          const reason = document.createElement('div'); reason.className = 'recent-reason'; reason.textContent = record.reason;
+          const status = makePill(record.status);
+          item.append(player, reason, status); fragment.append(item);
+        }
+        container.replaceChildren(fragment);
+      } catch (error) { container.replaceChildren(emptyDiv(error.message || 'Recent LiteBans records are unavailable.')); }
+    }
+
+    async function refreshHistory() {
+      $('punishment-rows').innerHTML = '<tr><td colspan="5" class="empty-state">Retrieving LiteBans records…</td></tr>'; 
+      const params = new URLSearchParams({ page: String(state.page), limit: '20', type: state.type, status: state.status });
+      if (state.query) params.set('q', state.query);
+      try {
+        const result = await api(`/api/punishments?${params.toString()}`);
+        $('history-count').textContent = `${fmt(result.total)} records`;
+        $('page-label').textContent = `Page ${result.page} of ${Math.max(1, result.pages)}`;
+        $('previous-page').disabled = result.page <= 1;
+        $('next-page').disabled = result.page >= result.pages;
+        state.pages = result.pages;
+        if (!result.records.length) { showEmpty(state.query ? 'No matching punishment records were found.' : 'No records match these filters.'); return; }
+        const fragment = document.createDocumentFragment();
+        for (const record of result.records) {
+          const tr = document.createElement('tr');
+          const player = document.createElement('td'); player.className = 'player-cell';
+          const name = document.createElement('button'); name.type = 'button'; name.className = 'player-open'; name.textContent = record.playerName; name.setAttribute('aria-label', `View ${record.playerName} ${record.type} details`); name.addEventListener('click', () => openDetail(record));
+          const uuid = document.createElement('small'); uuid.textContent = record.playerUuid || 'UUID unavailable';
+          player.append(name, uuid); tr.append(player);
+          tr.append(textCell(record.staffName));
+          tr.append(textCell(record.reason));
+          tr.append(textCell(safeDate(record.issuedAt)));
+          const expiry = document.createElement('td'); expiry.className = 'expiry-cell';
+          const expires = document.createElement('strong');
+          expires.textContent = record.isPermanent ? 'Permanent' : record.expiresAt ? safeDate(record.expiresAt) : (record.type === 'kick' ? 'Not applicable' : '—');
+          expiry.append(expires, makePill(record.status)); tr.append(expiry);
+          fragment.append(tr);
+        }
+        $('punishment-rows').replaceChildren(fragment);
+      } catch (error) {
+        showEmpty(error.message || 'Punishment data could not be loaded.');
+        $('history-count').textContent = 'Unavailable';
+      }
+    }
+
+    async function openDetail(record) {
+      const box = $('punishment-detail'); box.classList.add('show'); box.innerHTML = '<div class="empty-state">Loading punishment details…</div>';
+      try {
+        const detail = await api(`/api/punishments/${encodeURIComponent(record.type)}/${encodeURIComponent(record.id)}`);
+        box.replaceChildren();
+        const header = document.createElement('div'); header.className = 'panel-head';
+        const title = document.createElement('h2'); title.textContent = `${detail.type.toUpperCase()} · ${detail.playerName}`;
+        const badge = makePill(detail.status); header.append(title, badge); box.append(header);
+        const grid = document.createElement('div'); grid.className = 'detail-grid';
+        const fields = [
+          ['Punishment ID', `${detail.type}:${detail.id}`], ['Player UUID', detail.playerUuid], ['Staff member', detail.staffName],
+          ['Issued', safeDate(detail.issuedAt)], ['Expires', detail.isPermanent ? 'Permanent' : safeDate(detail.expiresAt)],
+          ['Server scope', detail.server || 'All / unspecified'], ['Revoked by', detail.revokedBy], ['Revocation date', safeDate(detail.revokedAt)],
+        ];
+        for (const [label, value] of fields) { const item = document.createElement('div'); item.className = 'detail-item'; const span = document.createElement('span'); span.textContent = label; const strong = document.createElement('strong'); strong.textContent = value || '—'; item.append(span,strong); grid.append(item); }
+        const reason = document.createElement('p'); reason.className = 'detail-reason'; reason.textContent = `Reason: ${detail.reason}${detail.revokedReason ? `\nRevocation reason: ${detail.revokedReason}` : ''}`;
+        box.append(grid, reason);
+        const appealId = document.createElement('div'); appealId.className = 'actions'; const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'btn secondary'; copy.textContent = 'Use this ID in appeal'; copy.addEventListener('click', () => { $('appeal-id').value = `${detail.type}:${detail.id}`; $('appeal-form').scrollIntoView({ behavior: 'smooth', block: 'center' }); }); appealId.append(copy); box.append(appealId);
+      } catch (error) { box.textContent = error.message; }
+    }
+
+    async function bootAuth() {
+      try {
+        const configResponse = await fetch('/api/config', { cache: 'no-store' });
+        const publicConfig = await configResponse.json();
+        if (!publicConfig.supabaseConfigured) throw new Error('Supabase is not configured on the server.');
+        const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+        state.supabase = createClient(publicConfig.supabaseUrl, publicConfig.supabasePublishableKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+        const { data } = await state.supabase.auth.getSession();
+        state.session = data.session;
+        state.user = data.session?.user || null;
+        await updateAuthUI();
+        state.supabase.auth.onAuthStateChange(async (_event, session) => {
+          state.session = session; state.user = session?.user || null;
+          await updateAuthUI();
+        });
+      } catch (error) {
+        $('report-auth-gate').textContent = error.message;
+        $('appeal-auth-gate').textContent = error.message;
+        $('cases-auth-gate').textContent = error.message;
+      }
+    }
+
+    async function updateAuthUI() {
+      const signedIn = Boolean(state.user && state.session?.access_token);
+      $('report-auth-gate').hidden = signedIn; $('report-form').hidden = !signedIn;
+      $('appeal-auth-gate').hidden = signedIn; $('appeal-form').hidden = !signedIn;
+      $('cases-auth-gate').hidden = signedIn; $('my-cases').hidden = !signedIn;
+      if (!signedIn) { state.staff = false; $('staff-panel').hidden = true; return; }
+      const metadataName = state.user.user_metadata?.minecraft_username || '';
+      $('signed-in-user').textContent = state.user.email || state.user.id;
+      if (!$('reporter-name').value) $('reporter-name').value = metadataName;
+      if (!$('appeal-name').value) $('appeal-name').value = metadataName;
+      await loadMyCases();
+      try {
+        const access = await api('/api/staff/me');
+        state.staff = access.isStaff;
+        $('staff-panel').hidden = !state.staff;
+      } catch { state.staff = false; $('staff-panel').hidden = true; }
+    }
+
+    function caseCard(item, kind) {
+      const card = document.createElement('article'); card.className = 'case-card';
+      const top = document.createElement('div'); top.className = 'case-top';
+      const title = document.createElement('strong');
+      title.textContent = kind === 'report' ? `${item.target_minecraft_username} · ${item.category}` : `${String(item.punishment_type).toUpperCase()} ${item.punishment_id} · ${item.minecraft_username}`;
+      top.append(title, makePill(item.status)); card.append(top);
+      const meta = document.createElement('div'); meta.className = 'case-meta'; meta.textContent = `ID ${item.id} · submitted ${safeDate(item.created_at)}`; card.append(meta);
+      if (item.staff_response) { const response = document.createElement('p'); response.className = 'case-response'; response.textContent = `Staff response: ${item.staff_response}`; card.append(response); }
+      const notes = item.report_private_notes || item.appeal_private_notes || [];
+      if (notes.length) { const privateList = document.createElement('div'); privateList.className = 'case-meta'; privateList.textContent = `Private staff notes (${notes.length}): ${notes.map((note) => note.note).join(' · ')}`; card.append(privateList); }
+      if (kind === 'appeal' && !item.identity_verified) { const response = document.createElement('p'); response.className = 'case-meta'; response.textContent = 'Minecraft ownership has not been linked to this account; staff verification may be required.'; card.append(response); }
+      return card;
+    }
+
+    async function loadMyCases() {
+      if (!state.session?.access_token) return;
+      try {
+        const [reports, appeals] = await Promise.all([api('/api/reports/mine'), api('/api/appeals/mine')]);
+        $('my-report-count').textContent = fmt(reports.reports.length);
+        $('my-appeal-count').textContent = fmt(appeals.appeals.length);
+        $('my-reports-list').replaceChildren(...(reports.reports.length ? reports.reports.map((item) => caseCard(item, 'report')) : [emptyDiv('No reports submitted yet.')]));
+        $('my-appeals-list').replaceChildren(...(appeals.appeals.length ? appeals.appeals.map((item) => caseCard(item, 'appeal')) : [emptyDiv('No appeals submitted yet.')]));
+      } catch (error) {
+        $('my-reports-list').replaceChildren(emptyDiv(error.message));
+        $('my-appeals-list').replaceChildren(emptyDiv('Appeal history is unavailable.'));
+      }
+    }
+    function emptyDiv(message) { const div = document.createElement('div'); div.className = 'empty-state'; div.textContent = message; return div; }
+
+    $('player-search').value = state.query;
+    $('archive-search-form').addEventListener('submit', (event) => { event.preventDefault(); state.query = $('player-search').value.trim(); state.page = 1; refreshHistory(); });
+    $('clear-search').addEventListener('click', () => { $('player-search').value = ''; state.query = ''; state.page = 1; refreshHistory(); });
+    document.querySelectorAll('.archive-tab').forEach((tab) => tab.addEventListener('click', () => {
+      state.type = tab.dataset.type; state.page = 1;
+      document.querySelectorAll('.archive-tab').forEach((item) => { const selected = item === tab; item.classList.toggle('active', selected); item.setAttribute('aria-selected', String(selected)); });
+      refreshHistory();
+    }));
+    document.querySelectorAll('.archive-tab').forEach((tab) => { const selected = tab.dataset.type === state.type; tab.classList.toggle('active', selected); tab.setAttribute('aria-selected', String(selected)); });
+    $('status-filter').addEventListener('change', () => { state.status = $('status-filter').value; state.page = 1; refreshHistory(); });
+    $('refresh-history').addEventListener('click', refreshHistory);
+    $('previous-page').addEventListener('click', () => { if (state.page > 1) { state.page--; refreshHistory(); } });
+    $('next-page').addEventListener('click', () => { if (state.page < state.pages) { state.page++; refreshHistory(); } });
+
+    $('report-form').addEventListener('submit', async (event) => {
+      event.preventDefault(); const button = $('report-form').querySelector('button[type="submit"]'); button.disabled = true;
+      try {
+        const form = new FormData(event.currentTarget);
+        const body = Object.fromEntries(form.entries());
+        body.incident_at = new Date(body.incident_at).toISOString();
+        const result = await api('/api/reports', { method: 'POST', body: JSON.stringify(body) });
+        setNotice($('report-notice'), `Report submitted. Your report ID is ${result.report.id}.`, 'success');
+        event.currentTarget.reset(); $('reporter-name').value = state.user?.user_metadata?.minecraft_username || '';
+        await loadMyCases();
+      } catch (error) { setNotice($('report-notice'), error.message, 'error'); }
+      finally { button.disabled = false; }
+    });
+
+    $('appeal-form').addEventListener('submit', async (event) => {
+      event.preventDefault(); const button = $('appeal-form').querySelector('button[type="submit"]'); button.disabled = true;
+      try {
+        const body = Object.fromEntries(new FormData(event.currentTarget).entries());
+        const result = await api('/api/appeals', { method: 'POST', body: JSON.stringify(body) });
+        setNotice($('appeal-notice'), `Appeal submitted. Appeal ID: ${result.appeal.id}. ${result.identityNote}`, 'success');
+        event.currentTarget.reset(); $('appeal-name').value = state.user?.user_metadata?.minecraft_username || '';
+        await loadMyCases();
+      } catch (error) { setNotice($('appeal-notice'), error.message, 'error'); }
+      finally { button.disabled = false; }
+    });
+
+    $('sign-out').addEventListener('click', async () => { if (state.supabase) await state.supabase.auth.signOut(); window.location.href = '/'; });
+
+    function staffCase(item, kind) {
+      const card = document.createElement('article'); card.className = 'staff-review';
+      const info = document.createElement('div');
+      const title = document.createElement('h3'); title.textContent = kind === 'report' ? `${item.target_minecraft_username} · ${item.category}` : `${item.minecraft_username} · ${item.punishment_type}:${item.punishment_id}`;
+      const paragraph = document.createElement('p'); paragraph.textContent = `${item.explanation} · ID ${item.id} · submitted ${safeDate(item.created_at)}${kind === 'report' ? ` · incident ${safeDate(item.incident_at)}` : ''}`;
+      info.append(title, paragraph);
+      if (item.evidence_url) { const link = document.createElement('a'); link.href = item.evidence_url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Open evidence'; link.style.color = '#e4bf79'; info.append(link); }
+      const historyLink = document.createElement('a'); historyLink.href = `/punishments?q=${encodeURIComponent(kind === 'report' ? item.target_minecraft_username : item.minecraft_username)}`; historyLink.textContent = 'Inspect LiteBans history'; historyLink.style.cssText = 'display:inline-block;margin:8px 10px 0 0;color:#e4bf79;font:11px Arial,sans-serif'; info.append(historyLink);
+      const existingNotes = item.report_private_notes || item.appeal_private_notes || [];
+      if (existingNotes.length) { const notes = document.createElement('p'); notes.textContent = `Private note history: ${existingNotes.map((entry) => `${entry.created_at ? safeDate(entry.created_at) + ' — ' : ''}${entry.note}`).join(' | ')}`; notes.style.marginTop = '8px'; info.append(notes); }
+      const controls = document.createElement('div'); controls.className = 'staff-controls';
+      const status = document.createElement('select');
+      const statuses = kind === 'report' ? ['Pending','Under Review','Accepted','Rejected','Resolved'] : ['Pending','Under Review','Accepted','Denied'];
+      for (const value of statuses) { const option = document.createElement('option'); option.value = value; option.textContent = value; option.selected = value === item.status; status.append(option); }
+      const response = document.createElement('textarea'); response.placeholder = 'Staff response visible to the player'; response.value = item.staff_response || '';
+      const note = document.createElement('textarea'); note.placeholder = 'Private staff note (never shown to the player)';
+      const save = document.createElement('button'); save.className = 'btn'; save.type = 'button'; save.textContent = 'Save review';
+      save.addEventListener('click', async () => {
+        save.disabled = true;
+        try {
+          await api(`/api/staff/${kind === 'report' ? 'reports' : 'appeals'}/${item.id}`, { method: 'PATCH', body: JSON.stringify({ status: status.value, staff_response: response.value, private_note: note.value }) });
+          note.value = ''; setNotice($('staff-notice'), 'Review saved. LiteBans was not modified.', 'success');
+          await loadStaffReports(); await loadStaffAppeals(); await loadMyCases();
+        } catch (error) { setNotice($('staff-notice'), error.message, 'error'); }
+        finally { save.disabled = false; }
+      });
+      controls.append(status,response,note,save); card.append(info,controls); return card;
+    }
+    async function loadStaffReports() {
+      const params = new URLSearchParams({ page:'1', limit:'20' });
+      if ($('staff-status').value !== 'all') params.set('status',$('staff-status').value);
+      if ($('staff-category').value !== 'all') params.set('category',$('staff-category').value);
+      if ($('staff-search').value.trim()) params.set('q',$('staff-search').value.trim());
+      try { const data = await api(`/api/staff/reports?${params}`); $('staff-reports').replaceChildren(...(data.reports.length ? data.reports.map((item) => staffCase(item,'report')) : [emptyDiv('No reports in this queue.')])); }
+      catch (error) { $('staff-reports').replaceChildren(emptyDiv(error.message)); }
+    }
+    async function loadStaffAppeals() {
+      const params = new URLSearchParams({ page:'1', limit:'20' });
+      if ($('staff-appeal-status').value !== 'all') params.set('status',$('staff-appeal-status').value);
+      try { const data = await api(`/api/staff/appeals?${params}`); $('staff-appeals').replaceChildren(...(data.appeals.length ? data.appeals.map((item) => staffCase(item,'appeal')) : [emptyDiv('No appeals in this queue.')])); }
+      catch (error) { $('staff-appeals').replaceChildren(emptyDiv(error.message)); }
+    }
+    $('staff-load').addEventListener('click', loadStaffReports);
+    $('staff-category').addEventListener('change', loadStaffReports);
+    $('staff-status').addEventListener('change', loadStaffReports);
+    $('staff-load-appeals').addEventListener('click', loadStaffAppeals);
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {
+      const layer = $('particles');
+      const count = window.innerWidth < 620 ? 12 : 22;
+      for (let i = 0; i < count; i++) {
+        const particle = document.createElement('span'); particle.className = 'ember';
+        particle.style.setProperty('--x', `${Math.random() * 100}%`);
+        particle.style.setProperty('--size', `${2 + Math.random() * 3}px`);
+        particle.style.setProperty('--opacity', `${.15 + Math.random() * .35}`);
+        particle.style.setProperty('--duration', `${11 + Math.random() * 13}s`);
+        particle.style.setProperty('--delay', `${-Math.random() * 20}s`);
+        particle.style.setProperty('--drift', `${-60 + Math.random() * 120}px`);
+        layer.append(particle);
+      }
+    }
+
+    await Promise.all([refreshStats(), refreshHistory(), refreshRecent(), bootAuth()]);
+    window.setInterval(() => { refreshStats(); refreshHistory(); refreshRecent(); }, 5000);
+    window.setInterval(() => { if (state.session?.access_token) loadMyCases(); }, 15000);
+  </script>
+  <script src="/assets/pegasus-unified.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title desc">
+  <title id="title">Pegasus crest</title>
+  <desc id="desc">An antique-gold shield containing a stylized winged horse emblem.</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0b2"/>
+      <stop offset=".28" stop-color="#e8c16e"/>
+      <stop offset=".66" stop-color="#b47b31"/>
+      <stop offset="1" stop-color="#f4d991"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#30202a"/>
+      <stop offset="1" stop-color="#100d14"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+  </defs>
+  <path d="M90 7 158 31v54c0 41-26 68-68 88C48 153 22 126 22 85V31Z" fill="#000" opacity=".58" filter="url(#shadow)"/>
+  <path d="M90 8 157 32v52c0 40-25 68-67 87C48 152 23 124 23 84V32Z" fill="url(#gold)" stroke="#4b3015" stroke-width="3"/>
+  <path d="M90 17 148 38v45c0 34-21 58-58 76-37-18-58-42-58-76V38Z" fill="url(#inner)" stroke="#f7dfa0" stroke-width="1.6"/>
+  <path d="M38 79c17-23 35-35 59-34-13 7-21 17-25 28 18-12 34-16 53-11-12 5-20 13-26 22 15-3 27 0 39 9-20-4-36 1-50 12-12 10-24 21-43 27 10-11 17-22 21-33-12 0-22-6-28-20Z" fill="url(#gold)" stroke="#6f481d" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M67 76c8-12 19-21 33-25-5 9-8 17-9 24 12-5 22-6 34-2-9 4-15 10-19 17 9 0 17 3 24 9-15-3-28 1-39 10-12 9-22 18-37 22 8-10 12-20 13-29-9 0-17-5-22-13 8 3 15 3 22-1Z" fill="#f7d98e" opacity=".36"/>
+  <path d="M84 86c7-10 16-16 28-19l13 5 11-6-4 13-11 7-10-1-9 12-11 4-6 14-9 5 3-17-7-8 12-1Z" fill="url(#gold)" stroke="#593917" stroke-width="2" stroke-linejoin="round"/>
+  <path d="m122 70 12-8-5 14-9 6m-15 8 9 5 11-2m-25 7-8 15-10 7m18-27 2 18 10 13m-33-30-13-2-10-9" fill="none" stroke="#f8e3a7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M65 54 43 39m32 10L58 27m34 17L82 21m25 23 1-23" fill="none" stroke="#edc875" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+  <path d="M90 17v145" stroke="#fff0bd" stroke-width=".8" opacity=".18"/>
+  <path d="M38 145 90 166l52-21" fill="none" stroke="#fff0b8" stroke-width="1" opacity=".48"/>
+</svg>
