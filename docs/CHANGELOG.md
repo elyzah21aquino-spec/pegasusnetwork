@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-28 — Scripted PEGASUS GUARD backend deployment and live smoke test
+
+### Changed
+
+- **`docs/OWNER-GUIDE.md`** — step 1 of the PEGASUS GUARD go-live checklist now leads with
+  `supabase\scripts\deploy-guard.ps1` (one command for link, migration, secrets and function deploy) and
+  the follow-up `supabase\scripts\verify-guard-live.ps1` smoke test; the manual commands stay as the
+  alternative.
+- **`docs/TESTING.md`** — new §14 records what was executed for both scripts (PowerShell 5.1 parser check,
+  fake-CLI shim run of the deploy driver, mock-gateway run of the smoke test in pass and fault modes,
+  signing-key pair check, PGlite run of the cron SQL example) and what was not (no real Supabase project).
+- **`docs/PROGRESS.md`** — rows GUARD-07 and GUARD-08.
+
+### Notes
+
+- Documentation only in this repository — the scripts themselves live in the PegasusGuard workspace
+  (`supabase/scripts/`), with the commands documented in `PegasusGuard/supabase/README.md`.
+  `scripts/verify-site.js` still reports 49 HTML pages, 96 text files, 0 failures.
+- The licensing backend is still **not deployed** (GUARD-03 remains an owner action).
+
 ## 2026-12-27 — PEGASUS GUARD notes in the docs index, environment and operations guides
 
 ### Changed

@@ -552,3 +552,67 @@ NOT executed / not covered:
   stays `installer_not_configured` until GUARD-03 is done; the legacy public
   `downloads/PegasusGuard-1.0.0-Setup.msi` in this repository is untouched pending the owner's decision.
 - **Live backend / e-mail**: unchanged from §11–§12 (nothing deployed).
+
+## 14. PEGASUS GUARD deployment and live-verification scripts (2026-12-28)
+
+Scope: two owner-run PowerShell scripts in the PegasusGuard workspace (`supabase/scripts/`, not this
+repository) so the remaining go-live step (GUARD-03) is one command plus a smoke test:
+
+- **`deploy-guard.ps1`** — validates `-ProjectRef` (20 lowercase letters/digits) and the signing key (EC
+  P-256 private JWK whose `kid` equals `-SigningKeyId`, default `pg-2026-01`); generates on first run, then
+  reuses, `GUARD_KEY_ENCRYPTION_KEY`, `GUARD_CRON_SECRET`, `GUARD_CUSTOMER_PEPPER` and `GUARD_IP_PEPPER` in
+  `%USERPROFILE%\.qoder\tmp\pg-capture\guard-secrets.env` (outside both repositories); writes
+  `scheduling.local.sql` (the cron SQL with project ref and cron secret filled in); then runs
+  `supabase link --project-ref`, `supabase db push`, `supabase secrets set --env-file <temp file, deleted
+  right after>` and `supabase functions deploy --project-ref`. Optional `-EmailApiKey` (+ `-EmailApiUrl`,
+  `-EmailFrom`, `-EmailProvider`), `-InstallerBucket` + `-InstallerPath`, `-Skip link|db|secrets|functions`.
+- **`verify-guard-live.ps1`** — 15 non-destructive probes with the public anon key only: T1 gateway 401
+  without `apikey`; T2 CORS preflight for `https://pegasusnetwork.net`; T3/T3b `get-guard-download` 400
+  `invalid_request` and CORS header on the error; T4 + T7 unknown order → 404 `order_not_found`
+  (`get-guard-download`, `get-guard-order-status`); T5 GET → 405 `method_not_allowed`; T6
+  `create-guard-order` 400 `invalid_email`; T8–T10 `activate-guard-license`, `verify-guard-license`,
+  `request-guard-reset` → 400 `invalid_request`; T11 `process-guard-delivery` → 401 `cron_auth_required`;
+  T12 `verify-guard-payment` → 503 `payment_webhook_not_configured` or 401 `invalid_signature`; T13/T14
+  `admin-guard-dashboard`, `admin-approve-payment` reject the anon caller. Exit 0 only when all pass. It
+  never creates an order or changes a licence; the only writes are the two not-found lookups'
+  `guard_activation_attempts` rows.
+- Docs: `PegasusGuard/supabase/README.md` gains "Option A — scripted", "Verify the live backend" and the
+  layout entries; `docs/OWNER-GUIDE.md` step 1 points at the scripts (this repository).
+
+Executed (Windows PowerShell 5.1 on the build PC):
+
+- Parser check (`System.Management.Automation.Language.Parser`): both scripts parse clean.
+- `deploy-guard.ps1` against a fake `supabase` CLI shim (no network, dummy JWK): invalid ref → exit 1;
+  unknown `-Skip` → exit 1; `-SecretsFile` inside the workspace refused and no file created; missing
+  signing key → exit 1; kid mismatch → exit 1; happy path → exit 0 with calls `link --project-ref
+  abcdefghijklmnopqrst`, `db push`, `secrets set --env-file <tmp> --project-ref abcdefghijklmnopqrst`,
+  `functions deploy --project-ref abcdefghijklmnopqrst`; the env file existed at the secrets call with
+  exactly `GUARD_SIGNING_KEY_ID`, `GUARD_SIGNING_PRIVATE_JWK`, `GUARD_KEY_ENCRYPTION_KEY`,
+  `GUARD_CRON_SECRET`, `GUARD_CUSTOMER_PEPPER`, `GUARD_IP_PEPPER` and was deleted afterwards. Second run
+  with `-Skip db,functions -EmailApiKey … -InstallerBucket … -InstallerPath …`: local secrets file
+  unchanged (same checksum), only `link` + `secrets set` called, 11 keys sent (the 6 above plus
+  `GUARD_EMAIL_API_URL`, `GUARD_EMAIL_API_KEY`, `GUARD_EMAIL_FROM`, `GUARD_INSTALLER_BUCKET`,
+  `GUARD_INSTALLER_PATH`), email/installer values not written to the local secrets file, no secret value
+  printed to stdout. `scheduling.local.sql`: no `<your` placeholder left, project URL present, cron
+  secret equal to the local secrets file's.
+- `verify-guard-live.ps1` against a local Deno mock gateway (127.0.0.1:8787, responses mirroring the
+  function source): **15/15 pass, exit 0** with a publishable-style anon key; **15/15, exit 0** with a
+  JWT-style anon key (the mock required `Authorization: Bearer <key>`); fault mode (500 `server_error` on
+  `get-guard-download`, 500 `server_misconfigured` on `activate-guard-license`): **13/15, exit 1**, with
+  the "server secret … is not configured" hint printed.
+- Signing key pair (Deno/WebCrypto): the private JWK stored outside the repositories (kid `pg-2026-01`)
+  derives the public key embedded in `LicensePublicKeys.cs` (`x`, `y`, `kid` equal) and an ES256 signature
+  made with the private key verifies with the embedded public key.
+- `scheduling.example.sql` executed in PGlite with stubbed `cron`/`net` schemas (the two
+  `create extension` lines are Supabase-only): job registered as `pegasus-guard-process-delivery` on
+  `*/2 * * * *`, body contains the function URL and `x-guard-cron-secret`, and `net.http_post` bound with
+  all four named arguments.
+- `scripts/verify-site.js`: `verify-site: OK — 49 HTML pages, 96 text files, 0 failures`.
+
+NOT executed:
+
+- **Nothing ran against a real Supabase project.** The Supabase CLI is not installed on the build PC and
+  no project credentials exist here. Still untested until GUARD-03 is done: the real CLI's acceptance of
+  `secrets set --env-file`, the database-password prompt of `supabase link`, `functions deploy` bundling,
+  the real gateway responses (the mock followed the Edge Function source), attempt-row inserts, and the
+  complete purchase → approval → waiting period → licence e-mail → download → activation flow.
