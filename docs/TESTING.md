@@ -494,3 +494,61 @@ NOT executed / not covered:
     `js/supabase-config.js`): title + single `<h1>`, no horizontal overflow, zero console errors or
     exceptions, empty-config states unchanged.
 - Not live-tested (config still empty): any request to the Edge Functions, admin sign-in, order creation.
+
+## 13. PEGASUS GUARD Phase 10 — release manifest and installer verification (2026-12-27)
+
+Scope (this repository): `downloads/PegasusGuard-Update.json` (new; commit `33b6949`) and the README
+folder table. No HTML page, stylesheet or script changed. The installer build and its tests live in the
+`PegasusGuard` repository and are documented in `PegasusGuard/installer/README.md`; the summary is repeated
+here for the release record.
+
+Host tooling: Windows 10 22H2 (build 19045), Git Bash, Deno 2.9.10 (as a Node substitute), PowerShell 5.1,
+.NET SDK 8.0.428, WiX Toolset 5.0.2 (CLI + `WixToolset.UI.wixext` 5.0.2), Chrome (headless, CDP over
+WebSocket).
+
+Executed and passed (this repository):
+
+- `scripts/verify-site.js` (run with Deno): `verify-site: OK — 49 HTML pages, 96 text files, 0 failures`.
+- Live manifest: `GET https://pegasusnetwork.net/downloads/PegasusGuard-Update.json` → HTTP 200 (178 bytes,
+  `application/json`), body `{ "version": "1.0.0", "downloadUrl":
+  "https://pegasusnetwork.net/guard/download", "notes": "PEGASUS GUARD 1.0.0 for Windows 10 and 11
+  (64-bit). One-PC licence, $10 USD." }`.
+- Actions run `52054209372` ("Deploy website") on commit `33b6949`: `success`.
+- End to end: the installed PEGASUS GUARD 1.0.0 (installed from the MSI below) → Settings > Application
+  updates > **Check for updates** → live HTTPS GET of the manifest → "You are running the latest version
+  (1.0.0)." (observed during the installer verification run, `verify-p10-installer.ps1`).
+
+Executed and passed (PegasusGuard repository, Release build 2026-12-27):
+
+- `dotnet build PegasusGuard.sln -c Release`: 0 warnings, 0 errors. Core tests: **636 passed, 0 failed**
+  (incl. 45 new `UpdateCheckerTests` cases). Deno: `deno check functions/*/index.ts` clean (13 functions),
+  `deno test -A tests/`: **56 passed, 0 failed**.
+- Installer artefact: `artifacts/installer/PegasusGuard-1.0.0-Setup.msi` — 54,622,053 bytes (52.1 MiB),
+  SHA-256 `DB999B9A794B27610E4EABFDA05DF74A8B86721C83934839AD89CF3886B783EB`; publish output 247 files,
+  ~95 MB, 0 `.pdb`. `Get-AuthenticodeSignature`: **NotSigned** for the MSI and for `PegasusGuard.exe` (no
+  code-signing certificate exists on the build PC — the release is unsigned and documented as such).
+- Silent installer script (`verify-p10-installer.ps1`): **95 passed, 0 failed** — MSI tables, silent
+  install/uninstall, file-for-file comparison, shortcuts, Settings > Apps entry, per-user registration,
+  app launch + update check + single-instance, custom-folder install, user data kept on uninstall.
+- Interactive wizard (`verify-p10-wizard.ps1`, real dialogs): **31 passed, 0 failed** — Welcome → Licence
+  (Next gated on acceptance) → Destination Folder (custom page: default path, Browse…, desktop-shortcut
+  checkbox) → Ready → Install → Finish; desktop shortcut omitted when the box is unticked.
+- Repair `msiexec /f {ProductCode} /qn`: exit 0; uninstall `/x`: exit 0; machine left clean.
+- Performance (installed Release build, 4 cold starts): 3,746–5,073 ms to the main window; working set
+  151.2–159.8 MB; private bytes 94.0–98.2 MB; idle CPU 0–1 % of the machine over a 3 s sample.
+- Secret scan: the private signing key's `d` value → 0 matches in the workspace and in this repository;
+  no `.pfx`/`.p12`/`.key` in the workspace; published `guard.client.json` has empty `apiBaseUrl` /
+  `supabaseAnonKey`.
+
+NOT executed / not covered:
+
+- **Update-available path live**: the manifest publishes 1.0.0, the same version as the built app, so only
+  the "up to date" result was seen against the live site; the newer-version message and Download button are
+  covered by unit tests (`UpdateCheckerTests`), not by a live newer manifest.
+- **Windows 11, a clean VM, non-English Windows, upgrade from an older installed version** (only 1.0.0
+  exists); the interactive maintenance dialogs (Repair/Remove through the wizard) — silent `/f` and `/x` were
+  used instead.
+- **Installer distribution**: the MSI is not uploaded to private Supabase Storage and `get-guard-download`
+  stays `installer_not_configured` until GUARD-03 is done; the legacy public
+  `downloads/PegasusGuard-1.0.0-Setup.msi` in this repository is untouched pending the owner's decision.
+- **Live backend / e-mail**: unchanged from §11–§12 (nothing deployed).

@@ -29,6 +29,9 @@ executed here · **PENDING** = not started / blocked on owner.
 | GUARD-04 | Online payment provider for PEGASUS GUARD (directive PART 20) | DECIDED — manual approval only | Owner chose manual approval only on 2026-12-26: no gateway adapter, live payment stays disabled; buyers pay by GCash / Maya / bank transfer and an admin approves on `/admin/guard` (`verify-guard-payment` webhook core retained for a later provider) |
 | GUARD-05 | Phase 9 manual-approval wording on `/guard`, `/guard/purchase` (+ created-order panel), `/faq` | DONE | Commit `1b3616b`; `verify-site.js` OK (49 HTML, 0 failures) + headless Chrome with stubbed Edge Function responses 296/296 + live on pegasusnetwork.net 121/121 (Actions run `51960500503` green) — `TESTING.md` §12; **live backend not tested** (functions not deployed, `js/supabase-config.js` empty) |
 | DC-05 | Guard manual-approval wording commit, push and live verification | DONE | `1b3616b` pushed to `main` 2026-12-26; Actions run `51960500503`: green; live HTTP + CDP 121/121 at 1440×900 and 390×844 — `TESTING.md` §12 |
+| GUARD-06 | Phase 10: public release manifest `downloads/PegasusGuard-Update.json` read over HTTPS by the app's *Check for updates* | DONE | Commit `33b6949`; live HTTP 200 on pegasusnetwork.net; installed app 1.0.0 reported "You are running the latest version (1.0.0)."; `verify-site.js` OK (49 HTML, 0 failures) — `TESTING.md` §13 |
+| DC-06 | Release manifest + Phase 10 docs commit, push and live verification | DONE | Commit `33b6949` (manifest) pushed to `main` 2026-12-27, Actions run `52054209372`: green; docs commit pushed after; live manifest HTTP 200 — `TESTING.md` §13 |
+| REL-01 | PEGASUS GUARD Phase 10 (PegasusGuard repo): Release build 0 warnings, 636 Core + 56 Deno tests, performance measurements, WiX MSI `PegasusGuard-1.0.0-Setup.msi` (52.1 MiB, SHA-256 `DB999B9A…83EB`, **unsigned**), installer checks 95/95 silent + 31/31 interactive wizard, repair/uninstall exit 0 | DONE | `PegasusGuard/README.md` ("What Phase 10 delivers"), `PegasusGuard/installer/README.md`; update-available path not seen live (manifest is 1.0.0) |
 | CLIENT-01 | Pegasus Client coming-soon page (no download, no price) | DONE | Probe `guard-client` |
 | SRV-01 | Gamemodes / Rules / Staff / Staff Applications on clean URLs | DONE | Probe matrix |
 | LB-01 | Hall of Fame leaderboards + `/leaderboards/{punished,staff}` + tab switching | DONE | Probe `leaderboards` block |
@@ -73,3 +76,6 @@ executed here · **PENDING** = not started / blocked on owner.
     bank transfer; admin approves on `/admin/guard`). Still open: confirm the old public
     `downloads/PegasusGuard-1.0.0-Setup.msi` should be removed from the repository/site once the installer
     is in private Supabase Storage.
+12. Authenticode code-signing certificate for PEGASUS GUARD releases (publisher `Rai`) — the installer and
+    `PegasusGuard.exe` are currently **unsigned** (`NotSigned`); Windows SmartScreen warns until a
+    certificate is bought and applied. Steps: `PegasusGuard/installer/README.md` § Code signing.

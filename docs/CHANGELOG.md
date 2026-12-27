@@ -1,5 +1,41 @@
 # Changelog
 
+## 2026-12-27 — PEGASUS GUARD release manifest for in-app update checks (Phase 10)
+
+### Added
+
+- **`downloads/PegasusGuard-Update.json`** — the public release manifest read over HTTPS by PEGASUS GUARD's
+  **Settings > Application updates > Check for updates**: `{ "version": "1.0.0", "downloadUrl":
+  "https://pegasusnetwork.net/guard/download", "notes": "PEGASUS GUARD 1.0.0 for Windows 10 and 11
+  (64-bit). One-PC licence, $10 USD." }`. `version` and an `https` `downloadUrl` are required; the app
+  compares `version` numerically with its own version and, when a newer one is published, offers a button
+  that opens `downloadUrl` (the protected download page) in the default browser. No secrets, no installer
+  binary.
+
+### Changed
+
+- **`README.md`** — the `downloads/` row now describes the release manifest as well as the legacy public
+  `PegasusGuard-1.0.0-Setup.msi` (kept until the owner confirms removal; untouched).
+- **`docs/TESTING.md`** — new §13: Phase 10 verification (manifest live check, site checks, installer test
+  summary from the PegasusGuard repository).
+- **`docs/PROGRESS.md`** — new rows GUARD-06 (release manifest), REL-01 (PegasusGuard Phase 10 release
+  testing) and DC-06 (commit, push, live verification); open owner decision 12 (code-signing certificate).
+
+### Notes
+
+- **Release manifest only — no page, stylesheet or script changed.** `scripts/verify-site.js` still reports
+  49 HTML pages, 96 text files, 0 failures.
+- The installer itself (WiX MSI `PegasusGuard-1.0.0-Setup.msi`, 54,622,053 bytes, SHA-256
+  `DB999B9A794B27610E4EABFDA05DF74A8B86721C83934839AD89CF3886B783EB`) lives in the PegasusGuard repository
+  build output (`artifacts/installer/`, git-ignored, **not digitally signed**) and is not committed here.
+  Uploading it to private Supabase Storage is still GUARD-03 (owner action).
+- Live: commit `33b6949` pushed to `main` 2026-12-27, Actions run `52054209372` ("Deploy website") green;
+  `https://pegasusnetwork.net/downloads/PegasusGuard-Update.json` returns HTTP 200 (178 bytes,
+  `application/json`); the installed PEGASUS GUARD 1.0.0 app reported "You are running the latest version
+  (1.0.0)." against it.
+- To announce a new version later: build and publish the new MSI through the protected flow, then update
+  `version` (and `notes`, `downloadUrl` if it changes) in `downloads/PegasusGuard-Update.json`.
+
 ## 2026-12-26 — PEGASUS GUARD manual-approval wording (Phase 9)
 
 ### Changed
