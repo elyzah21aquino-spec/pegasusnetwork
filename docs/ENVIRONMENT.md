@@ -46,6 +46,20 @@ that runs PHP; GitHub Pages does not execute PHP, and `api/` + `*.php` are exclu
 - `js/site-config.js` — `activeSeason`, season window and features, `promotions` (ship empty). No secrets.
 - `js/store-config.js` — catalogue products, `catalogueUrl`, `checkoutUrl`, `paymentHosts` (all empty except
   products). No secrets; everything here is public.
+- `downloads/PegasusGuard-Update.json` — public release manifest read by the desktop app's *Check for
+  updates*: `version`, `downloadUrl` (must be `https`), `notes`. No secrets.
+
+## PEGASUS GUARD (not stored in this repository)
+
+- Server-side secrets for the licensing backend (`GUARD_SIGNING_PRIVATE_JWK`, `GUARD_SIGNING_KEY_ID`,
+  `GUARD_KEY_ENCRYPTION_KEY`, `GUARD_CRON_SECRET`, `GUARD_CUSTOMER_PEPPER`, `GUARD_IP_PEPPER`,
+  `GUARD_EMAIL_*`, `GUARD_INSTALLER_*`) live **only in Supabase secrets** — see
+  `PegasusGuard/supabase/README.md` in the PegasusGuard project folder.
+- The desktop app's non-secret `guard.client.json` (`PegasusGuard/src/PegasusGuard.App/`) carries only
+  `apiBaseUrl`, the **public** anon key, `updateManifestUrl` and public links; it ships with the API values
+  empty until the backend is deployed.
+- The installer MSI is a build output in the PegasusGuard project (`artifacts/installer/`, git-ignored) and
+  is uploaded to a **private** Supabase Storage bucket, never committed to this repository.
 
 ## Never in client code or git
 

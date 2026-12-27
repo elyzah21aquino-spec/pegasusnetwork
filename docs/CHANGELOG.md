@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-27 — PEGASUS GUARD notes in the docs index, environment and operations guides
+
+### Changed
+
+- **`docs/README.md`** — the "Honest status" paragraph now covers PEGASUS GUARD: website flow and update
+  manifest live, installer built and tested (unsigned), licensing backend not deployed yet.
+- **`docs/ENVIRONMENT.md`** — `downloads/PegasusGuard-Update.json` listed under client configuration; new
+  section for where PEGASUS GUARD configuration lives (Supabase secrets only, the app's non-secret
+  `guard.client.json`, the MSI in a private Storage bucket — none of it in this repository).
+- **`docs/OPS.md`** — routine rows for announcing a new PEGASUS GUARD version and for admin actions on
+  `/admin/guard`; rollback note for the release manifest; post-deploy check 6 for the manifest URL.
+
+### Notes
+
+- Documentation only — no page, stylesheet or script changed; `scripts/verify-site.js` still reports 49 HTML
+  pages, 96 text files, 0 failures.
+
 ## 2026-12-27 — Owner's guide refreshed for the PEGASUS GUARD release
 
 ### Changed

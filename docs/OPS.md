@@ -12,6 +12,8 @@
 | Add a Gold pack / bundle / subscription | `js/store-config.js` + art in `assets/store/` if new illustration | Re-run linkcheck/unit/probe |
 | Update legal text | Source fragments (`terms`, `privacy`, `refunds`, `credits`) | Remove "Draft" banner only after review |
 | Staff roster | Existing Supabase/admin dashboard once Supabase is configured | — |
+| Announce a new PEGASUS GUARD version | `downloads/PegasusGuard-Update.json` → `version`, `notes` (and `downloadUrl` if it moves) | Build and upload the new MSI first (PegasusGuard project: `installer/README.md`, `supabase/README.md`), then commit + push; the app's *Check for updates* reads the manifest over HTTPS |
+| Approve a PEGASUS GUARD payment, resend a licence e-mail, revoke a licence, reset a device | `/admin/guard` (needs the deployed backend and an admin account with `app_metadata.guard_admin = true`) | Payment verified → licence issued after the server-controlled 30-minute waiting period → e-mail sent by the scheduled delivery job |
 
 ## Deploying
 
@@ -21,6 +23,9 @@ and publishes the rsync'd site. Cron refreshes the exported `data/punishments.js
 ## Lightspeed rollback
 
 - Site: `git revert <commit>` and push (or re-run the previous successful workflow's commit).
+- PEGASUS GUARD release manifest: `git revert <commit>` and push (the app's *Check for updates* then sees
+  the previous announced version). Backend, installer hosting and secrets live in the PegasusGuard project
+  (`supabase/README.md`, `installer/README.md`).
 - SQL 005: `supabase/005_store_delivery_pets_down.sql` (deletes only 005 tables).
 - Plugin: remove the jar from `plugins/` (its YAML stores stay in `plugins/PegasusPets/`).
 
@@ -32,6 +37,8 @@ and publishes the rsync'd site. Cron refreshes the exported `data/punishments.js
 3. `https://pegasusnetwork.net/data/punishments.json` returns fresh `generated_at`.
 4. Unknown URL (`/forums`) shows the branded Page Not Found page with HTTP 404.
 5. Old URLs (`/pegasus-client.html`, `/gold-store.html`) land on the new routes.
+6. `https://pegasusnetwork.net/downloads/PegasusGuard-Update.json` returns 200 `application/json` with the
+   `version` you meant to announce.
 
 ## Known operational notes
 

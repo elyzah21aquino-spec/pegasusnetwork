@@ -37,4 +37,10 @@ harness are complete in the repository and verified locally with a static server
 Checkout is **not** connected to any payment provider, Supabase is **not** configured for the live site
 (`js/supabase-config.js` ships empty), the `pegasus-pets` plugin has **not** been compiled or run on a
 server, migration `005` has **not** been applied to any database, and the "Plan" integration could not be
-inspected because no access or documentation was provided. Details are in each document.
+inspected because no access or documentation was provided. **PEGASUS GUARD** (the $10 USD one-PC desktop
+app) has its website flow live — `/guard`, `/guard/purchase`, `/guard/license`, `/guard/download`, the staff
+dashboard `/admin/guard` and the public update manifest `downloads/PegasusGuard-Update.json` — and its
+Windows installer is built and tested (unsigned); its licensing backend is **not deployed yet**
+(`js/supabase-config.js` ships empty), so order creation, admin sign-in, licence e-mail and installer
+unlock stay in their honest "not configured" states until the owner completes the steps in
+`OWNER-GUIDE.md`. Details are in each document.
