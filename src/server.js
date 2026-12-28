@@ -63,6 +63,15 @@ app.use((req, res) => {
 
 app.use((error, _req, res, _next) => {
   const code = error?.code || 'INTERNAL_ERROR';
+  // Body-parser failures are client errors; never log or echo the request body.
+  if (error?.type === 'entity.parse.failed') {
+    console.error('[api-error] BODY_PARSE_FAILED');
+    return res.status(400).json({ error: 'The request body is not valid JSON.' });
+  }
+  if (error?.type === 'entity.too.large') {
+    console.error('[api-error] BODY_TOO_LARGE');
+    return res.status(413).json({ error: 'The request body is too large.' });
+  }
   // Log only a safe diagnostic code; do not log connection strings, passwords, or SQL parameters.
   console.error(`[api-error] ${code}`);
   if (code === 'MYSQL_NOT_CONFIGURED') return res.status(503).json({ error: 'Punishment database is not configured yet.' });

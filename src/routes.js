@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
 import { config, publicConfig } from './config.js';
 import { requireStaff, requireUser } from './auth.js';
