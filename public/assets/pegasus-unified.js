@@ -289,6 +289,9 @@
 
     const sweep = node('span', 'pg-nav-forge-sweep');
     sweep.setAttribute('aria-hidden', 'true');
+    const sweepClip = node('span', 'pg-nav-forge-clip');
+    sweepClip.setAttribute('aria-hidden', 'true');
+    sweepClip.append(sweep);
     const toast = node('div', 'pg-nav-toast');
     toast.setAttribute('role', 'status');
     toast.setAttribute('aria-live', 'polite');
@@ -297,12 +300,16 @@
     marker.setAttribute('aria-hidden', 'true');
     nav.append(marker);
 
-    frame.replaceChildren(mobileBar, nav, accountMenu, soundTools, sweep, toast);
+    frame.replaceChildren(mobileBar, nav, accountMenu, soundTools, sweepClip, toast);
     frame.classList.add('pg-navigation-frame');
     frame.dataset.navigationReady = 'true';
     frame._pgHeader = header;
     frame._pgNavigation = nav;
     return { nav, toggle, accountMenu, toast };
+  }
+
+  function alignAllDropdowns() {
+    document.querySelectorAll('.pg-nav-dropdown').forEach(alignDropdown);
   }
 
   function renderNavigation() {
@@ -311,6 +318,8 @@
       const parts = buildNavigation(frame, header);
       configureNavigation(frame, parts);
     });
+    alignAllDropdowns();
+    window.addEventListener('resize', alignAllDropdowns);
   }
 
   function setMobileMenu(frame, open) {
@@ -334,6 +343,16 @@
       item.classList.remove('is-open');
       item.querySelector('.pg-nav-trigger')?.setAttribute('aria-expanded', 'false');
     });
+  }
+
+  function alignDropdown(menu) {
+    if (!menu) return;
+    menu.classList.remove('is-flush-right');
+    if (getComputedStyle(menu).position === 'static') return;
+    if (menu.getBoundingClientRect().right > window.innerWidth - 8) {
+      menu.classList.add('is-flush-right');
+      if (menu.getBoundingClientRect().left < 8) menu.classList.remove('is-flush-right');
+    }
   }
 
   function closeAccountMenu(frame) {
@@ -365,6 +384,7 @@
           closeAccountMenu(frame);
           group.classList.add('is-open');
           button.setAttribute('aria-expanded', 'true');
+          alignDropdown(group.querySelector('.pg-nav-dropdown'));
           playInterfaceSound();
         }
       });
@@ -374,6 +394,7 @@
           const group = button.closest('.pg-nav-item');
           group.classList.add('is-open');
           button.setAttribute('aria-expanded', 'true');
+          alignDropdown(group.querySelector('.pg-nav-dropdown'));
           const items = [...group.querySelectorAll('.pg-dropdown-link[href]')];
           (event.key === 'ArrowDown' ? items[0] : items.at(-1))?.focus();
         }
