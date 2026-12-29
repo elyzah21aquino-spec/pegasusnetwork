@@ -453,7 +453,8 @@
       if (frame.classList.contains('is-open') && event.target === frame) setMobileMenu(frame, false);
     });
 
-    frame.querySelectorAll('[data-unified-copy-ip]').forEach((button) => {
+    document.querySelectorAll('[data-unified-copy-ip]:not([data-copy-bound])').forEach((button) => {
+      button.dataset.copyBound = 'true';
       button.addEventListener('click', () => copyServerAddress(button, frame));
     });
 
