@@ -28,6 +28,13 @@ test('player ticket APIs are authenticated and staff APIs use the established st
 });
 
 
+test('staff report and appeal updates validate the record id and return 404 for missing rows', () => {
+  assert.match(routes, /const staffRecordId = z\.string\(\)\.uuid/);
+  assert.match(routes, /router\.patch\('\/staff\/reports\/:id', requireUser, requireStaff[\s\S]*?staffRecordId\.safeParse\(req\.params\.id\)[\s\S]*?\.maybeSingle\(\)[\s\S]*?status\(404\)/);
+  assert.match(routes, /router\.patch\('\/staff\/appeals\/:id', requireUser, requireStaff[\s\S]*?staffRecordId\.safeParse\(req\.params\.id\)[\s\S]*?\.maybeSingle\(\)[\s\S]*?status\(404\)/);
+  assert.match(routes, /includes\('ticket is closed'\)/);
+});
+
 test('standalone support migration contains the RLS-protected ticket tables and owner-checked functions', () => {
   assert.match(ticketMigration, /create table if not exists public\.support_tickets/i);
   assert.match(ticketMigration, /create table if not exists public\.support_ticket_messages/i);

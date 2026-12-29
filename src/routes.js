@@ -292,15 +292,20 @@ const staffReportUpdate = z.object({
   private_note: z.string().trim().max(2000).optional().default(''),
 });
 
+const staffRecordId = z.string().uuid('Invalid record reference.');
+
 router.patch('/staff/reports/:id', requireUser, requireStaff, staffLimiter, asyncRoute(async (req, res) => {
+  const validId = staffRecordId.safeParse(req.params.id);
+  if (!validId.success) return res.status(400).json({ error: 'Invalid report reference.' });
   const parsed = staffReportUpdate.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: 'Invalid staff review fields.' });
   const { status, staff_response, private_note } = parsed.data;
   const { data, error } = await req.supabaseAdmin.from('player_reports').update({ status, staff_response, updated_at: new Date().toISOString() })
-    .eq('id', req.params.id).select('id, status, staff_response, updated_at').single();
+    .eq('id', validId.data).select('id, status, staff_response, updated_at').maybeSingle();
   if (error) throw error;
+  if (!data) return res.status(404).json({ error: 'That report could not be found.' });
   if (private_note) {
-    const noteResult = await req.supabaseAdmin.from('report_private_notes').insert({ report_id: req.params.id, staff_user_id: req.user.id, note: private_note });
+    const noteResult = await req.supabaseAdmin.from('report_private_notes').insert({ report_id: validId.data, staff_user_id: req.user.id, note: private_note });
     if (noteResult.error) throw noteResult.error;
   }
   res.json({ report: data });
@@ -332,14 +337,17 @@ const staffAppealUpdate = z.object({
 });
 
 router.patch('/staff/appeals/:id', requireUser, requireStaff, staffLimiter, asyncRoute(async (req, res) => {
+  const validId = staffRecordId.safeParse(req.params.id);
+  if (!validId.success) return res.status(400).json({ error: 'Invalid appeal reference.' });
   const parsed = staffAppealUpdate.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: 'Invalid appeal review fields.' });
   const { status, staff_response, private_note } = parsed.data;
   const { data, error } = await req.supabaseAdmin.from('punishment_appeals').update({ status, staff_response, updated_at: new Date().toISOString() })
-    .eq('id', req.params.id).select('id, status, staff_response, updated_at').single();
+    .eq('id', validId.data).select('id, status, staff_response, updated_at').maybeSingle();
   if (error) throw error;
+  if (!data) return res.status(404).json({ error: 'That appeal could not be found.' });
   if (private_note) {
-    const noteResult = await req.supabaseAdmin.from('appeal_private_notes').insert({ appeal_id: req.params.id, staff_user_id: req.user.id, note: private_note });
+    const noteResult = await req.supabaseAdmin.from('appeal_private_notes').insert({ appeal_id: validId.data, staff_user_id: req.user.id, note: private_note });
     if (noteResult.error) throw noteResult.error;
   }
   res.json({ appeal: data });
@@ -396,7 +404,7 @@ router.post('/tickets/:id/messages', requireUser, userLimiter, asyncRoute(async 
     p_message: parsed.data.message,
   });
   if (error) {
-    if (String(error.message || '').toLowerCase().includes('closed')) return res.status(409).json({ error: 'This ticket is closed. Create a new ticket for a follow-up.' });
+    if (String(error.message || '').toLowerCase().includes('ticket is closed')) return res.status(409).json({ error: 'This ticket is closed. Create a new ticket for a follow-up.' });
     throw error;
   }
   res.status(201).json({ messageId: data });
