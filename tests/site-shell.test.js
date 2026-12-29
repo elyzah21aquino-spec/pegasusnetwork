@@ -44,6 +44,28 @@ test('shared header renderer and server IP copy behavior are present', () => {
 });
 
 
+test('keyboard and screen-reader affordances: skip link, labelled groups, and heading order', () => {
+  const js = fs.readFileSync(path.join(root, 'public/assets/pegasus-unified.js'), 'utf8');
+  const css = fs.readFileSync(path.join(root, 'public/assets/pegasus-unified.css'), 'utf8');
+  assert.match(js, /pg-skip-link/);
+  assert.match(js, /main\.id = 'pg-main-content'/);
+  assert.match(css, /\.pg-skip-link:focus/);
+  assert.match(js, /class="pg-account-actions account-actions" role="group"/);
+  assert.match(js, /class="pg-auth-skeleton" role="status"/);
+  assert.match(fs.readFileSync(path.join(root, 'public/index.html'), 'utf8'), /class="community-metrics" role="group"/);
+  assert.match(fs.readFileSync(path.join(root, 'public/store.html'), 'utf8'), /class="store-hero-stats" role="group"/);
+  assert.match(fs.readFileSync(path.join(root, 'public/guard.html'), 'utf8'), /class="hero-emblem" role="img"/);
+  const punishments = fs.readFileSync(path.join(root, 'public/punishments.html'), 'utf8');
+  assert.match(punishments, /id="staff-status" aria-label=/);
+  assert.match(punishments, /id="staff-appeal-status" aria-label=/);
+  const rules = fs.readFileSync(path.join(root, 'public/rules.html'), 'utf8');
+  assert.doesNotMatch(rules, /<h4>Penalty steps<\/h4>/);
+  assert.match(rules, /<h3>Penalty steps<\/h3>/);
+  for (const page of ['login.html', 'register.html', '404.html']) {
+    assert.match(fs.readFileSync(path.join(root, 'public', page), 'utf8'), /<meta name="description"/, `${page} should describe itself`);
+  }
+});
+
 test('support portal uses the shared header, theme and dedicated responsive styles', () => {
   const html = fs.readFileSync(path.join(root, 'public/support.html'), 'utf8');
   assert.match(html, /data-site-header/);

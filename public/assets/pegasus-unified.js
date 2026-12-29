@@ -93,8 +93,8 @@
       header.setAttribute('role', 'banner');
       header.innerHTML = `
         <div class="pg-header-shade" aria-hidden="true"></div>
-        <div class="pg-account-actions account-actions" aria-label="Account access">
-          <span class="pg-auth-skeleton" aria-label="Loading account" aria-busy="true"><i></i><i></i></span>
+        <div class="pg-account-actions account-actions" role="group" aria-label="Account access">
+          <span class="pg-auth-skeleton" role="status" aria-label="Loading account" aria-busy="true"><i></i><i></i></span>
           <a class="account-link pg-login-link" href="/login">Login</a>
           <a class="account-link register register-link pg-register-link" href="/register">Register</a>
           <button class="pg-header-account" type="button" data-account-toggle aria-haspopup="menu" aria-expanded="false" aria-controls="pg-account-menu" hidden>
@@ -804,8 +804,19 @@
     document.body.prepend(layer);
   }
 
+  function addSkipLink() {
+    const main = document.querySelector('main');
+    if (!main || document.getElementById('pg-main-content')) return;
+    main.id = 'pg-main-content';
+    main.setAttribute('tabindex', '-1');
+    const link = node('a', 'pg-skip-link', 'Skip to main content');
+    link.href = '#pg-main-content';
+    document.body.prepend(link);
+  }
+
   renderSharedHeader();
   renderNavigation();
+  addSkipLink();
   configureHeaderAccountTrigger();
   addAmbientStars();
   try { soundEnabled = localStorage.getItem('pegasus-sounds-enabled') === 'true'; } catch (_) { soundEnabled = false; }

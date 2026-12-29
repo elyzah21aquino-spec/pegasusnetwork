@@ -428,12 +428,12 @@
         <div class="toolbar">
           <input class="search-input" id="staff-search" type="search" placeholder="Search report ID or player username" aria-label="Search staff reports">
           <select class="filter-select" id="staff-category" aria-label="Filter report category"><option value="all">All categories</option><option>Hacking / Cheats</option><option>Kill Aura</option><option>Fly Hacks</option><option>Speed Hacks</option><option>Auto Clicker</option><option>Exploiting</option><option>Abusing Bugs</option><option>Chat Abuse</option><option>Harassment</option><option>Scamming</option><option>Teaming / Cross-Teaming</option><option>Other</option></select>
-          <select class="filter-select" id="staff-status"><option value="all">All report statuses</option><option>Pending</option><option>Under Review</option><option>Accepted</option><option>Rejected</option><option>Resolved</option></select>
+          <select class="filter-select" id="staff-status" aria-label="Filter staff reports by status"><option value="all">All report statuses</option><option>Pending</option><option>Under Review</option><option>Accepted</option><option>Rejected</option><option>Resolved</option></select>
           <button class="btn secondary" id="staff-load" type="button">Load reports</button>
         </div>
         <div id="staff-reports"><div class="empty-state">Select Load reports to review the queue.</div></div>
         <h3 class="section-title" style="margin-top:20px">Appeal queue <small>staff view</small></h3>
-        <div class="toolbar"><select class="filter-select" id="staff-appeal-status"><option value="all">All appeal statuses</option><option>Pending</option><option>Under Review</option><option>Accepted</option><option>Denied</option></select><button class="btn secondary" id="staff-load-appeals" type="button">Load appeals</button></div>
+        <div class="toolbar"><select class="filter-select" id="staff-appeal-status" aria-label="Filter staff appeals by status"><option value="all">All appeal statuses</option><option>Pending</option><option>Under Review</option><option>Accepted</option><option>Denied</option></select><button class="btn secondary" id="staff-load-appeals" type="button">Load appeals</button></div>
         <div id="staff-appeals"><div class="empty-state">Select Load appeals to review the queue.</div></div>
         <div class="notice" id="staff-notice" role="status" aria-live="polite"></div>
       </section>
