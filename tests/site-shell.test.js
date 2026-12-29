@@ -170,6 +170,23 @@ test('browser pages share one persistent Supabase client and subscribe to auth c
   }
 });
 
+test('performance and discovery: no inlined data URIs, compressed responses, robots and sitemap routes', () => {
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(root, 'public', page), 'utf8');
+    assert.doesNotMatch(html, /data:image\/[a-z+]+;base64,/i, `${page} should not inline base64 images`);
+  }
+  const rules = fs.readFileSync(path.join(root, 'public/rules.html'), 'utf8');
+  assert.match(rules, /url\("\/assets\/pegasus-hero\.webp"\) center 46% \/ cover/);
+  const server = fs.readFileSync(path.join(root, 'src/server.js'), 'utf8');
+  assert.match(server, /app\.use\(compression\(\)\)/);
+  assert.match(server, /app\.get\('\/robots\.txt'/);
+  assert.match(server, /app\.get\('\/sitemap\.xml'[\s\S]*?escapeXml\(origin \+ route\.path\)/);
+  assert.match(server, /filePath\.endsWith\('\.html'\)\) res\.setHeader\('Cache-Control', 'no-cache'\)/);
+  const index = fs.readFileSync(path.join(root, 'public/index.html'), 'utf8');
+  assert.match(index, /class="welcome-feature-image"[^>]*width="1672" height="941" loading="lazy" decoding="async"/);
+  assert.match(fs.readFileSync(path.join(root, 'public/store.html'), 'utf8'), /id="dialog-set-art"[^>]*loading="lazy" decoding="async"/);
+});
+
 test('server status and staff capabilities come from server-side endpoints', () => {
   const routes = fs.readFileSync(path.join(root, 'src/routes.js'), 'utf8');
   assert.match(routes, /router\.get\('\/server-status'/);

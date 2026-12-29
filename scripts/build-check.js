@@ -6,6 +6,7 @@ import { ARMOR_SETS, ARMORY_TIERS } from '../public/assets/pegasus-armory-data.j
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requiredFiles = [
   'src/server.js',
+  'src/compress.js',
   'src/routes.js',
   'src/support-validation.js',
   'public/index.html',

@@ -3,6 +3,7 @@ import helmet from 'helmet';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import apiRoutes from './routes.js';
+import { compression } from './compress.js';
 import { config, hasMySqlConfig, hasSupabasePublicConfig } from './config.js';
 import { LiteBansRepository } from './litebans.js';
 import { PlanAnalyticsRepository } from './plan-analytics.js';
@@ -39,9 +40,40 @@ app.use(helmet({
   },
   crossOriginEmbedderPolicy: false,
 }));
+app.use(compression());
 app.use(express.json({ limit: '24kb', strict: true }));
 app.use(express.urlencoded({ extended: false, limit: '8kb' }));
 
+const SITEMAP_ROUTES = [
+  { path: '/', changefreq: 'weekly', priority: '1.0' },
+  { path: '/store', changefreq: 'weekly', priority: '0.9' },
+  { path: '/punishments', changefreq: 'daily', priority: '0.8' },
+  { path: '/leaderboard', changefreq: 'daily', priority: '0.8' },
+  { path: '/support', changefreq: 'monthly', priority: '0.7' },
+  { path: '/rules.html', changefreq: 'monthly', priority: '0.7' },
+  { path: '/guard', changefreq: 'monthly', priority: '0.6' },
+  { path: '/client', changefreq: 'monthly', priority: '0.5' },
+];
+
+function requestOrigin(req) {
+  const host = String(req.get('host') || '');
+  if (!/^[a-z0-9.-]+(?::\d{1,5})?$/i.test(host)) return '';
+  return `${req.protocol}://${host}`;
+}
+
+function escapeXml(value) {
+  return String(value).replace(/[<>&'"]/g, (character) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[character]));
+}
+
+app.get('/robots.txt', (req, res) => {
+  const origin = requestOrigin(req);
+  res.type('text/plain').send(['User-agent: *', 'Allow: /', 'Disallow: /api/', ...(origin ? ['', `Sitemap: ${origin}/sitemap.xml`] : [])].join('\n') + '\n');
+});
+app.get('/sitemap.xml', (req, res) => {
+  const origin = requestOrigin(req);
+  const urls = SITEMAP_ROUTES.map((route) => `  <url><loc>${escapeXml(origin + route.path)}</loc><changefreq>${route.changefreq}</changefreq><priority>${route.priority}</priority></url>`).join('\n');
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+});
 app.get('/store', (_req, res) => res.sendFile(path.join(publicDirectory, 'store.html')));
 app.get(['/armory', '/legendary-armory'], (_req, res) => res.redirect(308, '/store#store-collections'));
 app.get('/punishments', (_req, res) => res.sendFile(path.join(publicDirectory, 'punishments.html')));
@@ -51,7 +83,13 @@ app.get('/guard', (_req, res) => res.sendFile(path.join(publicDirectory, 'guard.
 app.get('/client', (_req, res) => res.sendFile(path.join(publicDirectory, 'client.html')));
 app.get('/login', (_req, res) => res.sendFile(path.join(publicDirectory, 'login.html')));
 app.get('/register', (_req, res) => res.sendFile(path.join(publicDirectory, 'register.html')));
-app.use(express.static(publicDirectory, { extensions: ['html'], maxAge: config.nodeEnv === 'production' ? '15m' : 0 }));
+app.use(express.static(publicDirectory, {
+  extensions: ['html'],
+  maxAge: config.nodeEnv === 'production' ? '15m' : 0,
+  setHeaders(res, filePath) {
+    if (filePath.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache');
+  },
+}));
 app.use('/api', apiRoutes);
 app.use('/api', (_req, res) => res.status(404).json({ error: 'API route not found.' }));
 app.use((req, res) => {

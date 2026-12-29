@@ -10,7 +10,7 @@
     "inspect:litebans": "node scripts/inspect-litebans.js",
     "inspect:plan": "node scripts/inspect-plan.js",
     "test": "node --test",
-    "check": "node --check src/server.js && node --check src/plan-analytics.js && node --check src/plan-metrics.js && node --check src/litebans.js && node --check src/auth.js && node --check src/routes.js && node --check src/config.js && node --check src/cache.js && node --check src/mysql.js && node --check src/punishment-status.js && node --check src/support-validation.js && node --check scripts/inspect-litebans.js && node --check scripts/inspect-plan.js && node --check public/assets/pegasus-unified.js && node --check public/assets/pegasus-store.js && node --check public/assets/pegasus-store-catalog.js && node --check public/assets/pegasus-armory.js && node --check public/assets/pegasus-armory-data.js && node --check scripts/build-check.js",
+    "check": "node --check src/server.js && node --check src/compress.js && node --check src/plan-analytics.js && node --check src/plan-metrics.js && node --check src/litebans.js && node --check src/auth.js && node --check src/routes.js && node --check src/config.js && node --check src/cache.js && node --check src/mysql.js && node --check src/punishment-status.js && node --check src/support-validation.js && node --check scripts/inspect-litebans.js && node --check scripts/inspect-plan.js && node --check public/assets/pegasus-unified.js && node --check public/assets/pegasus-store.js && node --check public/assets/pegasus-store-catalog.js && node --check public/assets/pegasus-armory.js && node --check public/assets/pegasus-armory-data.js && node --check scripts/build-check.js",
     "build": "node scripts/build-check.js"
   },
   "engines": {
